@@ -1,0 +1,3 @@
+# Maven Wrapper
+/backend/mvnw text eol=lf
+/backend/*.cmd text eol=crlf
