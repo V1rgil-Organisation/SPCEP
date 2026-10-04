@@ -1,0 +1,51 @@
+services:
+
+  backend:
+
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: spcep-backend
+
+    # localhost:8080 -> container:8080
+    ports:
+      - "8080:8080"
+
+    volumes:
+      # localhost:./backend -> container:/app (the container will use the host's code instead of its own copy.)
+      - ./backend:/app
+      # Maven local repository is ignored by the container, and Maven dependencies are downloaded into the Docker volume.
+      - backend_maven:/root/.m2
+
+    networks:
+      - spcep
+
+  frontend:
+
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: spcep-frontend
+
+    # localhost:5173 -> conteneur:5173
+    ports:
+      - "5173:5173"
+
+    volumes:
+      # localhost:./frontend -> container:/app (the container will use the host's code instead of its own copy.)
+      - ./frontend:/app
+      # Node modules is ignored by the container, and npm dependencies are downloaded into the Docker volume.
+      - frontend_node_modules:/app/node_modules
+
+    networks:
+      - spcep
+
+volumes:
+  backend_maven:
+  frontend_node_modules:
+
+networks:
+  spcep:
+    driver: bridge
