@@ -11,12 +11,17 @@ git clone git@github.com:V1rgil-Organisation/SPCEP.git
 cd SPCEP
 ```
 
-**2. Build and run the containers** (to be done at least once)
+**2. Create the environment file (and adjust the values in .env if needed)**
+```bash
+cp .env.example .env
+```
+
+**3. Build and run the containers** (to be done at least once)
 ```bash
 docker compose up --build
 ```
 
-**3. Access the services**
+**4. Access the services**
 
 | Service               | URL                                   |
 | --------------------- | ------------------------------------- |
