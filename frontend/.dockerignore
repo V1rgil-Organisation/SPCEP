@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+
+.git
+
+.idea/
+.vscode/
+
+*.log
+
+.env
+.env.*
+!.env.example
