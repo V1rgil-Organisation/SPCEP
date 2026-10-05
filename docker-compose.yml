@@ -42,9 +42,49 @@ services:
     networks:
       - spcep
 
+  mysql:
+    image: mysql:8.0
+    container_name: spcep-mysql
+
+    # Check your .env file for the following variables
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: ${TZ}
+
+    # localhost:3306 -> container:3306
+    ports:
+      - "3306:3306"
+
+    volumes:
+      # datas are stored in a Docker volume for persistence between container restarts
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - spcep
+
+  phpmyadmin:
+      image: phpmyadmin:latest
+      container_name: spcep-phpmyadmin
+
+      environment:
+        PMA_HOST: mysql
+        PMA_PORT: 3306
+        UPLOAD_LIMIT: 64M
+
+      # localhost:8081 -> container:80
+      ports:
+        - "8081:80"
+
+      networks:
+        - spcep
+
 volumes:
   backend_maven:
   frontend_node_modules:
+  mysql_data:
 
 networks:
   spcep:
