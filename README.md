@@ -23,11 +23,12 @@ docker compose up --build
 
 **4. Access the services**
 
-| Service               | URL                                   |
-| --------------------- |---------------------------------------|
-| Frontend              | http://localhost:5173                 |
+| Service               | URL                                  |
+|-----------------------|--------------------------------------|
+| Frontend              | http://localhost:5173                |
 | Swagger UI            | http://localhost:8080/swagger-ui.html |
-| OpenAPI specification | http://localhost:8080/v3/api-docs     |
+| PhpMyAdmin            | http://localhost:8081/               |
+| OpenAPI specification | http://localhost:8080/v3/api-docs    |
 
 **Docker Commands**
 
