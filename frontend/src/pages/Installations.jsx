@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function InstallationPage() {
+export default function Installations() {
     let installations = new Map(
         [
             ["installation1", "4 panneaux et 1 batterie"],
