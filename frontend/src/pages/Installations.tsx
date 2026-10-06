@@ -129,9 +129,11 @@ export default function Installations() {
     const [selectedVisibility, setSelectedVisibility] = useState(true);
 
     const stats = [
-        {title: "Puissance crête", value: peakPower(panels, panelsTypes, selectedInstallation.id), unit: "Wc" },
-        {title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
-        {title: "Panneaux actifs", value: activePanels(panels, selectedInstallation.id)},
+        { title: "Puissance crête", value: peakPower(panels, panelsTypes, selectedInstallation.id), unit: "Wc" },
+        { title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
+        { title: "Panneaux actifs", value: activePanels(panels, selectedInstallation.id) },
+        { title: "Batteries actives", value: activeBatteries(batteries, selectedInstallation.id) },
+
     ];
 
     return (
@@ -228,6 +230,14 @@ function activePanels(panels: Panel[], installationId: number) {
     let active = 0;
     for (const p of panels.filter(p => p.installationId === installationId)) {
         active += (p.operational === "true" ? 1 : 0);
+    }
+    return active;
+}
+
+function activeBatteries(batteries: Battery[], installationId: number) {
+    let active = 0;
+    for (const b of batteries.filter(b => b.installationId === installationId)) {
+        active += (b.operational === "true" ? 1 : 0);
     }
     return active;
 }
