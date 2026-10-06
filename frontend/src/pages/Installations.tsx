@@ -58,7 +58,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "50°",
-            area: "20 m²",
+            area: 20,
             operational: "false"
         },
         {
@@ -66,7 +66,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "10°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         },
         {
@@ -74,7 +74,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "20°",
-            area: "3 m²",
+            area: 3,
             operational: "true"
         },
         {
@@ -82,7 +82,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 2,
             angle: "20°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         },
         {
@@ -90,7 +90,7 @@ export default function Installations() {
             installationId: 2,
             typeId: 1,
             angle: "50°",
-            area: "20 m²",
+            area: 20,
             operational: "true"
         },
         {
@@ -98,7 +98,7 @@ export default function Installations() {
             installationId: 2,
             typeId: 1,
             angle: "10°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         }
     ]
@@ -133,7 +133,7 @@ export default function Installations() {
         { title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
         { title: "Panneaux actifs", value: activePanels(panels, selectedInstallation.id) },
         { title: "Batteries actives", value: activeBatteries(batteries, selectedInstallation.id) },
-
+        { title: "Surface totale", value: totalSurface(panels, selectedInstallation.id), unit: "m²" },
     ];
 
     return (
@@ -242,12 +242,20 @@ function activeBatteries(batteries: Battery[], installationId: number) {
     return active;
 }
 
+function totalSurface(panels: Panel[], installationId: number) {
+    let surface = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        surface += p.area;
+    }
+    return surface;
+}
+
 function featuresPanel(installationId: number, panels: Panel[], panelType: PanelType) {
     const power = panelType.power;
     const efficiency = panelType.efficiency;
     let area = 0;
     for (const p of panels.filter(p => p.installationId === installationId && p.typeId === panelType.id)) {
-        area += Number.parseFloat(p.area);
+        area += p.area;
     }
     return power + " Wc - " + area + " m² - " + efficiency;
 }

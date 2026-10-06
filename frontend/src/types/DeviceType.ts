@@ -9,7 +9,7 @@ export type Panel = {
     installationId: number;
     typeId: number;
     angle: string;
-    area: string;
+    area: number;
     operational: "true" | "false";
 };
 
