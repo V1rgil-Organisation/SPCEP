@@ -2,19 +2,21 @@ export type Installation = {
     id: number;
     name: string;
     description: string;
-    panels: PanelType[];
-    batteries: BatteryType[];
 };  
 
-type Panel = {
-    number: number;
+export type Panel = {
+    id: number;
+    installationId: number;
+    typeId: number;
     angle: string;
     area: string;
     operational: "true" | "false";
 };
 
-type Battery = {
-    number: number;
+export type Battery = {
+    id: number;
+    installationId: number;
+    typeId: number;
     operational: "true" | "false";
 };
 
@@ -24,8 +26,6 @@ export type PanelType = {
     name: string;
     power: string;
     efficiency: string;
-    quantity: string;
-    devices: Panel[];
 };
 
 export type BatteryType = {
@@ -36,6 +36,4 @@ export type BatteryType = {
     maxPower: string;
     maxDischarging: string;
     efficiency: string;
-    quantity: string;
-    devices: Battery[];
 };

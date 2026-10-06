@@ -1,146 +1,127 @@
 import { useState } from "react";
-import type { Installation, PanelType, BatteryType } from "../types/DeviceType";
+import type { Installation, PanelType, BatteryType, Panel, Battery } from "../types/DeviceType";
 
 
 export default function Installations() {
+    const panelsTypes: PanelType[] = [
+        {
+            id: 1,
+            type: "Panneau",
+            name: "Mono 400 Wc",
+            power: "400 Wc",
+            efficiency: "100%",
+        },
+        {
+            id: 2,
+            type: "Panneau",
+            name: "Poly 330 Wc",
+            power: "330 Wc",
+            efficiency: "85%",
+        }
+    ];
+
+    const batteriesTypes: BatteryType[] = [
+        {
+            id: 1,
+            type: "Batterie",
+            name: "Plomb 1,2 kWh",
+            capacity: "1200 Wh",
+            maxPower: "1000 W",
+            maxDischarging: "500 W",
+            efficiency: "100%",
+        }
+    ];
+
+
     const installations: Installation[] = [
         {
             id: 1,
             name: "installation1",
-            description: "4 panneaux et 1 batterie",
-            panels: [
-                {
-                    id: 1,
-                    type: "Panneau",
-                    name: "Mono 400 Wc",
-                    power: "400 Wc",
-                    efficiency: "100%",
-                    quantity: "3",
-                    devices: [
-                        {
-                            "number": 1,
-                            "angle": "50°",
-                            "area": "20 m²",
-                            "operational": "false"
-                        },
-                        {
-                            "number": 2,
-                            "angle": "10°",
-                            "area": "5 m²",
-                            "operational": "true"
-                        },
-                        {
-                            "number": 3,
-                            "angle": "20°",
-                            "area": "5 m²",
-                            "operational": "true"
-                        }
-                    ]
-                },
-                {
-                    id: 2,
-                    type: "Panneau",
-                    name: "Poly 330 Wc",
-                    power: "330 Wc",
-                    efficiency: "85%",
-                    quantity: "1",
-                    devices: [
-                        {
-                            "number": 1,
-                            "angle": "20°",
-                            "area": "5 m²",
-                            "operational": "true"
-                        }
-                    ]
-                }
-            ],
-            batteries: [
-                {
-                    id: 1,
-                    type: "Batterie",
-                    name: "Plomb 1,2 kWh",
-                    capacity: "1200 Wh",
-                    maxPower: "1000 W",
-                    maxDischarging: "500 W",
-                    efficiency: "100%",
-                    quantity: "1",
-                    devices: [
-                        {
-                            "number": 1,
-                            "operational": "true",
-                        }
-                    ]
-                }
-            ]
+            description: "4 panneaux et 1 batterie"
         },
         {
             id: 2,
             name: "installation2",
             description: "2 panneaux et 2 batteries",
-            panels: [
-                {
-                    id: 1,
-                    type: "Panneau",
-                    name: "Mono 400 Wc",
-                    power: "400 Wc",
-                    efficiency: "100%",
-                    quantity: "2",
-                    devices: [
-                        {
-                            "number": 1,
-                            "angle": "50°",
-                            "area": "20 m²",
-                            "operational": "true"
-                        },
-                        {
-                            "number": 2,
-                            "angle": "10°",
-                            "area": "5 m²",
-                            "operational": "true"
-                        }
-                    ]
-                },
-                {
-                    id: 2,
-                    type: "Panneau",
-                    name: "Poly 330 Wc",
-                    power: "330 Wc",
-                    efficiency: "85%",
-                    quantity: "0",
-                    devices: []
-                }
-            ],
-            batteries: [
-                {
-                    id: 1,
-                    type: "Batterie",
-                    name: "Plomb 1,2 kWh",
-                    capacity: "1200 Wh",
-                    maxPower: "1000 W",
-                    maxDischarging: "500 W",
-                    efficiency: "100%",
-                    quantity: "2",
-                    devices: [
-                        {
-                            "number": 1,
-                            "operational": "true",
-                        },
-                        {
-                            "number": 2,
-                            "operational": "false",
-                        }
-                    ]
-                }
-            ]
         },
         {
             id: 3,
             name: "installation3",
             description: "0 panneau et 0 batterie",
-            panels: [],
-            batteries: []
         }
     ];
+
+    const panels: Panel[] = [
+        {
+            id: 1,
+            installationId: 1,
+            typeId: 1,
+            angle: "50°",
+            area: "20 m²",
+            operational: "false"
+        },
+        {
+            id: 2,
+            installationId: 1,
+            typeId: 1,
+            angle: "10°",
+            area: "5 m²",
+            operational: "true"
+        },
+        {
+            id: 3,
+            installationId: 1,
+            typeId: 1,
+            angle: "20°",
+            area: "3 m²",
+            operational: "true"
+        },
+        {
+            id: 4,
+            installationId: 1,
+            typeId: 2,
+            angle: "20°",
+            area: "5 m²",
+            operational: "true"
+        },
+        {
+            id: 5,
+            installationId: 2,
+            typeId: 1,
+            angle: "50°",
+            area: "20 m²",
+            operational: "true"
+        },
+        {
+            id: 6,
+            installationId: 2,
+            typeId: 1,
+            angle: "10°",
+            area: "5 m²",
+            operational: "true"
+        }
+    ]
+
+    const batteries: Battery[] = [
+        {
+            id: 1,
+            installationId: 1,
+            typeId: 1,
+            operational: "true",
+        },
+        {
+            id: 2,
+            installationId: 2,
+            typeId: 1,
+            operational: "true",
+        },
+        {
+            id: 3,
+            installationId: 2,
+            typeId: 1,
+            operational: "false",
+        }
+    ]
 
 
     const [selectedInstallation, setSelectedInstallation] = useState(installations[0]);
@@ -191,8 +172,8 @@ export default function Installations() {
                         </tr>
                     </thead>
                     <tbody>
-                        {selectedInstallation.panels.map((panel) => renderDevice(panel, selectedVisibility))}
-                        {selectedInstallation.batteries.map((battery) => renderDevice(battery, selectedVisibility))}
+                        {panelsTypes.map((panel) => renderDevice(selectedInstallation.id, panels, batteries, panel, selectedVisibility))}
+                        {batteriesTypes.map((battery) => renderDevice(selectedInstallation.id, panels, batteries, battery, selectedVisibility))}
                     </tbody>
                 </table>
             </div>
@@ -218,43 +199,44 @@ function SvgEye(open: boolean) {
     );
 };
 
-function featuresPanel(panel: PanelType) {
-    const power = panel.power;
-    const efficiency = panel.efficiency;
+function featuresPanel(installationId: number, panels: Panel[], panelType: PanelType) {
+    const power = panelType.power;
+    const efficiency = panelType.efficiency;
     let area = 0;
-    for (const p of panel.devices) {
+    for (const p of panels.filter(p => p.installationId === installationId && p.typeId === panelType.id)) {
         area += Number.parseFloat(p.area);
     }
     return power + " - " + area + " m² - " + efficiency;
 }
 
-function featuresBattery(battery: BatteryType) {
-    const capacity = battery.capacity;
-    const maxPower = battery.maxPower;
-    const maxDischarging = battery.maxDischarging;
-    const efficiency = battery.efficiency;
+function featuresBattery(batteryType: BatteryType) {
+    const capacity = batteryType.capacity;
+    const maxPower = batteryType.maxPower;
+    const maxDischarging = batteryType.maxDischarging;
+    const efficiency = batteryType.efficiency;
     return capacity + " - " + maxPower + " - " + maxDischarging + " - " + efficiency;
 }
 
-function quantity(device: PanelType | BatteryType) {
-    const maxQuantity = device.quantity;
-    let quantity = 0;
-    for (const d of device.devices) {
-        if (d.operational === "true") quantity++;
+function quantityDevice(installationId: number, panels: Panel[], batteries: Battery[], device: PanelType | BatteryType) {
+    if (device.type === "Panneau") {
+        return panels.filter(p => p.installationId === installationId && p.typeId === device.id).length;
+    } else {
+        return batteries.filter(b => b.installationId === installationId && b.typeId === device.id).length;
     }
-    return quantity + "/" + maxQuantity;
 }
-function renderDevice(device: PanelType | BatteryType, visibility: boolean) {
-    const features = device.type === "Panneau" ? featuresPanel(device as PanelType) : featuresBattery(device as BatteryType);
+
+function renderDevice(installationId: number, panels: Panel[], batteries: Battery[], device: PanelType | BatteryType, visibility: boolean) {
+    const features = device.type === "Panneau" ? featuresPanel(installationId, panels, device as PanelType) : featuresBattery(device as BatteryType);
+    const quantity = quantityDevice(installationId, panels, batteries, device);
 
     return (
-        (visibility || device.quantity !== "0") && (
+        (visibility || quantity !== 0) && (
             <tr key={device.id}
                 className="cursor-pointer transition-colors bg-black/20 hover:bg-white/10">
                 <td className="border border-white/10 px-6 py-4 text-white/80">{device.type}</td>
                 <td className="border border-white/10 px-6 py-4 text-white/80">{device.name}</td>
                 <td className="border border-white/10 px-6 py-4 text-white/80">{features}</td>
-                <td className="border border-white/10 px-6 py-4 text-white/80">{quantity(device)}</td>
+                <td className="border border-white/10 px-6 py-4 text-white/80">{quantity}</td>
                 <td className="border border-white/10 px-6 py-4 text-white/80"></td>
             </tr>
         )
