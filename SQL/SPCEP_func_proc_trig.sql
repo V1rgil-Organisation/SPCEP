@@ -39,4 +39,3 @@ BEGIN
     WHERE id_scenario = (SELECT id_scenario FROM Period WHERE id = period_id) AND date_end < (SELECT date_end FROM Period WHERE id = period_id);
     RETURN ifnull(start_period, (SELECT date_start FROM Scenario WHERE id = (SELECT id_scenario FROM Period WHERE id = period_id)));
 END;
-

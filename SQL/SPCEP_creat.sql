@@ -73,7 +73,7 @@ CREATE TABLE Period (
     id           INT UNSIGNED AUTO_INCREMENT,
     date_end     DATETIME NOT NULL,
     id_scenario  INT UNSIGNED NOT NULL,
-    weather_rate DECIMAL(5,2) NULL,
+    -- weather_rate DECIMAL(5,2) NULL,
     temperature  INT NOT NULL,
 
     CONSTRAINT pk_period
@@ -83,10 +83,10 @@ CREATE TABLE Period (
         FOREIGN KEY (id_scenario)
         REFERENCES Scenario(id)
         ON UPDATE CASCADE
-        ON DELETE CASCADE,
+        ON DELETE CASCADE
 
-    CONSTRAINT chk_period_weather_rate
-        CHECK (weather_rate >= 0 AND weather_rate <= 100)
+    -- CONSTRAINT chk_period_weather_rate
+    --     CHECK (weather_rate >= 0 AND weather_rate <= 100)
 );
 
 /* ============================================================
@@ -133,7 +133,7 @@ CREATE TABLE Weather (
 CREATE TABLE Weather_application (
     period_id  INT UNSIGNED,
     weather_id INT UNSIGNED,
-    weather_rate DECIMAL(5,2) NOT NULL,
+    weather_weight INT NOT NULL,
 
     CONSTRAINT pk_weather_application
         PRIMARY KEY (period_id, weather_id),
@@ -148,10 +148,7 @@ CREATE TABLE Weather_application (
         FOREIGN KEY (weather_id)
         REFERENCES Weather(id)
         ON UPDATE CASCADE
-        ON DELETE CASCADE,
-    
-    CONSTRAINT chk_weather_application_rate
-        CHECK (weather_rate >= 0 AND weather_rate <= 100)
+        ON DELETE CASCADE
 );
 
 /* ============================================================
@@ -177,7 +174,7 @@ CREATE TABLE Panel_type (
 
 CREATE TABLE Panel (
     id          INT UNSIGNED AUTO_INCREMENT,
-    setup_id    INT UNSIGNED NOT NULL,
+    installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
     angle       FLOAT NOT NULL,
     area        FLOAT NOT NULL,
@@ -187,7 +184,7 @@ CREATE TABLE Panel (
         PRIMARY KEY (id),
 
     CONSTRAINT fk_panel_installation
-        FOREIGN KEY (setup_id)
+        FOREIGN KEY (installation_id)
         REFERENCES Installation(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
@@ -224,7 +221,7 @@ CREATE TABLE Battery_type (
 
 CREATE TABLE Battery (
     id          INT UNSIGNED AUTO_INCREMENT,
-    setup_id    INT UNSIGNED NOT NULL,
+    installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
     operational BOOLEAN NOT NULL DEFAULT TRUE,
 
@@ -232,7 +229,7 @@ CREATE TABLE Battery (
         PRIMARY KEY (id),
 
     CONSTRAINT fk_battery_installation
-        FOREIGN KEY (setup_id)
+        FOREIGN KEY (installation_id)
         REFERENCES Installation(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
