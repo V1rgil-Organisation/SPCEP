@@ -13,7 +13,7 @@ export const ListStatsGrid = ({ stats }: { stats: dict }) => {
         {stat.value}
         <span className={stylesStats.span}>{stat.unit}</span>
       </p>
-      <div className="lg:h-[6px]">{stat.progress && (<ProgressBar progress={Number(stat.value)} height={6} />)}</div>
+      <div className="lg:h-[3px]">{stat.progress && (<ProgressBar progress={Number(stat.value)} height={3} />)}</div>
     </div>))}
   </div>;
 }
