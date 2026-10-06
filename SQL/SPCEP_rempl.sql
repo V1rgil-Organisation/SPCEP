@@ -1,0 +1,184 @@
+USE SPCEP;
+
+
+/* ============================================================
+   Données : User
+   ============================================================ */
+
+INSERT INTO User (name, password, admin)
+VALUES
+    ('admin', 'admin123', TRUE),
+    ('alice', 'alice123', FALSE),
+    ('bob', 'bob123', FALSE);
+
+
+/* ============================================================
+   Données : Installation
+   ============================================================ */
+
+INSERT INTO Installation (nom, user_id)
+VALUES
+    ('Installation Alice', 2),
+    ('Installation Bob', 3),
+    ('Installation par defaut', NULL);
+
+
+/* ============================================================
+   Données : Scenario
+   ============================================================ */
+
+INSERT INTO Scenario (name, description, date_start, user_id)
+VALUES
+    (
+        'Été 2026',
+        'Simulation de production pendant la période estivale',
+        '2026-07-01 00:00:00',
+        2
+    ),
+    (
+        'Hiver 2026',
+        'Simulation de production pendant la période hivernale',
+        '2026-12-01 00:00:00',
+        3
+    ),
+    (
+        'Scenario par défaut',
+        'Scénario visible par tous les utilisateurs',
+        '2026-10-01 00:00:00',
+        NULL
+    );
+
+
+/* ============================================================
+   Données : Period
+   ============================================================ */
+
+INSERT INTO Period (
+    date_end,
+    id_scenario,
+    temperature
+)
+VALUES
+    ('2026-07-01 12:00:00', 1, 28),
+    ('2026-07-01 18:00:00', 1, 25),
+    ('2026-01-15 12:00:00', 2, 8),
+    ('2026-02-01 00:00:00', 2, 5),
+    ('2026-10-01 20:00:00', 3, 18);
+
+
+/* ============================================================
+   Données : WeatherType
+   ============================================================ */
+
+INSERT INTO WeatherType (
+    name,
+    default_efficiency
+)
+VALUES
+    ('Ensoleillé', 100.00),
+    ('Nuageux', 70.00),
+    ('Pluvieux', 40.00),
+    ('Orageux', 20.00);
+
+
+/* ============================================================
+   Données : Weather
+   ============================================================ */
+
+INSERT INTO Weather (
+    weather_type,
+    efficiency
+)
+VALUES
+    ('Ensoleillé', 100.00),
+    ('Nuageux', 70.00),
+    ('Pluvieux', 40.00),
+    ('Orageux', 20.00);
+
+
+/* ============================================================
+   Données : Weather_application
+   ============================================================ */
+
+INSERT INTO Weather_application (
+    period_id,
+    weather_id,
+    weather_weight
+)
+VALUES
+    (1, 1, 1),
+    (2, 2, 7),
+    (2, 1, 3),
+    (3, 3, 4),
+    (3, 2, 6),
+    (4, 4, 2),
+    (4, 3, 8),
+    (5, 2, 7),
+    (5, 3, 3);
+
+/* ============================================================
+   Données : Panel_type
+   ============================================================ */
+
+INSERT INTO Panel_type (
+    name,
+    power,
+    efficiency
+)
+VALUES
+    ('SunPower 400W', 400.0, 22.00),
+    ('EcoPanel 300W', 300.0, 20.00),
+    ('SolarMax 450W', 450.0, 23.00);
+
+
+/* ============================================================
+   Données : Panel
+   ============================================================ */
+
+INSERT INTO Panel (
+    installation_id,
+    type_id,
+    angle,
+    area,
+    operational
+)
+VALUES
+    (1, 1, 30.0, 1.80, TRUE),
+    (1, 1, 30.0, 1.80, TRUE),
+    (1, 2, 30.0, 1.60, TRUE),
+    (2, 3, 35.0, 2.00, TRUE),
+    (2, 3, 35.0, 2.00, FALSE),
+    (3, 2, 25.0, 1.60, TRUE);
+
+
+/* ============================================================
+   Données : Battery_type
+   ============================================================ */
+
+INSERT INTO Battery_type (
+    name,
+    capacity,
+    max_power,
+    max_discharging,
+    efficiency
+)
+VALUES
+    ('PowerWall 10', 10.0, 5.0, 4.0, 90.00),
+    ('EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
+    ('SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
+
+
+/* ============================================================
+   Données : Battery
+   ============================================================ */
+
+INSERT INTO Battery (
+    installation_id,
+    type_id,
+    operational
+)
+VALUES
+    (1, 1, TRUE),
+    (2, 2, TRUE),
+    (2, 3, FALSE),
+    (3, 2, TRUE);
