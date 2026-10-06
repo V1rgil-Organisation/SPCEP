@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 
 const SIDEBAR_ITEMS = [
     { label: 'Dashboard', href: '/' },
-    { label: 'Périphériques', href: '/devices' },
+    { label: 'Périphériques', href: '/installations' },
     { label: 'Scénarios', href: '/scenarios' },
     { label: 'Mesures serveur', href: '/server-metrics' },
     { label: 'Historique', href: '/history' },
