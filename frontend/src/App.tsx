@@ -18,6 +18,6 @@ function App() {
             <Route path="/settings" element={<DashboardLayout><Settings /></DashboardLayout>} />
         </Routes>
     </BrowserRouter>)
-    }
+}
 
 export default App
