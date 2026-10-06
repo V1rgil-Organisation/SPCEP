@@ -131,6 +131,7 @@ export default function Installations() {
     const stats = [
         {title: "Puissance crête", value: peakPower(panels, panelsTypes, selectedInstallation.id), unit: "Wc" },
         {title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
+        {title: "Panneaux actifs", value: activePanels(panels, selectedInstallation.id)},
     ];
 
     return (
@@ -221,6 +222,14 @@ function batteryCapacity(batteries: Battery[], batteryTypes: BatteryType[], inst
         capacity += (batteryTypes.find(bt => bt.id === b.typeId)?.capacity || 0);
     }
     return capacity;
+}
+
+function activePanels(panels: Panel[], installationId: number) {
+    let active = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        active += (p.operational === "true" ? 1 : 0);
+    }
+    return active;
 }
 
 function featuresPanel(installationId: number, panels: Panel[], panelType: PanelType) {
