@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Installation, PanelType, BatteryType, Panel, Battery } from "../types/DeviceType";
+import { ListStatsGrid } from '../components/ListStatsGrid'
 
 
 export default function Installations() {
@@ -8,14 +9,14 @@ export default function Installations() {
             id: 1,
             type: "Panneau",
             name: "Mono 400 Wc",
-            power: "400 Wc",
+            power: 400,
             efficiency: "100%",
         },
         {
             id: 2,
             type: "Panneau",
             name: "Poly 330 Wc",
-            power: "330 Wc",
+            power: 330,
             efficiency: "85%",
         }
     ];
@@ -25,7 +26,7 @@ export default function Installations() {
             id: 1,
             type: "Batterie",
             name: "Plomb 1,2 kWh",
-            capacity: "1200 Wh",
+            capacity: 1200,
             maxPower: "1000 W",
             maxDischarging: "500 W",
             efficiency: "100%",
@@ -127,6 +128,10 @@ export default function Installations() {
     const [selectedInstallation, setSelectedInstallation] = useState(installations[0]);
     const [selectedVisibility, setSelectedVisibility] = useState(true);
 
+    const stats = [
+        {title: "Puissance crête", value: peakPower(panels, panelsTypes, selectedInstallation.id), unit: "Wc" },
+        {title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
+    ];
 
     return (
         <>
@@ -158,6 +163,9 @@ export default function Installations() {
                 </table>
             </div>
 
+            <div className="overflow-x-auto rounded-lg mt-6">
+                <ListStatsGrid stats={stats} />
+            </div>
 
             <div className="overflow-x-auto rounded-lg mt-6">
                 <table className="w-full border-collapse">
@@ -199,6 +207,22 @@ function SvgEye(open: boolean) {
     );
 };
 
+function peakPower(panels: Panel[], panelsTypes: PanelType[], installationId: number) {
+    let power = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        power += (panelsTypes.find(pt => pt.id === p.typeId)?.power || 0);
+    }
+    return power;
+}
+
+function batteryCapacity(batteries: Battery[], batteryTypes: BatteryType[], installationId: number) {
+    let capacity = 0;
+    for (const b of batteries.filter(b => b.installationId === installationId)) {
+        capacity += (batteryTypes.find(bt => bt.id === b.typeId)?.capacity || 0);
+    }
+    return capacity;
+}
+
 function featuresPanel(installationId: number, panels: Panel[], panelType: PanelType) {
     const power = panelType.power;
     const efficiency = panelType.efficiency;
@@ -206,7 +230,7 @@ function featuresPanel(installationId: number, panels: Panel[], panelType: Panel
     for (const p of panels.filter(p => p.installationId === installationId && p.typeId === panelType.id)) {
         area += Number.parseFloat(p.area);
     }
-    return power + " - " + area + " m² - " + efficiency;
+    return power + " Wc - " + area + " m² - " + efficiency;
 }
 
 function featuresBattery(batteryType: BatteryType) {
@@ -214,7 +238,7 @@ function featuresBattery(batteryType: BatteryType) {
     const maxPower = batteryType.maxPower;
     const maxDischarging = batteryType.maxDischarging;
     const efficiency = batteryType.efficiency;
-    return capacity + " - " + maxPower + " - " + maxDischarging + " - " + efficiency;
+    return capacity + " Wh - " + maxPower + " - " + maxDischarging + " - " + efficiency;
 }
 
 function quantityDevice(installationId: number, panels: Panel[], batteries: Battery[], device: PanelType | BatteryType) {

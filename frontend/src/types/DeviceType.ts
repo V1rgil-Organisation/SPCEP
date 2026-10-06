@@ -32,7 +32,7 @@ export type BatteryType = {
     id: number;
     type: string;
     name: string;
-    capacity: string;
+    capacity: number;
     maxPower: string;
     maxDischarging: string;
     efficiency: string;
