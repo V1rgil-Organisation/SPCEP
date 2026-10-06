@@ -3,21 +3,9 @@ import { ListStatsGrid } from '../components/ListStatsGrid'
 
 function Dashboard() {
   const [menus, setMenus] = useState([
-    {
-      title: "Scenarios",
-      list: ["Option A", "Option B", "Option C"],
-      selected: null
-    },
-    {
-      title: "Charge sur le serveur",
-      list: ["Faible", "Moyenne", "Forte"],
-      selected: null
-    },
-    {
-      title: "Installation",
-      list: ["Maison", "Bureau", "Serveur"],
-      selected: null
-    }
+    {title: "Scenarios", list: ["Option A", "Option B", "Option C"], selected: null},
+    {title: "Charge sur le serveur", list: ["Faible", "Moyenne", "Forte"], selected: null},
+    {title: "Installation", list: ["Maison", "Bureau", "Serveur"], selected: null}
   ]);
 
   const stats = [
