@@ -23,6 +23,10 @@ services:
       # Maven local repository is ignored by the container, and Maven dependencies are downloaded into the Docker volume.
       - backend_maven:/root/.m2
 
+    depends_on:
+      mysql:
+        condition: service_healthy
+
     networks:
       - spcep
 
@@ -66,6 +70,19 @@ services:
     volumes:
       # datas are stored in a Docker volume for persistence between container restarts
       - mysql_data:/var/lib/mysql
+      # Start SQL/ scripts at container startup (in alphabetical order)
+      - ./SQL:/docker-entrypoint-initdb.d
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
 
     networks:
       - spcep
