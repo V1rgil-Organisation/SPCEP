@@ -9,7 +9,7 @@ export type Panel = {
     installationId: number;
     typeId: number;
     angle: string;
-    area: string;
+    area: number;
     operational: "true" | "false";
 };
 
@@ -32,7 +32,7 @@ export type BatteryType = {
     id: number;
     type: string;
     name: string;
-    capacity: string;
+    capacity: number;
     maxPower: string;
     maxDischarging: string;
     efficiency: string;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Installation, PanelType, BatteryType, Panel, Battery } from "../types/DeviceType";
+import { ListStatsGrid } from '../components/ListStatsGrid'
 
 
 export default function Installations() {
@@ -8,14 +9,14 @@ export default function Installations() {
             id: 1,
             type: "Panneau",
             name: "Mono 400 Wc",
-            power: "400 Wc",
+            power: 400,
             efficiency: "100%",
         },
         {
             id: 2,
             type: "Panneau",
             name: "Poly 330 Wc",
-            power: "330 Wc",
+            power: 330,
             efficiency: "85%",
         }
     ];
@@ -25,7 +26,7 @@ export default function Installations() {
             id: 1,
             type: "Batterie",
             name: "Plomb 1,2 kWh",
-            capacity: "1200 Wh",
+            capacity: 1200,
             maxPower: "1000 W",
             maxDischarging: "500 W",
             efficiency: "100%",
@@ -57,7 +58,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "50°",
-            area: "20 m²",
+            area: 20,
             operational: "false"
         },
         {
@@ -65,7 +66,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "10°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         },
         {
@@ -73,7 +74,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 1,
             angle: "20°",
-            area: "3 m²",
+            area: 3,
             operational: "true"
         },
         {
@@ -81,7 +82,7 @@ export default function Installations() {
             installationId: 1,
             typeId: 2,
             angle: "20°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         },
         {
@@ -89,7 +90,7 @@ export default function Installations() {
             installationId: 2,
             typeId: 1,
             angle: "50°",
-            area: "20 m²",
+            area: 20,
             operational: "true"
         },
         {
@@ -97,7 +98,7 @@ export default function Installations() {
             installationId: 2,
             typeId: 1,
             angle: "10°",
-            area: "5 m²",
+            area: 5,
             operational: "true"
         }
     ]
@@ -127,6 +128,13 @@ export default function Installations() {
     const [selectedInstallation, setSelectedInstallation] = useState(installations[0]);
     const [selectedVisibility, setSelectedVisibility] = useState(true);
 
+    const stats = [
+        { title: "Puissance crête", value: peakPower(panels, panelsTypes, selectedInstallation.id), unit: "Wc" },
+        { title: "Capacité batterie", value: batteryCapacity(batteries, batteriesTypes, selectedInstallation.id), unit: "Wh" },
+        { title: "Panneaux actifs", value: activePanels(panels, selectedInstallation.id) },
+        { title: "Batteries actives", value: activeBatteries(batteries, selectedInstallation.id) },
+        { title: "Surface totale", value: totalSurface(panels, selectedInstallation.id), unit: "m²" },
+    ];
 
     return (
         <>
@@ -158,6 +166,9 @@ export default function Installations() {
                 </table>
             </div>
 
+            <div className="overflow-x-auto rounded-lg mt-6">
+                <ListStatsGrid stats={stats} />
+            </div>
 
             <div className="overflow-x-auto rounded-lg mt-6">
                 <table className="w-full border-collapse">
@@ -199,14 +210,54 @@ function SvgEye(open: boolean) {
     );
 };
 
+function peakPower(panels: Panel[], panelsTypes: PanelType[], installationId: number) {
+    let power = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        power += (panelsTypes.find(pt => pt.id === p.typeId)?.power || 0);
+    }
+    return power;
+}
+
+function batteryCapacity(batteries: Battery[], batteryTypes: BatteryType[], installationId: number) {
+    let capacity = 0;
+    for (const b of batteries.filter(b => b.installationId === installationId)) {
+        capacity += (batteryTypes.find(bt => bt.id === b.typeId)?.capacity || 0);
+    }
+    return capacity;
+}
+
+function activePanels(panels: Panel[], installationId: number) {
+    let active = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        active += (p.operational === "true" ? 1 : 0);
+    }
+    return active;
+}
+
+function activeBatteries(batteries: Battery[], installationId: number) {
+    let active = 0;
+    for (const b of batteries.filter(b => b.installationId === installationId)) {
+        active += (b.operational === "true" ? 1 : 0);
+    }
+    return active;
+}
+
+function totalSurface(panels: Panel[], installationId: number) {
+    let surface = 0;
+    for (const p of panels.filter(p => p.installationId === installationId)) {
+        surface += p.area;
+    }
+    return surface;
+}
+
 function featuresPanel(installationId: number, panels: Panel[], panelType: PanelType) {
     const power = panelType.power;
     const efficiency = panelType.efficiency;
     let area = 0;
     for (const p of panels.filter(p => p.installationId === installationId && p.typeId === panelType.id)) {
-        area += Number.parseFloat(p.area);
+        area += p.area;
     }
-    return power + " - " + area + " m² - " + efficiency;
+    return power + " Wc - " + area + " m² - " + efficiency;
 }
 
 function featuresBattery(batteryType: BatteryType) {
@@ -214,7 +265,7 @@ function featuresBattery(batteryType: BatteryType) {
     const maxPower = batteryType.maxPower;
     const maxDischarging = batteryType.maxDischarging;
     const efficiency = batteryType.efficiency;
-    return capacity + " - " + maxPower + " - " + maxDischarging + " - " + efficiency;
+    return capacity + " Wh - " + maxPower + " - " + maxDischarging + " - " + efficiency;
 }
 
 function quantityDevice(installationId: number, panels: Panel[], batteries: Battery[], device: PanelType | BatteryType) {
