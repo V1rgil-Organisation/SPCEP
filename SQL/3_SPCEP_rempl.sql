@@ -11,6 +11,17 @@ VALUES
     ('alice', 'alice123', FALSE),
     ('bob', 'bob123', FALSE);
 
+/* ============================================================
+   Données : Parameter
+   
+   note : only execute this part if you have already inserted users in the User 
+   table without their parameters in the Parameter table. Otherwise, you can skip this part.
+   ============================================================ */
+--    INSERT INTO Parameter (user_id)
+--    VALUES
+--        (1),
+--        (2),
+--        (3);
 
 /* ============================================================
    Données : Installation
