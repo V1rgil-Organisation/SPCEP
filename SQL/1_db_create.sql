@@ -2,7 +2,7 @@
    Table : User
    ============================================================ */
 
-CREATE TABLE User (
+CREATE TABLE user (
     id       INT UNSIGNED AUTO_INCREMENT,
     name     VARCHAR(100) NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE User (
    Table : Installation
    ============================================================ */
 
-CREATE TABLE Installation (
+CREATE TABLE installation (
     id      INT UNSIGNED AUTO_INCREMENT,
     nom     VARCHAR(100) NOT NULL,
     user_id INT UNSIGNED NULL,
@@ -27,7 +27,7 @@ CREATE TABLE Installation (
 
     CONSTRAINT fk_installation_user
         FOREIGN KEY (user_id)
-        REFERENCES User(id)
+        REFERENCES user (id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
@@ -36,7 +36,7 @@ CREATE TABLE Installation (
    Table : Scenario
    ============================================================ */
 
-CREATE TABLE Scenario (
+CREATE TABLE scenario (
     id          INT UNSIGNED AUTO_INCREMENT,
     name        VARCHAR(100) NOT NULL,
     description VARCHAR(255) NULL,
@@ -48,7 +48,7 @@ CREATE TABLE Scenario (
 
     CONSTRAINT fk_scenario_user
         FOREIGN KEY (user_id)
-        REFERENCES User(id)
+        REFERENCES user (id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
@@ -57,7 +57,7 @@ CREATE TABLE Scenario (
    Table : Period
    ============================================================ */
 
-CREATE TABLE Period (
+CREATE TABLE period (
     id           INT UNSIGNED AUTO_INCREMENT,
     date_end     DATETIME NOT NULL,
     id_scenario  INT UNSIGNED NOT NULL,
@@ -69,7 +69,7 @@ CREATE TABLE Period (
 
     CONSTRAINT fk_period_scenario
         FOREIGN KEY (id_scenario)
-        REFERENCES Scenario(id)
+        REFERENCES scenario(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 
@@ -81,7 +81,7 @@ CREATE TABLE Period (
    Table : WeatherType
    ============================================================ */
 
-CREATE TABLE WeatherType (
+CREATE TABLE weather_type (
     name               VARCHAR(100),
     default_efficiency DECIMAL(5,2) NOT NULL,
 
@@ -96,7 +96,7 @@ CREATE TABLE WeatherType (
    Table : Weather
    ============================================================ */
 
-CREATE TABLE Weather (
+CREATE TABLE weather (
     id           INT UNSIGNED AUTO_INCREMENT,
     weather_type VARCHAR(100) NOT NULL,
     efficiency   DECIMAL(5,2) NOT NULL,
@@ -106,7 +106,7 @@ CREATE TABLE Weather (
 
     CONSTRAINT fk_weather_type
         FOREIGN KEY (weather_type)
-        REFERENCES WeatherType(name)
+        REFERENCES weather_type (name)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
     
@@ -118,7 +118,7 @@ CREATE TABLE Weather (
    Table : Weather_application
    ============================================================ */
 
-CREATE TABLE Weather_application (
+CREATE TABLE weather_application (
     period_id  INT UNSIGNED,
     weather_id INT UNSIGNED,
     weather_weight INT NOT NULL,
@@ -128,13 +128,13 @@ CREATE TABLE Weather_application (
 
     CONSTRAINT fk_weather_application_period
         FOREIGN KEY (period_id)
-        REFERENCES Period(id)
+        REFERENCES period(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 
     CONSTRAINT fk_weather_application_weather
         FOREIGN KEY (weather_id)
-        REFERENCES Weather(id)
+        REFERENCES weather(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
@@ -143,7 +143,7 @@ CREATE TABLE Weather_application (
    Table : Panel_type
    ============================================================ */
 
-CREATE TABLE Panel_type (
+CREATE TABLE panel_type (
     id         INT UNSIGNED AUTO_INCREMENT,
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
@@ -160,7 +160,7 @@ CREATE TABLE Panel_type (
    Table : Panel
    ============================================================ */
 
-CREATE TABLE Panel (
+CREATE TABLE panel (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
@@ -173,13 +173,13 @@ CREATE TABLE Panel (
 
     CONSTRAINT fk_panel_installation
         FOREIGN KEY (installation_id)
-        REFERENCES Installation(id)
+        REFERENCES installation(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 
     CONSTRAINT fk_panel_type
         FOREIGN KEY (type_id)
-        REFERENCES Panel_type(id)
+        REFERENCES panel_type(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
@@ -188,7 +188,7 @@ CREATE TABLE Panel (
    Table : Battery_type
    ============================================================ */
 
-CREATE TABLE Battery_type (
+CREATE TABLE battery_type (
     id              INT UNSIGNED AUTO_INCREMENT,
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
@@ -207,7 +207,7 @@ CREATE TABLE Battery_type (
    Table : Battery
    ============================================================ */
 
-CREATE TABLE Battery (
+CREATE TABLE battery (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
@@ -218,13 +218,13 @@ CREATE TABLE Battery (
 
     CONSTRAINT fk_battery_installation
         FOREIGN KEY (installation_id)
-        REFERENCES Installation(id)
+        REFERENCES installation(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 
     CONSTRAINT fk_battery_type
         FOREIGN KEY (type_id)
-        REFERENCES Battery_type(id)
+        REFERENCES battery_type(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
@@ -232,7 +232,7 @@ CREATE TABLE Battery (
 /* ============================================================
    Table : Parameter
    ============================================================ */
-CREATE TABLE Parameter (
+CREATE TABLE parameter (
     id         INT UNSIGNED AUTO_INCREMENT,
     user_id    INT UNSIGNED NOT NULL,
     latitude  DECIMAL(8,6) NULL,
@@ -241,7 +241,7 @@ CREATE TABLE Parameter (
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
         FOREIGN KEY (user_id)
-        REFERENCES User(id)
+        REFERENCES user (id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 

@@ -2,7 +2,7 @@
    Données : User
    ============================================================ */
 
-INSERT INTO User (name, password, admin)
+INSERT INTO user (name, password, admin)
 VALUES
     ('admin', 'admin123', TRUE),
     ('alice', 'alice123', FALSE),
@@ -24,7 +24,7 @@ VALUES
    Données : Installation
    ============================================================ */
 
-INSERT INTO Installation (nom, user_id)
+INSERT INTO installation (nom, user_id)
 VALUES
     ('Installation Alice', 2),
     ('Installation Bob', 3),
@@ -35,7 +35,7 @@ VALUES
    Données : Scenario
    ============================================================ */
 
-INSERT INTO Scenario (name, description, date_start, user_id)
+INSERT INTO scenario (name, description, date_start, user_id)
 VALUES
     (
         'Été 2026',
@@ -61,7 +61,7 @@ VALUES
    Données : Period
    ============================================================ */
 
-INSERT INTO Period (
+INSERT INTO period (
     date_end,
     id_scenario,
     temperature
@@ -78,7 +78,7 @@ VALUES
    Données : WeatherType
    ============================================================ */
 
-INSERT INTO WeatherType (
+INSERT INTO weather_type (
     name,
     default_efficiency
 )
@@ -93,7 +93,7 @@ VALUES
    Données : Weather
    ============================================================ */
 
-INSERT INTO Weather (
+INSERT INTO weather (
     weather_type,
     efficiency
 )
@@ -108,7 +108,7 @@ VALUES
    Données : Weather_application
    ============================================================ */
 
-INSERT INTO Weather_application (
+INSERT INTO weather_application (
     period_id,
     weather_id,
     weather_weight
@@ -128,7 +128,7 @@ VALUES
    Données : Panel_type
    ============================================================ */
 
-INSERT INTO Panel_type (
+INSERT INTO panel_type (
     name,
     power,
     efficiency
@@ -143,7 +143,7 @@ VALUES
    Données : Panel
    ============================================================ */
 
-INSERT INTO Panel (
+INSERT INTO panel (
     installation_id,
     type_id,
     angle,
@@ -163,7 +163,7 @@ VALUES
    Données : Battery_type
    ============================================================ */
 
-INSERT INTO Battery_type (
+INSERT INTO battery_type (
     name,
     capacity,
     max_power,
@@ -180,7 +180,7 @@ VALUES
    Données : Battery
    ============================================================ */
 
-INSERT INTO Battery (
+INSERT INTO battery (
     installation_id,
     type_id,
     operational

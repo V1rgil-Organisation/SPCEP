@@ -19,7 +19,7 @@ BEGIN
 
     SELECT MAX(date_end)
     INTO end_period
-    FROM Period
+    FROM period
     WHERE id_scenario = scenario_id;
 
     RETURN end_period;
@@ -45,15 +45,15 @@ BEGIN
 
     SELECT MAX(date_end)
     INTO start_period
-    FROM Period
+    FROM period
     WHERE id_scenario = (
         SELECT id_scenario
-        FROM Period
+        FROM period
         WHERE id = period_id
     )
     AND date_end < (
         SELECT date_end
-        FROM Period
+        FROM period
         WHERE id = period_id
     );
 
@@ -61,10 +61,10 @@ BEGIN
         start_period,
         (
             SELECT date_start
-            FROM Scenario
+            FROM scenario
             WHERE id = (
                 SELECT id_scenario
-                FROM Period
+                FROM period
                 WHERE id = period_id
             )
         )
@@ -82,10 +82,10 @@ END$$
 DROP TRIGGER IF EXISTS ADD_PARAMETERS_AFTER_INSERT;
 
 CREATE TRIGGER ADD_PARAMETERS_AFTER_INSERT
-AFTER INSERT ON User
+AFTER INSERT ON user
 FOR EACH ROW
 BEGIN
-    INSERT INTO Parameter (user_id)
+    INSERT INTO parameter (user_id)
     VALUES (NEW.id);
 END$$
 
