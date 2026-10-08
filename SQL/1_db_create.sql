@@ -235,13 +235,19 @@ CREATE TABLE Battery (
 CREATE TABLE Parameter (
     id         INT UNSIGNED AUTO_INCREMENT,
     user_id    INT UNSIGNED NOT NULL,
-    latitude   INT NULL,
-    longitude  INT NULL,
+    latitude  DECIMAL(8,6) NULL,
+    longitude DECIMAL(9,6) NULL,
     CONSTRAINT pk_parameter PRIMARY KEY (id),
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
         FOREIGN KEY (user_id)
         REFERENCES User(id)
         ON UPDATE CASCADE
-        ON DELETE CASCADE
+        ON DELETE CASCADE,
+
+    CONSTRAINT chk_parameter_latitude
+        CHECK (latitude >= -90 AND latitude <= 90),
+
+    CONSTRAINT chk_parameter_longitude
+        CHECK (longitude >= -180 AND longitude <= 180)
 );
