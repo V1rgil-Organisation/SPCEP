@@ -71,4 +71,22 @@ BEGIN
     );
 END$$
 
+
+/*
+   Trigger: ADD_PARAMETERS_AFTER_INSERT
+   Description: Automatically inserts a new record into the Parameter table
+                after a new User is inserted.
+   Trigger Event: AFTER INSERT on User table
+*/
+
+DROP TRIGGER IF EXISTS ADD_PARAMETERS_AFTER_INSERT;
+
+CREATE TRIGGER ADD_PARAMETERS_AFTER_INSERT
+AFTER INSERT ON User
+FOR EACH ROW
+BEGIN
+    INSERT INTO Parameter (user_id)
+    VALUES (NEW.id);
+END$$
+
 DELIMITER ;

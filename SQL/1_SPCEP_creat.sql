@@ -240,3 +240,20 @@ CREATE TABLE Battery (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+/* ============================================================
+   Table : Parameter
+   ============================================================ */
+CREATE TABLE Parameter (
+    id         INT UNSIGNED AUTO_INCREMENT,
+    user_id    INT UNSIGNED NOT NULL,
+    latitude   INT NULL,
+    longitude  INT NULL,
+    CONSTRAINT pk_parameter PRIMARY KEY (id),
+    CONSTRAINT uq_parameter_user UNIQUE (user_id),
+    CONSTRAINT fk_parameter_user
+        FOREIGN KEY (user_id)
+        REFERENCES User(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
