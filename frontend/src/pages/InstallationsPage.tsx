@@ -194,7 +194,7 @@ export default function InstallationsPage() {
 
 function SvgEye(open: boolean) {
     return (
-        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" className="inline-block mr-2">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="inline-block mr-2">
             {open ?
                 <>
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
