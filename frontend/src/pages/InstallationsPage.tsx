@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { Installation, PanelType, BatteryType, Panel, Battery } from "../types/DeviceType";
-import { ListStatsGrid } from '../components/ListStatsGrid'
+import type { Installation, PanelType, BatteryType, Panel, Battery } from "../shared/types/DeviceType";
+import { ListStatsGrid } from '../shared/components/ListStatsGrid.tsx'
 
 
-export default function Installations() {
+export default function InstallationsPage() {
     const panelsTypes: PanelType[] = [
         {
             id: 1,

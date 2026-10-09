@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react';
 
-import Dashboard from '../pages/Dashboard';
-import Installations from '../pages/Installations';
-import Scenarios from '../pages/Scenarios';
-import ServerMetrics from '../pages/ServerMetrics';
-import History from '../pages/History';
+import DashboardPage from '../pages/DashboardPage.tsx';
+import InstallationsPage from '../pages/InstallationsPage.tsx';
+import ScenariosPage from '../pages/./ScenariosPage.tsx';
+import ServerMetricsPage from '../pages/ServerMetricsPage.tsx';
+import HistoryPage from '../pages/HistoryPage.tsx';
 import SettingsPage from '../pages/SettingsPage.tsx';
 
 export type PageConfig = {
@@ -18,27 +18,27 @@ export const PAGES: PageConfig[] = [
     {
         name: 'Dashboard',
         path: '/',
-        component: Dashboard,
+        component: DashboardPage,
     },
     {
         name: 'Installations',
         path: '/installations',
-        component: Installations,
+        component: InstallationsPage,
     },
     {
         name: 'Scénarios',
         path: '/scenarios',
-        component: Scenarios,
+        component: ScenariosPage,
     },
     {
         name: 'Mesures serveur',
         path: '/server-metrics',
-        component: ServerMetrics,
+        component: ServerMetricsPage,
     },
     {
         name: 'Historique',
         path: '/history',
-        component: History,
+        component: HistoryPage,
     },
     {
         name: 'Paramètres',

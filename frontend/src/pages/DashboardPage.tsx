@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { ListStatsGrid } from '../components/ListStatsGrid'
+import { ListStatsGrid } from '../shared/components/ListStatsGrid.tsx'
 
-function Dashboard() {
+function DashboardPage() {
   const [menus, setMenus] = useState([
     {title: "Scenarios", list: ["Option A", "Option B", "Option C"], selected: null},
     {title: "Charge sur le serveur", list: ["Faible", "Moyenne", "Forte"], selected: null},
@@ -43,5 +43,5 @@ function Dashboard() {
   </>);
 }
 
-export default Dashboard
+export default DashboardPage
   
