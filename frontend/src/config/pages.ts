@@ -5,7 +5,7 @@ import Installations from '../pages/Installations';
 import Scenarios from '../pages/Scenarios';
 import ServerMetrics from '../pages/ServerMetrics';
 import History from '../pages/History';
-import Settings from '../pages/Settings';
+import SettingsPage from '../pages/SettingsPage.tsx';
 
 export type PageConfig = {
     name: string;
@@ -43,6 +43,6 @@ export const PAGES: PageConfig[] = [
     {
         name: 'Paramètres',
         path: '/settings',
-        component: Settings,
+        component: SettingsPage,
     },
 ];
