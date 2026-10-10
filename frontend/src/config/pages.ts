@@ -1,11 +1,14 @@
-import type { ComponentType } from 'react';
+import type {ComponentType} from 'react';
 
-import DashboardPage from '../pages/DashboardPage.tsx';
-import InstallationsPage from '../pages/InstallationsPage.tsx';
-import ScenariosPage from '../pages/./ScenariosPage.tsx';
-import ServerMetricsPage from '../pages/ServerMetricsPage.tsx';
-import HistoryPage from '../pages/HistoryPage.tsx';
-import SettingsPage from '../pages/SettingsPage.tsx';
+import {
+    DashboardPage,
+    InstallationsPage,
+    ScenariosPage,
+    ServerMetricsPage,
+    HistoryPage,
+    SettingsPage,
+    InstallationsDevPage
+} from '../pages'
 
 export type PageConfig = {
     name: string;
@@ -24,6 +27,12 @@ export const PAGES: PageConfig[] = [
         name: 'Installations',
         path: '/installations',
         component: InstallationsPage,
+    },
+    {
+        name: 'InstallationsDev',
+        path: '/installations-dev',
+        component: InstallationsDevPage,
+        showInNavigation: false,
     },
     {
         name: 'Scénarios',
