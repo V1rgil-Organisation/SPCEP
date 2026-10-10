@@ -20,6 +20,7 @@ CREATE TABLE user (
 CREATE TABLE installation (
     id      INT UNSIGNED AUTO_INCREMENT,
     nom     VARCHAR(100) NOT NULL,
+    description VARCHAR(255) NULL,
     user_id INT UNSIGNED NULL,
 
     CONSTRAINT pk_installation

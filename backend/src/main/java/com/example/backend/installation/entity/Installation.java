@@ -17,6 +17,10 @@ public class Installation {
     @Column(name = "nom", nullable = false, length = 100)
     private String nom;
 
+    @Size(max = 255)
+    @Column(name = "description")
+    private String description;
+
     public Integer getId() {
         return id;
     }
@@ -31,6 +35,14 @@ public class Installation {
 
     public void setNom(String nom) {
         this.nom = nom;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
 }
