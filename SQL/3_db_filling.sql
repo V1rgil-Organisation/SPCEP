@@ -24,7 +24,7 @@ VALUES
    Données : Installation
    ============================================================ */
 
-INSERT INTO installation (nom, description, user_id)
+INSERT INTO installation (name, description, user_id)
 VALUES
     ('Installation1','Description Installation 1', 2),
     ('Installation2','', 3),

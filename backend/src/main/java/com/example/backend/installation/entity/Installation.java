@@ -14,8 +14,8 @@ public class Installation {
 
     @Size(max = 100)
     @NotNull
-    @Column(name = "nom", nullable = false, length = 100)
-    private String nom;
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
 
     @Size(max = 255)
     @Column(name = "description")
@@ -29,12 +29,12 @@ public class Installation {
         this.id = id;
     }
 
-    public String getNom() {
-        return nom;
+    public String getName() {
+        return name;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
