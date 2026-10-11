@@ -1,8 +1,13 @@
 package com.example.backend.installation.entity;
 
+import com.example.backend.battery.entity.Battery;
+import com.example.backend.panel.entity.Panel;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "installation")
@@ -20,6 +25,12 @@ public class Installation {
     @Size(max = 255)
     @Column(name = "description")
     private String description;
+
+    @OneToMany(mappedBy = "installation")
+    private Set<Battery> batteries = new LinkedHashSet<>();
+
+    @OneToMany(mappedBy = "installation")
+    private Set<Panel> panels = new LinkedHashSet<>();
 
     public Integer getId() {
         return id;
@@ -43,6 +54,22 @@ public class Installation {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Set<Battery> getBatteries() {
+        return batteries;
+    }
+
+    public void setBatteries(Set<Battery> batteries) {
+        this.batteries = batteries;
+    }
+
+    public Set<Panel> getPanels() {
+        return panels;
+    }
+
+    public void setPanels(Set<Panel> panels) {
+        this.panels = panels;
     }
 
 }

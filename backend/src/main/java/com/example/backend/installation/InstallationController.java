@@ -1,6 +1,6 @@
 package com.example.backend.installation;
 
-import com.example.backend.installation.entity.Installation;
+import com.example.backend.installation.dto.InstallationResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -38,8 +38,7 @@ public class InstallationController {
                     description = "Installations successfully retrieved."
             )
     })
-    public ResponseEntity<@NonNull List<Installation>> getAllInstallations() {
-        List<Installation> installations = installationService.getAllInstallations();
-        return ResponseEntity.ok(installations);
+    public ResponseEntity<@NonNull List<InstallationResponse>> getAllInstallations() {
+        return ResponseEntity.ok(installationService.getAllInstallations());
     }
 }

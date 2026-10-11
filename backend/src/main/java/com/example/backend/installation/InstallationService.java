@@ -1,6 +1,5 @@
 package com.example.backend.installation;
-
-import com.example.backend.installation.entity.Installation;
+import com.example.backend.installation.dto.InstallationResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,7 +13,14 @@ public class InstallationService {
         this.installationRepository = installationRepository;
     }
 
-    public List<Installation> getAllInstallations() {
-        return installationRepository.findAll();
+    public List<InstallationResponse> getAllInstallations() {
+        return installationRepository.findAll()
+                .stream()
+                .map(installation -> new InstallationResponse(
+                        installation.getId(),
+                        installation.getName(),
+                        installation.getDescription()
+                ))
+                .toList();
     }
 }
