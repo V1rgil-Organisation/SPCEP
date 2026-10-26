@@ -158,10 +158,6 @@ public class PanelTypeController {
             @ApiResponse(
                     responseCode = "404",
                     description = "Panel type not found."
-            ),
-            @ApiResponse(
-                    responseCode = "409",
-                    description = "Panel type is referenced by existing panels."
             )
     })
     public ResponseEntity<Void> deletePanelType(
