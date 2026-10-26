@@ -1,5 +1,7 @@
 package com.example.backend.paneltype;
 
+import com.example.backend.panel.PanelRepository;
+import com.example.backend.panel.entity.Panel;
 import com.example.backend.paneltype.dto.PanelTypeRequest;
 import com.example.backend.paneltype.dto.PanelTypeResponse;
 import com.example.backend.paneltype.entity.PanelType;
@@ -15,9 +17,11 @@ import java.util.List;
 public class PanelTypeService {
 
     private final PanelTypeRepository panelTypeRepository;
+    private final PanelRepository panelRepository;
 
-    public PanelTypeService(PanelTypeRepository panelTypeRepository) {
+    public PanelTypeService(PanelTypeRepository panelTypeRepository, PanelRepository panelRepository) {
         this.panelTypeRepository = panelTypeRepository;
+        this.panelRepository = panelRepository;
     }
 
     @Transactional(readOnly = true)
@@ -53,6 +57,8 @@ public class PanelTypeService {
     @Transactional
     public void deletePanelType(Integer id) {
         PanelType panelType = findPanelTypeById(id);
+        List<Panel> panelsForPanelType = panelRepository.findByType_Id(id);
+        panelRepository.deleteAll(panelsForPanelType);
         panelTypeRepository.delete(panelType);
     }
 
