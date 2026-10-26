@@ -1,6 +1,7 @@
 package com.example.backend.batterytype;
 
 import com.example.backend.battery.BatteryRepository;
+import com.example.backend.battery.entity.Battery;
 import com.example.backend.batterytype.dto.BatteryTypeRequest;
 import com.example.backend.batterytype.dto.BatteryTypeResponse;
 import com.example.backend.batterytype.entity.BatteryType;
@@ -72,15 +73,8 @@ public class BatteryTypeService {
     @Transactional
     public void deleteBatteryType(Integer id) {
         BatteryType batteryType = findBatteryTypeById(id);
-
-        if (batteryRepository.existsByType_Id(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Cannot delete battery type with id " + id
-                            + " because it is still used by batteries."
-            );
-        }
-
+        List<Battery> batteriesForBatteryType = batteryRepository.findByType_Id(id);
+        batteryRepository.deleteAll(batteriesForBatteryType);
         batteryTypeRepository.delete(batteryType);
     }
 

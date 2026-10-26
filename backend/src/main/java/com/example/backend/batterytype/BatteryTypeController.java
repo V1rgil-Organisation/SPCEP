@@ -131,10 +131,6 @@ public class BatteryTypeController {
             @ApiResponse(responseCode = "404",
                     description = "Battery type not found.",
                     content = @Content
-            ),
-            @ApiResponse(responseCode = "409",
-                    description = "Battery type is still used by batteries.",
-                    content = @Content
             )
     })
     public ResponseEntity<@NonNull Void> deleteBatteryType(
