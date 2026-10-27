@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "Authentication", description = "API for managing authentication")
+@Tag(name = "Authentication", description = "Endpoints used to manage user authentication")
 public class AuthController {
 
     private final AuthService authService;

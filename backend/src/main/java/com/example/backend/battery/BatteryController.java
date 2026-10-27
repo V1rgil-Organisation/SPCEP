@@ -22,7 +22,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@Tag(name = "Battery", description = "API for managing batteries")
+@Tag(name = "Battery", description = "Endpoints used to manage batteries")
 @SecurityRequirement(name = "bearerAuth")
 public class BatteryController {
 

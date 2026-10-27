@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/api/battery-types")
 @Tag(
         name = "Battery Type",
-        description = "API for managing battery types"
+        description = "Endpoints used to manage battery types"
 )
 @SecurityRequirement(name = "bearerAuth")
 public class BatteryTypeController {
