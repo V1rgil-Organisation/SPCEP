@@ -2,6 +2,7 @@ package com.example.backend.parameter;
 
 import com.example.backend.parameter.dto.ParameterRequest;
 import com.example.backend.parameter.entity.Parameter;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
         name = "Parameter",
         description = "Endpoints used to manage application parameters."
 )
+@SecurityRequirement(name = "bearerAuth")
 public class ParameterController {
 
     private final ParameterService parameterService;

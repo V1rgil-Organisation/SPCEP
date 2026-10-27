@@ -4,6 +4,7 @@ import com.example.backend.installation.dto.InstallationResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import java.util.List;
         name = "Installation",
         description = "Endpoints used to manage installations."
 )
+@SecurityRequirement(name = "bearerAuth")
 public class InstallationController {
 
     private final InstallationService installationService;

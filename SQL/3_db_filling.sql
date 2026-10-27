@@ -4,9 +4,9 @@
 
 INSERT INTO user (name, password, admin)
 VALUES
-    ('admin', 'admin123', TRUE),
-    ('alice', 'alice123', FALSE),
-    ('bob', 'bob123', FALSE);
+    ('admin', '$2a$10$ezgkfjm0GXyuqmkkz7xDhutX4nDcx.O1O11eR1JLgLUBpGVph1xH6', TRUE), # password: admin123
+    ('alice', '$2a$10$udgdQdbBJnokiry/5/7zYe12lKZPc2fqkgV6K2khBe2nxTEcQPnFS', FALSE), # password: alice123
+    ('bob', '$2a$10$TH9IlkLdPclXWa00tOqmfufM.7dHzZvIuMl9QkEzAGxLhFAcxTN0.', FALSE); # password: bob123
 
 /* ============================================================
    Données : Parameter
