@@ -35,7 +35,7 @@ public class AuthController {
                             schema = @Schema(implementation = AuthResponse.class)
                     )
             ),
-            @ApiResponse(responseCode = "403",
+            @ApiResponse(responseCode = "401",
                     description = "Invalid credentials.",
                     content = @Content
             )
