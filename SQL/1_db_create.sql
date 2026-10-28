@@ -236,8 +236,8 @@ CREATE TABLE battery (
 CREATE TABLE parameter (
     id         INT UNSIGNED AUTO_INCREMENT,
     user_id    INT UNSIGNED NOT NULL,
-    latitude  DECIMAL(8,6) NULL,
-    longitude DECIMAL(9,6) NULL,
+    latitude  DECIMAL(8,6) NOT NULL,
+    longitude DECIMAL(9,6) NOT NULL,
     CONSTRAINT pk_parameter PRIMARY KEY (id),
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
