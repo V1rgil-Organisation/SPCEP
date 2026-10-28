@@ -1,15 +1,16 @@
 package com.example.backend.parameter;
 
 import com.example.backend.parameter.dto.ParameterRequest;
-import com.example.backend.parameter.entity.Parameter;
+import com.example.backend.parameter.dto.ParameterResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -30,23 +31,36 @@ public class ParameterController {
         this.parameterService = parameterService;
     }
 
-    @PostMapping("/api/parameter")
+    @PutMapping("/api/parameter")
     @Operation(
-            summary = "Save application parameters",
-            description = "Saves the parameters provided by the client."
+            summary = "Update application parameters",
+            description = "Updates the parameters provided by the client."
     )
     @ApiResponses({
             @ApiResponse(
                     responseCode = "200",
-                    description = "Parameters successfully saved."
+                    description = "Parameters successfully updated.",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ParameterResponse.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid request body.",
+                    content = @Content
             )
     })
-    public ResponseEntity<@NonNull  Void> saveParameter(
-            @Valid @RequestBody ParameterRequest request) {
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<@NonNull ParameterResponse> saveParameter(
+            @Valid @RequestBody ParameterRequest request,
+            Authentication authentication) {
 
-        parameterService.saveSettings(request);
+        String username = authentication.getName();
 
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(
+                parameterService.saveSettings(request, username)
+        );
     }
 
     @GetMapping("/api/parameter")
@@ -57,16 +71,26 @@ public class ParameterController {
     @ApiResponses({
             @ApiResponse(
                     responseCode = "200",
-                    description = "Parameters successfully retrieved."
+                    description = "Parameters successfully retrieved.",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ParameterResponse.class)
+                    )
             ),
             @ApiResponse(
                     responseCode = "404",
-                    description = "Parameters not found."
+                    description = "Parameters not found.",
+                    content = @Content
             )
     })
-    public ResponseEntity<@NonNull Parameter> getParameter() {
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<ParameterResponse> getParameter(
+            Authentication authentication) {
 
-        Parameter parameter = parameterService.getSettings();
+        String username = authentication.getName();
+
+        ParameterResponse parameter =
+                parameterService.getSettings(username);
 
         return ResponseEntity.ok(parameter);
     }
