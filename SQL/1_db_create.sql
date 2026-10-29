@@ -146,6 +146,7 @@ CREATE TABLE weather_application (
 
 CREATE TABLE panel_type (
     id         INT UNSIGNED AUTO_INCREMENT,
+    user_id    INT UNSIGNED NULL,
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
     efficiency DECIMAL(5,2) NOT NULL,
@@ -154,7 +155,13 @@ CREATE TABLE panel_type (
         PRIMARY KEY (id),
     
     CONSTRAINT chk_panel_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100)
+        CHECK (efficiency >= 0 AND efficiency <= 100),
+
+    CONSTRAINT fk_panel_type_user
+        FOREIGN KEY (user_id)
+        REFERENCES user(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 /* ============================================================

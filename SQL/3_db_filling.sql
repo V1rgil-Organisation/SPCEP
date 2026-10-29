@@ -130,13 +130,15 @@ VALUES
 
 INSERT INTO panel_type (
     name,
+    user_id,
     power,
     efficiency
 )
 VALUES
-    ('SunPower 400W', 400.0, 22.00),
-    ('EcoPanel 300W', 300.0, 20.00),
-    ('SolarMax 450W', 450.0, 23.00);
+    ('Panneau par default', NULL,150.0, 21.00),
+    ('SunPower 400W', 1,400.0, 22.00),
+    ('EcoPanel 300W', 2,300.0, 20.00),
+    ('SolarMax 450W', 3,450.0, 23.00);
 
 
 /* ============================================================
