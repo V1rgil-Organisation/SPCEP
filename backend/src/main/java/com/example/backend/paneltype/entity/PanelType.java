@@ -1,9 +1,12 @@
 package com.example.backend.paneltype.entity;
 
 import com.example.backend.panel.entity.Panel;
+import com.example.backend.user.entity.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.math.BigDecimal;
 import java.util.LinkedHashSet;
@@ -32,6 +35,10 @@ public class PanelType {
 
     @OneToMany(mappedBy = "type")
     private Set<Panel> panels = new LinkedHashSet<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Integer getId() {
         return id;
@@ -71,6 +78,14 @@ public class PanelType {
 
     public void setPanels(Set<Panel> panels) {
         this.panels = panels;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
 }
