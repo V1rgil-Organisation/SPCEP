@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public record PanelTypeResponse(
         Integer id,
-        Integer user_id,
+        Integer userId,
         String name,
         Float power,
         BigDecimal efficiency
