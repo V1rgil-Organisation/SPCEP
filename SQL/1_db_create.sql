@@ -198,6 +198,7 @@ CREATE TABLE panel (
 
 CREATE TABLE battery_type (
     id              INT UNSIGNED AUTO_INCREMENT,
+    user_id         INT UNSIGNED NULL,
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
     max_power       FLOAT NOT NULL,
@@ -208,7 +209,13 @@ CREATE TABLE battery_type (
         PRIMARY KEY (id),
     
     CONSTRAINT chk_battery_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100)
+        CHECK (efficiency >= 0 AND efficiency <= 100),
+
+    CONSTRAINT fk_battery_type_user
+        FOREIGN KEY (user_id)
+        REFERENCES user(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 /* ============================================================

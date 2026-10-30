@@ -166,6 +166,7 @@ VALUES
    ============================================================ */
 
 INSERT INTO battery_type (
+    user_id,
     name,
     capacity,
     max_power,
@@ -173,9 +174,10 @@ INSERT INTO battery_type (
     efficiency
 )
 VALUES
-    ('PowerWall 10', 10.0, 5.0, 4.0, 90.00),
-    ('EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
-    ('SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
+    (NULL, 'Batterie par default',10.0, 5.0, 4.0, 90.00),
+    (1, 'PowerWall 10', 10.0, 5.0, 4.0, 90.00),
+    (2, 'EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
+    (3, 'SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
 
 
 /* ============================================================
