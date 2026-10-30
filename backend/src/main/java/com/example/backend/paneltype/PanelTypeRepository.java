@@ -14,7 +14,9 @@ import java.util.Optional;
 public interface PanelTypeRepository
         extends JpaRepository<@NonNull PanelType, @NonNull Integer> {
 
-    /** Return global types (user = NULL) and user-specific (user = :username) types. */
+    /**
+     * Return global types (user = NULL) and user-specific (user = :username) types.
+     */
     @Query("""
             SELECT pt
             FROM PanelType pt
@@ -23,7 +25,9 @@ public interface PanelTypeRepository
             """)
     List<PanelType> findAllAccessibleByUsername(@Param("username") String username);
 
-    /** Return the panel type with the given ID if it is either global (user = NULL) or belongs to the specified user. */
+    /**
+     * Return the panel type with the given ID if it is either global (user = NULL) or belongs to the specified user.
+     */
     @Query("""
             SELECT pt
             FROM PanelType pt
@@ -36,7 +40,9 @@ public interface PanelTypeRepository
             @Param("username") String username
     );
 
-    /** Return the panel type with the given ID if it belongs to the specified user. */
+    /**
+     * Return the panel type with the given ID if it belongs to the specified user.
+     */
     @Query("""
             SELECT pt
             FROM PanelType pt
