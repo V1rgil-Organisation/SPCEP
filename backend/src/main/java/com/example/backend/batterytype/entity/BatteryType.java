@@ -1,9 +1,12 @@
 package com.example.backend.batterytype.entity;
 
 import com.example.backend.battery.entity.Battery;
+import com.example.backend.user.entity.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.math.BigDecimal;
 import java.util.LinkedHashSet;
@@ -40,6 +43,10 @@ public class BatteryType {
 
     @OneToMany(mappedBy = "type")
     private Set<Battery> batteries = new LinkedHashSet<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Integer getId() {
         return id;
@@ -95,6 +102,14 @@ public class BatteryType {
 
     public void setBatteries(Set<Battery> batteries) {
         this.batteries = batteries;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
 }

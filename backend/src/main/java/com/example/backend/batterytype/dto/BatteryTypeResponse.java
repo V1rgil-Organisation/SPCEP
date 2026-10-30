@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public record BatteryTypeResponse(
         Integer id,
+        Integer userId,
         String name,
         Float capacity,
         Float maxPower,
