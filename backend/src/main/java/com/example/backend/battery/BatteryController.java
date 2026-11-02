@@ -2,27 +2,28 @@ package com.example.backend.battery;
 
 import com.example.backend.battery.dto.BatteryRequest;
 import com.example.backend.battery.dto.BatteryResponse;
-
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-
 import jakarta.validation.Valid;
-
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
-@Tag(name = "Battery", description = "Endpoints used to manage batteries")
+@RequestMapping("/api/installations/{installationId}/batteries")
+@PreAuthorize("hasRole('USER')")
+@Tag(name = "Battery", description = "Endpoints used to manage the batteries of an installation.")
 @SecurityRequirement(name = "bearerAuth")
 public class BatteryController {
 
@@ -32,110 +33,161 @@ public class BatteryController {
         this.batteryService = batteryService;
     }
 
-    @GetMapping("/batteries")
-    @Operation(summary = "Get all batteries")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Batteries successfully retrieved."
+    @GetMapping
+    @Operation(
+            summary = "Get all batteries of an installation",
+            description = "Returns the batteries of a global installation or one owned by the authenticated user."
     )
-    public ResponseEntity<@NonNull  List<@NonNull BatteryResponse>> getAllBatteries() {
-        return ResponseEntity.ok(batteryService.getAllBatteries());
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Batteries successfully retrieved.",
+                    content = @Content(
+                            mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = BatteryResponse.class))
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Installation not found.",
+                    content = @Content
+            )
+    })
+    public ResponseEntity<@NonNull List<@NonNull BatteryResponse>> getAllBatteries(
+            @PathVariable Integer installationId,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(
+                batteryService.getAllBatteries(installationId, authentication.getName())
+        );
     }
 
-    @GetMapping("/batteries/{id}")
-    @Operation(summary = "Get a battery by ID")
+    @GetMapping("/{id}")
+    @Operation(
+            summary = "Get a battery by ID",
+            description = "Returns a battery of a global installation or one owned by the authenticated user."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "200",
+            @ApiResponse(
+                    responseCode = "200",
                     description = "Battery successfully retrieved.",
                     content = @Content(
                             mediaType = "application/json",
                             schema = @Schema(implementation = BatteryResponse.class)
                     )
             ),
-
-            @ApiResponse(responseCode = "404",
-                    description = "Battery not found.",
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Installation or battery not found.",
                     content = @Content
             )
     })
-    public ResponseEntity<@NonNull BatteryResponse> getBatteryById(@PathVariable Integer id) {
-        return ResponseEntity.ok(batteryService.getBatteryById(id));
+    public ResponseEntity<@NonNull BatteryResponse> getBatteryById(
+            @PathVariable Integer installationId,
+            @PathVariable Integer id,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(
+                batteryService.getBatteryById(installationId, id, authentication.getName())
+        );
     }
 
-    @PostMapping("/batteries")
-    @Operation(summary = "Create a battery")
+    @PostMapping
+    @Operation(
+            summary = "Create a battery",
+            description = "Creates a new battery in an installation owned by the authenticated user."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "201",
+            @ApiResponse(
+                    responseCode = "201",
                     description = "Battery successfully created.",
                     content = @Content(
                             mediaType = "application/json",
                             schema = @Schema(implementation = BatteryResponse.class)
                     )
             ),
-            @ApiResponse(responseCode = "400",
+            @ApiResponse(
+                    responseCode = "400",
                     description = "Invalid request data.",
                     content = @Content
             ),
-
-            @ApiResponse(responseCode = "404",
+            @ApiResponse(
+                    responseCode = "404",
                     description = "Installation or battery type not found.",
                     content = @Content
             )
     })
     public ResponseEntity<@NonNull BatteryResponse> createBattery(
-            @Valid @RequestBody BatteryRequest request
+            @PathVariable Integer installationId,
+            @Valid @RequestBody BatteryRequest request,
+            Authentication authentication
     ) {
-        BatteryResponse response = batteryService.createBattery(request);
+        BatteryResponse createdBattery =
+                batteryService.createBattery(installationId, request, authentication.getName());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdBattery);
     }
 
-    @PutMapping("/batteries/{id}")
-    @Operation(summary = "Update a battery")
+    @PutMapping("/{id}")
+    @Operation(
+            summary = "Update a battery",
+            description = "Updates a battery of an installation owned by the authenticated user."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "200",
+            @ApiResponse(
+                    responseCode = "200",
                     description = "Battery successfully updated.",
                     content = @Content(
                             mediaType = "application/json",
                             schema = @Schema(implementation = BatteryResponse.class)
                     )
             ),
-
-            @ApiResponse(responseCode = "400",
+            @ApiResponse(
+                    responseCode = "400",
                     description = "Invalid request data.",
                     content = @Content
             ),
-
-            @ApiResponse(responseCode = "404",
-                    description = "Battery, installation or battery type not found.",
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Installation, battery or battery type not found.",
                     content = @Content
             )
     })
     public ResponseEntity<@NonNull BatteryResponse> updateBattery(
+            @PathVariable Integer installationId,
             @PathVariable Integer id,
-            @Valid @RequestBody BatteryRequest request
+            @Valid @RequestBody BatteryRequest request,
+            Authentication authentication
     ) {
         return ResponseEntity.ok(
-                batteryService.updateBattery(id, request)
+                batteryService.updateBattery(installationId, id, request, authentication.getName())
         );
     }
 
-    @DeleteMapping("/batteries/{id}")
-    @Operation(summary = "Delete a battery")
+    @DeleteMapping("/{id}")
+    @Operation(
+            summary = "Delete a battery",
+            description = "Deletes a battery of an installation owned by the authenticated user."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "204",
+            @ApiResponse(
+                    responseCode = "204",
                     description = "Battery successfully deleted.",
                     content = @Content
             ),
-
-            @ApiResponse(responseCode = "404",
-                    description = "Battery not found.",
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Installation or battery not found.",
                     content = @Content
             )
-
     })
-    public ResponseEntity<@NonNull Void> deleteBattery(@PathVariable Integer id) {
-        batteryService.deleteBattery(id);
+    public ResponseEntity<@NonNull Void> deleteBattery(
+            @PathVariable Integer installationId,
+            @PathVariable Integer id,
+            Authentication authentication
+    ) {
+        batteryService.deleteBattery(installationId, id, authentication.getName());
+
         return ResponseEntity.noContent().build();
     }
 }
