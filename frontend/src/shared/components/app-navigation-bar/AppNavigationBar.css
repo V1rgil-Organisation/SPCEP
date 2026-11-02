@@ -1,0 +1,55 @@
+@reference "../../../index.css";
+
+/*General styles for the app navigation bar component.*/
+.page-content {
+    @apply px-4 py-6;
+}
+
+@media (min-width: 1024px) {
+
+    .page-content {
+        @apply ml-60 px-8;
+    }
+}
+
+.navigation-link-active {
+    @apply text-white;
+}
+
+.navigation-link-inactive {
+    @apply text-slate-400;
+}
+
+/* Styles for the navigation sidebar */
+.navigation-sidebar {
+    @apply fixed hidden h-screen w-60 border-r border-white/10 p-4 lg:block
+}
+
+.navigation-sidebar-title {
+    @apply py-2 text-center
+}
+
+.navigation-sidebar-links {
+    @apply space-y-2
+}
+
+.navigation-sidebar-link {
+    @apply inline-flex w-full justify-start px-4 py-2 text-sm hover:text-white;
+}
+
+.navigation-sidebar-link:hover {
+    @apply text-white;
+}
+
+/* Styles for the navigation mobile bar */
+.navigation-mobile-bar {
+    @apply fixed bottom-0 left-0 right-0 flex justify-between gap-4 border-t border-white/10 px-8 py-2 lg:hidden
+}
+
+.navigation-mobile-bar-link {
+    @apply flex items-center justify-center py-2 text-xs;
+}
+
+.navigation-mobile-bar-link-label {
+    @apply text-[10px];
+}
