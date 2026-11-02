@@ -22,7 +22,7 @@
 
 /* Styles for the navigation sidebar */
 .navigation-sidebar {
-    @apply fixed hidden h-screen w-60 border-r border-white/10 p-4 lg:block
+    @apply fixed hidden h-screen w-60 flex-col border-r border-white/10 p-4 lg:flex
 }
 
 .navigation-sidebar-title {
@@ -39,6 +39,14 @@
 
 .navigation-sidebar-link:hover {
     @apply text-white;
+}
+
+.navigation-sidebar-account {
+    @apply mt-auto flex flex-col gap-2 border-t border-white/10 pt-4;
+}
+
+.navigation-sidebar-account button {
+    @apply text-left text-sm text-slate-400 hover:text-white;
 }
 
 /* Styles for the navigation mobile bar */
