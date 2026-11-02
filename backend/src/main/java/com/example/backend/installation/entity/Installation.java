@@ -2,9 +2,12 @@ package com.example.backend.installation.entity;
 
 import com.example.backend.battery.entity.Battery;
 import com.example.backend.panel.entity.Panel;
+import com.example.backend.user.entity.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -31,6 +34,11 @@ public class Installation {
 
     @OneToMany(mappedBy = "installation")
     private Set<Panel> panels = new LinkedHashSet<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Integer getId() {
         return id;
@@ -70,6 +78,14 @@ public class Installation {
 
     public void setPanels(Set<Panel> panels) {
         this.panels = panels;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
 }

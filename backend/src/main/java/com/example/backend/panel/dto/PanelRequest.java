@@ -6,9 +6,6 @@ import jakarta.validation.constraints.Positive;
 public record PanelRequest(
 
         @NotNull
-        Integer installationId,
-
-        @NotNull
         Integer typeId,
 
         @NotNull
@@ -21,4 +18,5 @@ public record PanelRequest(
         @NotNull
         Boolean operational
 
-) {}
+) {
+}
