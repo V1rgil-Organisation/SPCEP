@@ -4,9 +4,9 @@
 
 INSERT INTO user (name, password, admin)
 VALUES
-    ('admin', 'admin123', TRUE),
-    ('alice', 'alice123', FALSE),
-    ('bob', 'bob123', FALSE);
+    ('admin', '$2a$10$ezgkfjm0GXyuqmkkz7xDhutX4nDcx.O1O11eR1JLgLUBpGVph1xH6', TRUE), # password: admin123
+    ('alice', '$2a$10$udgdQdbBJnokiry/5/7zYe12lKZPc2fqkgV6K2khBe2nxTEcQPnFS', FALSE), # password: alice123
+    ('bob', '$2a$10$TH9IlkLdPclXWa00tOqmfufM.7dHzZvIuMl9QkEzAGxLhFAcxTN0.', FALSE); # password: bob123
 
 /* ============================================================
    Données : Parameter
@@ -24,11 +24,11 @@ VALUES
    Données : Installation
    ============================================================ */
 
-INSERT INTO installation (nom, user_id)
+INSERT INTO installation (name, description, user_id)
 VALUES
-    ('Installation Alice', 2),
-    ('Installation Bob', 3),
-    ('Installation par defaut', NULL);
+    ('Installation1','Description Installation 1', 2),
+    ('Installation2','', 3),
+    ('Installation', 'Installation par defaut' ,NULL);
 
 
 /* ============================================================
@@ -130,13 +130,15 @@ VALUES
 
 INSERT INTO panel_type (
     name,
+    user_id,
     power,
     efficiency
 )
 VALUES
-    ('SunPower 400W', 400.0, 22.00),
-    ('EcoPanel 300W', 300.0, 20.00),
-    ('SolarMax 450W', 450.0, 23.00);
+    ('Panneau par default', NULL,150.0, 21.00),
+    ('SunPower 400W', 1,400.0, 22.00),
+    ('EcoPanel 300W', 2,300.0, 20.00),
+    ('SolarMax 450W', 3,450.0, 23.00);
 
 
 /* ============================================================
@@ -164,6 +166,7 @@ VALUES
    ============================================================ */
 
 INSERT INTO battery_type (
+    user_id,
     name,
     capacity,
     max_power,
@@ -171,9 +174,10 @@ INSERT INTO battery_type (
     efficiency
 )
 VALUES
-    ('PowerWall 10', 10.0, 5.0, 4.0, 90.00),
-    ('EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
-    ('SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
+    (NULL, 'Batterie par default',10.0, 5.0, 4.0, 90.00),
+    (1, 'PowerWall 10', 10.0, 5.0, 4.0, 90.00),
+    (2, 'EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
+    (3, 'SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
 
 
 /* ============================================================

@@ -85,8 +85,8 @@ CREATE TRIGGER ADD_PARAMETERS_AFTER_INSERT
 AFTER INSERT ON user
 FOR EACH ROW
 BEGIN
-    INSERT INTO parameter (user_id)
-    VALUES (NEW.id);
+    INSERT INTO parameter (user_id, longitude, latitude)
+    VALUES (NEW.id, 0.0, 0.0);
 END$$
 
 DELIMITER ;

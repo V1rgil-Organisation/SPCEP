@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ParameterRepository
         extends JpaRepository<@NonNull Parameter,@NonNull Integer> {
+
+    Parameter findByUser_Id(Integer userId);
 }

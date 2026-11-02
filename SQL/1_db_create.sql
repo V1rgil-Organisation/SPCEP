@@ -19,7 +19,8 @@ CREATE TABLE user (
 
 CREATE TABLE installation (
     id      INT UNSIGNED AUTO_INCREMENT,
-    nom     VARCHAR(100) NOT NULL,
+    name     VARCHAR(100) NOT NULL,
+    description VARCHAR(255) NULL,
     user_id INT UNSIGNED NULL,
 
     CONSTRAINT pk_installation
@@ -145,6 +146,7 @@ CREATE TABLE weather_application (
 
 CREATE TABLE panel_type (
     id         INT UNSIGNED AUTO_INCREMENT,
+    user_id    INT UNSIGNED NULL,
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
     efficiency DECIMAL(5,2) NOT NULL,
@@ -153,7 +155,13 @@ CREATE TABLE panel_type (
         PRIMARY KEY (id),
     
     CONSTRAINT chk_panel_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100)
+        CHECK (efficiency >= 0 AND efficiency <= 100),
+
+    CONSTRAINT fk_panel_type_user
+        FOREIGN KEY (user_id)
+        REFERENCES user(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 /* ============================================================
@@ -190,6 +198,7 @@ CREATE TABLE panel (
 
 CREATE TABLE battery_type (
     id              INT UNSIGNED AUTO_INCREMENT,
+    user_id         INT UNSIGNED NULL,
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
     max_power       FLOAT NOT NULL,
@@ -200,7 +209,13 @@ CREATE TABLE battery_type (
         PRIMARY KEY (id),
     
     CONSTRAINT chk_battery_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100)
+        CHECK (efficiency >= 0 AND efficiency <= 100),
+
+    CONSTRAINT fk_battery_type_user
+        FOREIGN KEY (user_id)
+        REFERENCES user(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 /* ============================================================
@@ -235,8 +250,8 @@ CREATE TABLE battery (
 CREATE TABLE parameter (
     id         INT UNSIGNED AUTO_INCREMENT,
     user_id    INT UNSIGNED NOT NULL,
-    latitude  DECIMAL(8,6) NULL,
-    longitude DECIMAL(9,6) NULL,
+    latitude  DECIMAL(8,6) NOT NULL,
+    longitude DECIMAL(9,6) NOT NULL,
     CONSTRAINT pk_parameter PRIMARY KEY (id),
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
