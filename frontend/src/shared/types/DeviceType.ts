@@ -1,14 +1,14 @@
-export type Installation = {
-    id: number;
-    name: string;
-    description: string;
-};  
+// export type Installation = {
+//     id: number;
+//     name: string;
+//     description: string;
+// };  
 
 export type Panel = {
     id: number;
     installationId: number;
     typeId: number;
-    angle: string;
+    angle: number;
     area: number;
     operational: "true" | "false";
 };
@@ -22,18 +22,18 @@ export type Battery = {
 
 export type PanelType = {
     id: number;
-    type: string;
+    userId: number | null;
     name: string;
-    power: string;
-    efficiency: string;
+    power: number;
+    efficiency: number;
 };
 
 export type BatteryType = {
     id: number;
-    type: string;
+    userId: number | null;
     name: string;
     capacity: number;
-    maxPower: string;
-    maxDischarging: string;
-    efficiency: string;
+    maxPower: number;
+    maxDischarging: number;
+    efficiency: number;
 };
