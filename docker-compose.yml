@@ -37,6 +37,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
 
+    env_file:
+      - ./.env
+
     container_name: spcep-frontend
 
     # localhost:5173 -> conteneur:5173
@@ -89,20 +92,20 @@ services:
       - spcep
 
   phpmyadmin:
-      image: phpmyadmin:latest
-      container_name: spcep-phpmyadmin
+    image: phpmyadmin:latest
+    container_name: spcep-phpmyadmin
 
-      environment:
-        PMA_HOST: mysql
-        PMA_PORT: 3306
-        UPLOAD_LIMIT: 64M
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
 
-      # localhost:8081 -> container:80
-      ports:
-        - "8081:80"
+    # localhost:8081 -> container:80
+    ports:
+      - "8081:80"
 
-      networks:
-        - spcep
+    networks:
+      - spcep
 
 volumes:
   backend_maven:
