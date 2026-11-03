@@ -9,18 +9,6 @@ VALUES
     ('bob', '$2a$10$TH9IlkLdPclXWa00tOqmfufM.7dHzZvIuMl9QkEzAGxLhFAcxTN0.', FALSE); # password: bob123
 
 /* ============================================================
-   Données : Parameter
-   
-   note : only execute this part if you have already inserted users in the User 
-   table without their parameters in the Parameter table. Otherwise, you can skip this part.
-   ============================================================ */
---    INSERT INTO Parameter (user_id)
---    VALUES
---        (1),
---        (2),
---        (3);
-
-/* ============================================================
    Données : Installation
    ============================================================ */
 
@@ -153,12 +141,12 @@ INSERT INTO panel (
     operational
 )
 VALUES
-    (1, 1, 30.0, 1.80, TRUE),
-    (1, 1, 30.0, 1.80, TRUE),
-    (1, 2, 30.0, 1.60, TRUE),
-    (2, 3, 35.0, 2.00, TRUE),
-    (2, 3, 35.0, 2.00, FALSE),
-    (3, 2, 25.0, 1.60, TRUE);
+    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
+    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
+    (1, 3, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
+    (2, 4, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
+    (2, 4, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
+    (3, 1, 25.0, 1.60, TRUE);   -- Installation globale : type global uniquement
 
 
 /* ============================================================
@@ -190,7 +178,7 @@ INSERT INTO battery (
     operational
 )
 VALUES
-    (1, 1, TRUE),
-    (2, 2, TRUE),
-    (2, 3, FALSE),
-    (3, 2, TRUE);
+    (1, 1, TRUE),    -- Alice : type global
+    (2, 4, TRUE),    -- Bob : son propre type (SolarStorage 15)
+    (2, 1, FALSE),   -- Bob : type global
+    (3, 1, TRUE);    -- Installation globale : type global uniquement
