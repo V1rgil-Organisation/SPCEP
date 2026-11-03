@@ -4,7 +4,7 @@ interface InstallationsListProps {
     installations: Installation[];
     selectedInstallation: Installation | null;
     onSelectInstallation: (installation: Installation) => void;
-}
+} 
 
 export default function InstallationsList({
                                               installations,
