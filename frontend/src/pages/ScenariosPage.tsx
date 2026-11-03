@@ -34,11 +34,45 @@ function ScenariosPage() {
       date_start: new Date("2024-06-01 00:00:00"),
       userId: 1
     },
+    {
+      id: 5,
+      name: "Test week-end",
+      description: "Mon scénario de test.",
+      date_start: new Date("2024-06-01 00:00:00"),
+      userId: 1
+    },
+    {
+      id: 6,
+      name: "Test week-end",
+      description: "Mon scénario de test.",
+      date_start: new Date("2024-06-01 00:00:00"),
+      userId: 1
+    },
+    {
+      id: 7,
+      name: "Test week-end",
+      description: "Mon scénario de test.",
+      date_start: new Date("2024-06-01 00:00:00"),
+      userId: 1
+    },
+    {
+      id: 8,
+      name: "Test week-end",
+      description: "Mon scénario de test.",
+      date_start: new Date("2024-06-01 00:00:00"),
+      userId: 1
+    },
+    {
+      id: 9,
+      name: "Test week-end",
+      description: "Mon scénario de test.",
+      date_start: new Date("2024-06-01 00:00:00"),
+      userId: 1
+    },
   ];
 
   const [selectedScenario, setSelectedScenario] = useState(scenarios[0]);
   const {
-    values,
     isLoading,
     isSaving,
     message,
@@ -56,7 +90,7 @@ function ScenariosPage() {
         </div>
 
         <div className="w-4/5 mt-6">
-          <ScenarioForm 
+          <ScenarioForm
             scenario={selectedScenario}
             isLoading={isLoading}
             isSaving={isSaving}
