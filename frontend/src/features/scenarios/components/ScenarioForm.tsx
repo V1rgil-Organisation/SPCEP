@@ -5,7 +5,7 @@ import './ScenarioForm.css';
 
 
 interface ScenarioFormProps {
-    scenario: Scenario;
+    scenario: Scenario | null;
     isLoading: boolean;
     isSaving: boolean;
     message: FeedbackMessageData | null;
@@ -43,7 +43,7 @@ export default function ScenarioForm({
                                 id="name"
                                 name="name"
                                 type="text"
-                                value={scenario.name}
+                                value={scenario?.name || ""}
                                 onChange={(event) => onFieldChange("name", event.target.value)}
                                 className="scenario-field-input"
                                 placeholder="Nom du scénario"
@@ -56,16 +56,16 @@ export default function ScenarioForm({
                                 Date de début
                             </label>
 
-                            <input
+                            {/* <input
                                 id="date_start"
                                 name="date_start"
                                 type="date"
                                 value={scenario.date_start?.toISOString().split("T")[0] || ""}
                                 onChange={(event) => onFieldChange("date_start", event.target.value)}
-                                className="scenario-field-input"
+                                className="scenario-field-input"    
                                 placeholder="2024-06-01 00:00"
                                 required
-                            />
+                            /> */}
                         </div>
 
                         <div className="scenario-field w-1/3">
@@ -94,7 +94,7 @@ export default function ScenarioForm({
                             <textarea
                                 id="description"
                                 name="description"
-                                value={scenario.description || ""}
+                                value={scenario?.description || ""}
                                 onChange={(event) => onFieldChange("description", event.target.value)}
                                 className="scenario-field-input"
                                 placeholder="Description du scénario"
@@ -102,7 +102,7 @@ export default function ScenarioForm({
                         </div>
                     </div>
 
-                    { scenario.userId == null && (
+                    { scenario?.userId == null && (
                         <div className="rounded-xl border border-blue-500/40 bg-blue-950/40 px-4 py-3 text-sm text-blue-200">
                             Ce scénario est prédéfini et ne peut pas être modifié.
                         </div>

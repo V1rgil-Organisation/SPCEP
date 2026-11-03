@@ -12,8 +12,9 @@ function getErrorMessage(error: unknown): string {
     return 'Une erreur inattendue est survenue.';
 }
 
-export default function useScenarios(selectedScenario: Scenario) {
-    const [values, setValues] = useState<Scenario>(selectedScenario);
+export default function useScenarios() {
+    const [scenarios, setScenarios] = useState<Scenario[]>([]);
+    const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const [message, setMessage] = useState<FeedbackMessageData | null>(null);
@@ -24,25 +25,15 @@ export default function useScenarios(selectedScenario: Scenario) {
         async function loadScenarios() {
             try {
                 const scenarios = await getScenarios();
-                const scenario = scenarios.find(s => s.id === selectedScenario.id);
 
                 if (!isMounted) {
                     return;
                 }
 
-                setValues({
-                    id: scenario?.id ?? 0,
-                    name: scenario?.name == null
-                        ? ''
-                        : String(scenario?.name),
-                    description: scenario?.description == null
-                        ? ''
-                        : String(scenario?.description),
-                    date_start: scenario?.date_start == null
-                        ? ''
-                        : String(scenario?.date_start),
-                    userId: scenario?.userId ?? null,
-                });
+                setScenarios(scenarios);
+                if (scenarios.length > 0) {
+                    setSelectedScenario(scenarios[0]);
+                }
             } catch (error: unknown) {
                 if (!isMounted) {
                     return;
@@ -66,12 +57,25 @@ export default function useScenarios(selectedScenario: Scenario) {
         };
     }, []);
 
+    const selectScenario = useCallback((id: number) => {
+        const selected = scenarios.find(s => s.id === id);
+
+        if (selected) {
+            setSelectedScenario({ ...selected });
+            setMessage(null);
+        }
+    }, [scenarios]);
+
     const updateField = useCallback(
         (field: keyof Scenario, value: string) => {
-            setValues((currentValues) => ({
-                ...currentValues,
-                [field]: value,
-            }));
+            setSelectedScenario(current => {
+                if (!current) return current;
+
+                return {
+                    ...current,
+                    [field]: value,
+                };
+            });
 
             setMessage(null);
         },
@@ -79,25 +83,21 @@ export default function useScenarios(selectedScenario: Scenario) {
     );
 
     const saveScenario = useCallback(async () => {
-        const id = Number(values.id);
-        const name = values.name;
-        const description = values.description;
-        const date_start = values.date_start;
-        const userId = values.userId;
-
-        const scenario: Scenario = {
-            id,
-            name,
-            description,
-            date_start,
-            userId,
-        };
+        if (!selectedScenario) return;
 
         setIsSaving(true);
         setMessage(null);
 
         try {
-            await saveScenarioRequest(scenario);
+            await saveScenarioRequest(selectedScenario);
+
+            setScenarios(current =>
+                current.map(s =>
+                    s.id === selectedScenario.id
+                        ? selectedScenario
+                        : s
+                )
+            );
 
             setMessage({
                 text: 'Scenario sauvegardé.',
@@ -111,13 +111,15 @@ export default function useScenarios(selectedScenario: Scenario) {
         } finally {
             setIsSaving(false);
         }
-    }, [values]);
+    }, [selectedScenario]);
 
     return {
-        values,
+        scenarios,
+        selectedScenario,
         isLoading,
         isSaving,
         message,
+        selectScenario,
         updateField,
         saveScenario,
     };
