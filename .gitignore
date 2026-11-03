@@ -60,3 +60,6 @@ backend/.mvn/wrapper/maven-wrapper.jar
 # OS
 .DS_Store
 Thumbs.db
+
+#CSV
+csvopenmeteo
