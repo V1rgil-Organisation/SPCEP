@@ -1,0 +1,26 @@
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  width: min(22rem, 90vw);
+}
+
+.login__form input,
+.login__form button {
+  padding: .6rem;
+}
+
+.login__form button {
+  cursor: pointer;
+}
+
+.login__error {
+  color: #c0392b;
+  margin: 0;
+}
