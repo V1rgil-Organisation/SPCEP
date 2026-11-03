@@ -34,7 +34,14 @@ function DashboardPage() {
                 menu.title=="Installation" ? {...menu, list: installations} : menu
             ));
         };
+        const loadScenarios = async () => {
+            const scenarios: any[] = await apiFetch(API_ENDPOINTS.SCENARIOS);
+            setMenus(menus => menus.map(menu =>
+                menu.title=="Scenarios" ? {...menu, list: scenarios} : menu
+            ));
+        };
         loadInstallations();
+        loadScenarios();
     }, []);
 
     const selectItem = (menuIndex, item) => {

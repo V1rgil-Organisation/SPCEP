@@ -12,16 +12,17 @@ export const ListStatsGrid = ({stats}: { stats: dict }) => {
                 {stat.value}
                 <span className={stylesStats.span}>{stat.unit}</span>
             </p>
-            <div className="lg:h-[3px]">{stat.progress && (
-                <ProgressBar progress={Number(stat.value)} height={3}/>)}</div>
+            <div className="lg:h-[3px]">
+                {stat.progress && (<ProgressBar progress={Number(stat.value)} height={3}/>)}
+            </div>
         </div>))}
     </div>;
 }
 
 function ProgressBar({progress, height}: { progress: number, height: number }) {
     return (<svg className={`w-full h-[${height}px]`} viewBox={`0 0 100 ${height}`} preserveAspectRatio="none">
-        <rect x="0" y="0" width="100" height={height} fill="rgba(255,255,255,0.08)"/>
-        <rect x="0" y="0" width={progress} height={height} fill="#ffffff"/>
+        <rect x="0" y="0" rx="1" ry="1" width="100" height={height} fill="rgba(255,255,255,0.08)"/>
+        <rect x="0" y="0" rx="1" ry="1" width={progress} height={height} fill="#ffffff"/>
     </svg>);
 }
 

@@ -3,6 +3,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL;
 export const API_ENDPOINTS = {
     PARAMETER: `${API_BASE_URL}/parameter`,
     INSTALLATIONS: `${API_BASE_URL}/installations`,
+    SCENARIOS: `${API_BASE_URL}/scenarios`,
     BATTERY_TYPES: `${API_BASE_URL}/battery-types`,
     PANEL_TYPES: `${API_BASE_URL}/panel-types`,
     AUTHENTIFICATION_LOGIN: `${API_BASE_URL}/auth/login`,
