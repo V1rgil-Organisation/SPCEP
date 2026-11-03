@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # Download all dependencies.
-RUN npm ci
+RUN npm i
 
 # Port used by Vite.
 EXPOSE 5173
