@@ -96,8 +96,7 @@ public class BatteryTypeService {
     private void copyRequestToBatteryType(BatteryTypeRequest request, BatteryType batteryType) {
         batteryType.setName(request.name());
         batteryType.setCapacity(request.capacity());
-        batteryType.setMaxPower(request.maxPower());
-        batteryType.setMaxDischarging(request.maxDischarging());
+        batteryType.setMaxPowerInput(request.maxPowerInput());
         batteryType.setEfficiency(request.efficiency());
     }
 
@@ -109,8 +108,7 @@ public class BatteryTypeService {
                 ownerId,
                 batteryType.getName(),
                 batteryType.getCapacity(),
-                batteryType.getMaxPower(),
-                batteryType.getMaxDischarging(),
+                batteryType.getMaxPowerInput(),
                 batteryType.getEfficiency()
         );
     }

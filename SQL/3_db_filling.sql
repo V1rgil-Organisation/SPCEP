@@ -16,7 +16,8 @@ INSERT INTO installation (name, description, user_id)
 VALUES
     ('Installation1','Description Installation 1', 2),
     ('Installation2','', 3),
-    ('Installation', 'Installation par defaut' ,NULL);
+    ('Installation Solar Low-Tech', 'Installation utilisée dans le Solar Low-Tech Magazine' ,NULL),
+    ('Installation-defaut', 'Installation par défaut proposée' ,NULL);
 
 
 /* ============================================================
@@ -120,13 +121,18 @@ INSERT INTO panel_type (
     name,
     user_id,
     power,
-    efficiency
+    temperature_coefficient
 )
 VALUES
-    ('Panneau par default', NULL,150.0, 21.00),
-    ('SunPower 400W', 1,400.0, 22.00),
-    ('EcoPanel 300W', 2,300.0, 20.00),
-    ('SolarMax 450W', 3,450.0, 23.00);
+    ('Monocristallin PERC', NULL, 400.0, 0.00),
+    ('Monocristallin TOPCon', NULL, 440.0, 0.00),
+    ('Polycristallin', NULL, 300.0, 0.00),
+    ('Couches minces', NULL, 250.0, 0.00),
+    ('Panneau-test 50Wc', NULL, 50, 0.00),
+    ('Panneau-test 10Wc', NULL, 10, 0.00),
+    ('SunPower 400W', 1,400.0, 0.00),
+    ('EcoPanel 300W', 2,300.0, 0.00),
+    ('SolarMax 450W', 3,450.0, 0.00);
 
 
 /* ============================================================
@@ -146,7 +152,11 @@ VALUES
     (1, 3, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
     (2, 4, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
     (2, 4, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
-    (3, 1, 25.0, 1.60, TRUE);   -- Installation globale : type global uniquement
+    (3, 5, 0.0, 0.50, TRUE),
+    (3, 6, 0.0, 0.10, TRUE),
+    (4, 1, 30.0, 1.80, TRUE),
+    (4, 2, 30.0, 1.60, TRUE),
+    (4, 3, 35.0, 2.00, TRUE);
 
 
 /* ============================================================
@@ -157,15 +167,15 @@ INSERT INTO battery_type (
     user_id,
     name,
     capacity,
-    max_power,
-    max_discharging,
+    max_power_input,
     efficiency
 )
 VALUES
-    (NULL, 'Batterie par default',10.0, 5.0, 4.0, 90.00),
-    (1, 'PowerWall 10', 10.0, 5.0, 4.0, 90.00),
-    (2, 'EcoBattery 5', 5.0, 3.0, 2.5, 85.00),
-    (3, 'SolarStorage 15', 15.0, 7.0, 6.0, 92.00);
+    (NULL, 'Plomb AGM 12 V – 7 Ah', 84.0, 20.0, 80.00),
+    (NULL, 'LiFePO4 12,8 V – 20 Ah', 256.0, 128.0, 95.00),
+    (1, 'PowerWall 10', 10.0, 5.0, 90.00),
+    (2, 'EcoBattery 5', 5.0, 3.0, 85.00),
+    (3, 'SolarStorage 15', 15.0, 7.0, 92.00);
 
 
 /* ============================================================
@@ -179,6 +189,6 @@ INSERT INTO battery (
 )
 VALUES
     (1, 1, TRUE),    -- Alice : type global
-    (2, 4, TRUE),    -- Bob : son propre type (SolarStorage 15)
+    (2, 5, TRUE),    -- Bob : son propre type (SolarStorage 15)
     (2, 1, FALSE),   -- Bob : type global
     (3, 1, TRUE);    -- Installation globale : type global uniquement

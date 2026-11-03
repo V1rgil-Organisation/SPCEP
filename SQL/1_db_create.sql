@@ -149,13 +149,10 @@ CREATE TABLE panel_type (
     user_id    INT UNSIGNED NULL,
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
-    efficiency DECIMAL(5,2) NOT NULL,
+    temperature_coefficient FLOAT NOT NULL,
 
     CONSTRAINT pk_panel_type
         PRIMARY KEY (id),
-    
-    CONSTRAINT chk_panel_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100),
 
     CONSTRAINT fk_panel_type_user
         FOREIGN KEY (user_id)
@@ -201,8 +198,7 @@ CREATE TABLE battery_type (
     user_id         INT UNSIGNED NULL,
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
-    max_power       FLOAT NOT NULL,
-    max_discharging FLOAT NOT NULL,
+    max_power_input FLOAT NOT NULL,
     efficiency      DECIMAL(5,2) NOT NULL,
 
     CONSTRAINT pk_battery_type

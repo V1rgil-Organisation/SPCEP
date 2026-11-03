@@ -21,11 +21,7 @@ public record BatteryTypeRequest(
 
         @NotNull
         @Positive
-        Float maxPower,
-
-        @NotNull
-        @Positive
-        Float maxDischarging,
+        Float maxPowerInput,
 
         @NotNull
         @DecimalMin(value = "0.0")

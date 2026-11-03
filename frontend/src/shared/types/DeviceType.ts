@@ -3,7 +3,7 @@ export interface PanelType {
     userId: number | null;
     name: string;
     power: number;
-    efficiency: number;
+    temperatureCoefficient: number;
 }
 
 export interface BatteryType {
@@ -11,8 +11,7 @@ export interface BatteryType {
     userId: number | null;
     name: string;
     capacity: number;
-    maxPower: number;
-    maxDischarging: number;
+    maxPowerInput: string;
     efficiency: number;
 }
 
@@ -31,3 +30,4 @@ export interface Battery {
     typeId: number;
     operational: boolean;
 }
+

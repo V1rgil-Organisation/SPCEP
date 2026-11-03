@@ -95,7 +95,7 @@ public class PanelTypeService {
     private void copyRequestToPanelType(PanelTypeRequest request, PanelType panelType) {
         panelType.setName(request.name());
         panelType.setPower(request.power());
-        panelType.setEfficiency(request.efficiency());
+        panelType.setTemperatureCoefficient(request.temperatureCoefficient());
     }
 
     private PanelTypeResponse toPanelTypeResponse(PanelType panelType) {
@@ -106,7 +106,7 @@ public class PanelTypeService {
                 ownerId,
                 panelType.getName(),
                 panelType.getPower(),
-                panelType.getEfficiency()
+                panelType.getTemperatureCoefficient()
         );
     }
 }
