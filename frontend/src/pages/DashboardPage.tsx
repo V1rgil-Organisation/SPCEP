@@ -1,11 +1,10 @@
 import {useState, useEffect} from 'react'
 import {ListStatsGrid} from '../shared/components/ListStatsGrid.tsx'
 import BarChart from "../shared/components/BarChart.jsx"
-import {useAuth} from "../features/auth/";
+import {API_ENDPOINTS} from "../config/api.ts";
+import {apiFetch} from "../api/apiClient.ts";
 
 function DashboardPage() {
-    const { token, apiUrl } = useAuth();
-
     const [menus, setMenus] = useState([
         {title: "Scenarios", list: ["Option A", "Option B", "Option C"], selected: null},
         {title: "Charge sur le serveur", list: ["Faible", "Moyenne", "Forte"], selected: null},
@@ -30,10 +29,7 @@ function DashboardPage() {
     // Charge les installations
     useEffect(() => {
         const loadInstallations = async () => {
-            const response = await fetch(`${apiUrl}/api/installations`, {headers: {"Authorization": `Bearer ${token}`}});
-            const installations:any = await response.json();
-            console.log(installations);
-
+            const installations: any[] = await apiFetch(API_ENDPOINTS.INSTALLATIONS);
             setMenus(menus => menus.map(menu =>
                 menu.title=="Installation" ? {...menu, list: installations} : menu
             ));
