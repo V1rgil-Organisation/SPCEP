@@ -7,7 +7,6 @@ import {
     ServerMetricsPage,
     HistoryPage,
     SettingsPage,
-    InstallationsDevPage
 } from '../pages'
 
 export type PageConfig = {
@@ -27,12 +26,6 @@ export const PAGES: PageConfig[] = [
         name: 'Installations',
         path: '/installations',
         component: InstallationsPage,
-    },
-    {
-        name: 'InstallationsDev',
-        path: '/installations-dev',
-        component: InstallationsDevPage,
-        showInNavigation: false,
     },
     {
         name: 'Scénarios',
