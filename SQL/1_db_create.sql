@@ -79,38 +79,21 @@ CREATE TABLE period (
 );
 
 /* ============================================================
-   Table : WeatherType
-   ============================================================ */
-
-CREATE TABLE weather_type (
-    name               VARCHAR(100),
-    default_efficiency DECIMAL(5,2) NOT NULL,
-
-    CONSTRAINT pk_weather_type
-        PRIMARY KEY (name),
-
-    CONSTRAINT chk_weather_type_efficiency
-        CHECK (default_efficiency >= 0 AND default_efficiency <= 100)
-);
-
-/* ============================================================
    Table : Weather
    ============================================================ */
 
-CREATE TABLE weather (
-    id           INT UNSIGNED AUTO_INCREMENT,
-    weather_type VARCHAR(100) NOT NULL,
-    efficiency   DECIMAL(5,2) NOT NULL,
+CREATE TABLE weather
+(
+    id         INT UNSIGNED AUTO_INCREMENT,
+    name       VARCHAR(100)  NOT NULL,
+    efficiency DECIMAL(5, 2) NOT NULL,
 
     CONSTRAINT pk_weather
         PRIMARY KEY (id),
 
-    CONSTRAINT fk_weather_type
-        FOREIGN KEY (weather_type)
-        REFERENCES weather_type (name)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    
+    CONSTRAINT uq_weather_name
+        UNIQUE (name),
+
     CONSTRAINT chk_weather_efficiency
         CHECK (efficiency >= 0 AND efficiency <= 100)
 );
@@ -153,7 +136,7 @@ CREATE TABLE panel_type (
 
     CONSTRAINT pk_panel_type
         PRIMARY KEY (id),
-    
+
     CONSTRAINT chk_panel_type_efficiency
         CHECK (efficiency >= 0 AND efficiency <= 100),
 
@@ -207,7 +190,7 @@ CREATE TABLE battery_type (
 
     CONSTRAINT pk_battery_type
         PRIMARY KEY (id),
-    
+
     CONSTRAINT chk_battery_type_efficiency
         CHECK (efficiency >= 0 AND efficiency <= 100),
 
