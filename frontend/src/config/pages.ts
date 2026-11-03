@@ -5,7 +5,6 @@ import {
     InstallationsPage,
     ScenariosPage,
     ServerMetricsPage,
-    HistoryPage,
     SettingsPage,
 } from '../pages'
 
@@ -36,11 +35,6 @@ export const PAGES: PageConfig[] = [
         name: 'Mesures serveur',
         path: '/server-metrics',
         component: ServerMetricsPage,
-    },
-    {
-        name: 'Historique',
-        path: '/history',
-        component: HistoryPage,
     },
     {
         name: 'Paramètres',
