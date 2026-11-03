@@ -1,11 +1,11 @@
 import {useState, useEffect} from 'react'
 import {ListStatsGrid} from '../shared/components/ListStatsGrid.tsx'
 import BarChart from "../shared/components/BarChart.jsx"
-
-const bearer_token = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5MzYzMzE3NiwiZXhwIjoxNzkzNjM2Nzc2fQ.UutYI8SVhfmyBQe1EqviKTjUoLF0ZKVkjilGEicFodU';
-const API = "http://127.0.0.1:8080";
+import {useAuth} from "../features/auth/";
 
 function DashboardPage() {
+    const { token, apiUrl } = useAuth();
+
     const [menus, setMenus] = useState([
         {title: "Scenarios", list: ["Option A", "Option B", "Option C"], selected: null},
         {title: "Charge sur le serveur", list: ["Faible", "Moyenne", "Forte"], selected: null},
@@ -30,14 +30,8 @@ function DashboardPage() {
     // Charge les installations
     useEffect(() => {
         const loadInstallations = async () => {
-            //const response = await fetch(`${API}/api/installations`, {headers: {"Authorization": `Bearer ${bearer_token}`}});
-            const installations:any = [
-                {
-                    "id": 3,
-                    "name": "Nom de l'Installation",
-                    "description": "Installation par defaut"
-                }
-            ]; // await response.json();
+            const response = await fetch(`${apiUrl}/api/installations`, {headers: {"Authorization": `Bearer ${token}`}});
+            const installations:any = await response.json();
             console.log(installations);
 
             setMenus(menus => menus.map(menu =>
