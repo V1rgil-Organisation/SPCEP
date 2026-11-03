@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getScenarios, saveScenarios as saveScenarioRequest } from '../services/scenariosService';
+import { getScenarios, saveScenario as saveScenarioRequest } from '../services/scenariosService';
 import type { Scenario, } from '../types/scenario.types';
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 
@@ -24,27 +24,24 @@ export default function useScenarios(selectedScenario: Scenario) {
         async function loadScenarios() {
             try {
                 const scenarios = await getScenarios();
+                const scenario = scenarios.find(s => s.id === selectedScenario.id);
 
                 if (!isMounted) {
                     return;
                 }
 
                 setValues({
-                    id: scenarios.id == null
+                    id: scenario?.id ?? 0,
+                    name: scenario?.name == null
                         ? ''
-                        : String(scenarios.id),
-                    name: scenarios.name == null
+                        : String(scenario?.name),
+                    description: scenario?.description == null
                         ? ''
-                        : String(scenarios.name),
-                    description: scenarios.description == null
+                        : String(scenario?.description),
+                    date_start: scenario?.date_start == null
                         ? ''
-                        : String(scenarios.description),
-                    date_start: scenarios.date_start == null
-                        ? ''
-                        : String(scenarios.date_start),
-                    userId: scenarios.userId == null
-                        ? ''
-                        : Number(scenarios.userId),
+                        : String(scenario?.date_start),
+                    userId: scenario?.userId ?? null,
                 });
             } catch (error: unknown) {
                 if (!isMounted) {
@@ -83,10 +80,10 @@ export default function useScenarios(selectedScenario: Scenario) {
 
     const saveScenario = useCallback(async () => {
         const id = Number(values.id);
-        const name = String(values.name);
-        const description = String(values.description);
-        const date_start = String(values.date_start);
-        const userId = Number(values.userId);
+        const name = values.name;
+        const description = values.description;
+        const date_start = values.date_start;
+        const userId = values.userId;
 
         const scenario: Scenario = {
             id,
@@ -103,7 +100,7 @@ export default function useScenarios(selectedScenario: Scenario) {
             await saveScenarioRequest(scenario);
 
             setMessage({
-                text: 'Scénario sauvegardé.',
+                text: 'Scenario sauvegardé.',
                 type: FeedbackMessageType.SUCCESS,
             });
         } catch (error: unknown) {
