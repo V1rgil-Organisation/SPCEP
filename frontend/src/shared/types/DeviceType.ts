@@ -1,39 +1,33 @@
-export type Installation = {
+export interface PanelType {
     id: number;
+    userId: number | null;
     name: string;
-    description: string;
-};  
+    power: number;
+    efficiency: number;
+}
 
-export type Panel = {
+export interface BatteryType {
     id: number;
-    installationId: number;
-    typeId: number;
-    angle: string;
-    area: number;
-    operational: "true" | "false";
-};
-
-export type Battery = {
-    id: number;
-    installationId: number;
-    typeId: number;
-    operational: "true" | "false";
-};
-
-export type PanelType = {
-    id: number;
-    type: string;
-    name: string;
-    power: string;
-    efficiency: string;
-};
-
-export type BatteryType = {
-    id: number;
-    type: string;
+    userId: number | null;
     name: string;
     capacity: number;
-    maxPower: string;
-    maxDischarging: string;
-    efficiency: string;
-};
+    maxPower: number;
+    maxDischarging: number;
+    efficiency: number;
+}
+
+export interface Panel {
+    id: number;
+    installationId: number;
+    typeId: number;
+    angle: number;
+    area: number;
+    operational: boolean;
+}
+
+export interface Battery {
+    id: number;
+    installationId: number;
+    typeId: number;
+    operational: boolean;
+}

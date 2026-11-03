@@ -1,6 +1,8 @@
 import NavigationLinks from './NavigationLinks';
+import {useNavigate} from 'react-router-dom';
 
 import type {PageConfig} from '../../../../config/pages';
+import {useAuth} from '../../../../features/auth/useAuth';
 import '../AppNavigationBar.css';
 
 type SidebarProps = {
@@ -8,6 +10,14 @@ type SidebarProps = {
 };
 
 export default function Sidebar({pages}: SidebarProps) {
+    const {user, logout} = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate('/login', {replace: true});
+    }
+
     return (
         <aside className="navigation-sidebar">
             <h4 className="navigation-sidebar-title">SPCEP</h4>
@@ -15,6 +25,13 @@ export default function Sidebar({pages}: SidebarProps) {
             <nav className="navigation-sidebar-links">
                 <NavigationLinks pages={pages}/>
             </nav>
+
+            <div className="navigation-sidebar-account">
+                <span>{user?.name}</span>
+                <button type="button" onClick={handleLogout}>
+                    Déconnexion
+                </button>
+            </div>
         </aside>
     );
 }
