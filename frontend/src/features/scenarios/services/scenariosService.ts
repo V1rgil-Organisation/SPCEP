@@ -7,7 +7,7 @@ export async function getScenarios(): Promise<Scenario[]> {
 }
 
 export async function saveScenario(scenario: Scenario): Promise<void> {
-    await apiFetch<void>(API_ENDPOINTS.SCENARIOS, {
+    await apiFetch<void>(API_ENDPOINTS.SCENARIOS + '/' + scenario.id, {
         method: 'PUT',
         body: scenario,
     });
