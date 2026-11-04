@@ -30,12 +30,8 @@ public class BatteryType {
     private Float capacity;
 
     @NotNull
-    @Column(name = "max_power", nullable = false)
-    private Float maxPower;
-
-    @NotNull
-    @Column(name = "max_discharging", nullable = false)
-    private Float maxDischarging;
+    @Column(name = "max_power_input", nullable = false)
+    private Float maxPowerInput;
 
     @NotNull
     @Column(name = "efficiency", nullable = false, precision = 5, scale = 2)
@@ -72,20 +68,12 @@ public class BatteryType {
         this.capacity = capacity;
     }
 
-    public Float getMaxPower() {
-        return maxPower;
+    public Float getMaxPowerInput() {
+        return maxPowerInput;
     }
 
-    public void setMaxPower(Float maxPower) {
-        this.maxPower = maxPower;
-    }
-
-    public Float getMaxDischarging() {
-        return maxDischarging;
-    }
-
-    public void setMaxDischarging(Float maxDischarging) {
-        this.maxDischarging = maxDischarging;
+    public void setMaxPowerInput(Float maxPowerInput) {
+        this.maxPowerInput = maxPowerInput;
     }
 
     public BigDecimal getEfficiency() {

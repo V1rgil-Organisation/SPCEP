@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import java.math.BigDecimal;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -30,8 +29,8 @@ public class PanelType {
     private Float power;
 
     @NotNull
-    @Column(name = "efficiency", nullable = false, precision = 5, scale = 2)
-    private BigDecimal efficiency;
+    @Column(name = "temperature_coefficient", nullable = false)
+    private Float temperatureCoefficient;
 
     @OneToMany(mappedBy = "type")
     private Set<Panel> panels = new LinkedHashSet<>();
@@ -64,12 +63,12 @@ public class PanelType {
         this.power = power;
     }
 
-    public BigDecimal getEfficiency() {
-        return efficiency;
+    public Float getTemperatureCoefficient() {
+        return temperatureCoefficient;
     }
 
-    public void setEfficiency(BigDecimal efficiency) {
-        this.efficiency = efficiency;
+    public void setTemperatureCoefficient(Float temperatureCoefficient) {
+        this.temperatureCoefficient = temperatureCoefficient;
     }
 
     public Set<Panel> getPanels() {

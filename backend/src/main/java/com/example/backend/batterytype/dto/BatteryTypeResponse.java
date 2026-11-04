@@ -7,8 +7,7 @@ public record BatteryTypeResponse(
         Integer userId,
         String name,
         Float capacity,
-        Float maxPower,
-        Float maxDischarging,
+        Float maxPowerInput,
         BigDecimal efficiency
 ) {
 }
