@@ -48,6 +48,7 @@ export default function ScenarioForm({
                                 className="scenario-field-input"
                                 placeholder="Nom du scénario"
                                 required
+                                {...scenario?.userId == null && { readOnly: true }}
                             />
                         </div>
 
@@ -65,6 +66,7 @@ export default function ScenarioForm({
                                 className="scenario-field-input"
                                 placeholder="2024-06-01 00:00"
                                 required
+                                {...scenario?.userId == null && { readOnly: true }}
                             />
                         </div>
 
@@ -98,6 +100,7 @@ export default function ScenarioForm({
                                 onChange={(event) => onFieldChange("description", event.target.value)}
                                 className="scenario-field-input"
                                 placeholder="Description du scénario"
+                                {...scenario?.userId == null && { readOnly: true }}
                             />
                         </div>
                     </div>
@@ -109,11 +112,14 @@ export default function ScenarioForm({
                     )}
                 </section>
 
-                <div className="scenario-form-actions">
-                    <button type="submit" className="scenario-form-submit" disabled={isSaving || isLoading}>
-                        Enregistrer les paramètres
-                    </button>
-                </div>
+                {scenario?.userId != null && (
+                    <div className="scenario-form-actions">
+                        <button type="submit" className="scenario-form-submit" disabled={isSaving || isLoading}>
+                            Enregistrer les paramètres
+                        </button>
+                    </div>
+                )}
+
 
                 {message && (<FeedbackMessage message={message} />)}
             </form>
