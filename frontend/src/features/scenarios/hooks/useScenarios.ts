@@ -89,7 +89,12 @@ export default function useScenarios() {
         setMessage(null);
 
         try {
-            await saveScenarioRequest(selectedScenario);
+            const scenarioToSave = {
+                ...selectedScenario,
+                dateStart: selectedScenario.dateStart ? (selectedScenario.dateStart).slice(0, 16) + ':00Z' : null
+            };
+
+            await saveScenarioRequest(scenarioToSave);
 
             setScenarios(current =>
                 current.map(s =>

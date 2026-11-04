@@ -56,31 +56,31 @@ export default function ScenarioForm({
                                 Date de début
                             </label>
 
-                            {/* <input
+                            <input
                                 id="date_start"
                                 name="date_start"
-                                type="date"
-                                value={scenario.date_start?.toISOString().split("T")[0] || ""}
-                                onChange={(event) => onFieldChange("date_start", event.target.value)}
-                                className="scenario-field-input"    
+                                type="datetime-local"
+                                value={scenario?.dateStart ? scenario.dateStart.slice(0, 16) : ""}
+                                onChange={(event) => onFieldChange("dateStart", event.target.value)}
+                                className="scenario-field-input"
                                 placeholder="2024-06-01 00:00"
                                 required
-                            /> */}
+                            />
                         </div>
 
                         <div className="scenario-field w-1/3">
                             <label htmlFor="date_end" className="scenario-field-label">
-                                Date de fin
+                                Date de fin (calculée)
                             </label>
 
                             <input
                                 id="date_end"
                                 name="date_end"
-                                type="date"
+                                type="datetime-local"
                                 value={"datefin"}
                                 className="scenario-field-input"
                                 placeholder="2024-06-01 00:00"
-                                required
+                                readOnly
                             />
                         </div>
                     </div>
@@ -102,7 +102,7 @@ export default function ScenarioForm({
                         </div>
                     </div>
 
-                    { scenario?.userId == null && (
+                    {scenario?.userId == null && (
                         <div className="rounded-xl border border-blue-500/40 bg-blue-950/40 px-4 py-3 text-sm text-blue-200">
                             Ce scénario est prédéfini et ne peut pas être modifié.
                         </div>
