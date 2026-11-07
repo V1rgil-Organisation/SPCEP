@@ -1,0 +1,117 @@
+.dashboard-page-title {
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-filter {
+    position: relative;
+}
+
+.dashboard-filter-summary {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    padding: .875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-filter-summary::-webkit-details-marker {
+    display: none;
+}
+
+.dashboard-filter[open] .dashboard-filter-summary {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.dashboard-filter-chevron {
+    color: var(--text-3);
+    font-size: .75rem;
+    transition: transform 160ms ease;
+}
+
+.dashboard-filter[open] .dashboard-filter-chevron {
+    transform: rotate(180deg);
+}
+
+.dashboard-filter-options {
+    z-index: 10;
+    display: grid;
+    gap: .25rem;
+    margin: .5rem 0 0;
+    padding: .5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-hover);
+    list-style: none;
+}
+
+.dashboard-filter-option {
+    padding: .625rem .75rem;
+    border-radius: 10px;
+    color: var(--text-2);
+    cursor: pointer;
+    font-size: .875rem;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-filter-option:hover,
+.dashboard-filter-option-selected {
+    background: var(--primary-soft);
+    color: var(--text);
+}
+
+.dashboard-filter-option-selected {
+    font-weight: 800;
+}
+
+.dashboard-error {
+    margin: 0 0 1.5rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--danger);
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.dashboard-chart-card {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-chart-loading {
+    margin: 0;
+    color: var(--text-2);
+}
+
+@media (min-width: 1024px) {
+    .dashboard-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dashboard-filter-options {
+        position: absolute;
+        width: 100%;
+    }
+}

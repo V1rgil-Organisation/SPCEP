@@ -3,6 +3,7 @@ import {apiFetch} from '../api/apiClient';
 import {API_ENDPOINTS} from '../config/api';
 import {ListStatsGrid} from '../shared/components/ListStatsGrid';
 import BarChart from '../shared/components/BarChart';
+import './DashboardPage.css';
 
 interface WeatherChartPoint {
     date: string;
@@ -141,21 +142,21 @@ function DashboardPage() {
 
     return (
         <>
-            <h1 className="mb-4">Tableau de bord</h1>
+            <h1 className="dashboard-page-title">Tableau de bord</h1>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-4">
+            <div className="dashboard-filters">
                 {menus.map((menu, menuIndex) => (
-                    <details key={menu.title} className="relative group">
+                    <details key={menu.title} className="dashboard-filter">
                         <summary
-                            className="cursor-pointer bg-white/5 p-4 rounded-xl list-none flex items-center justify-between">
+                            className="dashboard-filter-summary">
                             {menu.title}
-                            <span className="group-open:rotate-180">▼</span>
+                            <span className="dashboard-filter-chevron">▼</span>
                         </summary>
-                        <ul className="cursor-pointer lg:absolute p-3 w-full bg-white rounded-xl z-10">
+                        <ul className="dashboard-filter-options">
                             {menu.list.map((item) => (
                                 <li
                                     key={typeof item === 'string' ? item : item.id}
-                                    className={`text-black p-2 hover:underline ${menu.selected === item ? 'font-bold bg-black/20 rounded-xl' : ''}`}
+                                    className={`dashboard-filter-option ${menu.selected === item ? 'dashboard-filter-option-selected' : ''}`}
                                     onClick={() => selectItem(menuIndex, item)}
                                 >
                                     {typeof item === 'string' ? item : item.name}
@@ -166,13 +167,13 @@ function DashboardPage() {
                 ))}
             </div>
 
-            {error && <p role="alert" className="mb-4 text-red-300">{error}</p>}
+            {error && <p role="alert" className="dashboard-error">{error}</p>}
 
             <ListStatsGrid stats={stats}/>
 
-            <div className="mt-4 bg-white/5 rounded-xl p-4">
+            <div className="dashboard-chart-card">
                 {loading ? (
-                    <p className="text-white/70">Chargement du graphique…</p>
+                    <p className="dashboard-chart-loading">Chargement du graphique…</p>
                 ) : (
                     <BarChart
                         data={graphData}
