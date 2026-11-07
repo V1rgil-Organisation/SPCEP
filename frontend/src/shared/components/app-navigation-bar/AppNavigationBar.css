@@ -1,63 +1,141 @@
-@reference "../../../index.css";
-
-/*General styles for the app navigation bar component.*/
 .page-content {
-    @apply px-4 py-6;
+    min-height: 100vh;
+    padding: 2rem 1rem 5rem;
 }
 
 @media (min-width: 1024px) {
-
     .page-content {
-        @apply ml-60 px-8;
+        margin-left: 248px;
+        padding: 2.25rem 2rem;
     }
 }
 
-.navigation-link-active {
-    @apply text-white;
-}
-
-.navigation-link-inactive {
-    @apply text-slate-400;
-}
-
-/* Styles for the navigation sidebar */
 .navigation-sidebar {
-    @apply fixed hidden h-screen w-60 flex-col border-r border-white/10 p-4 lg:flex
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: none;
+    width: 248px;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+@media (min-width: 1024px) {
+    .navigation-sidebar {
+        display: flex;
+    }
+}
+
+.navigation-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .25rem .75rem 2rem;
 }
 
 .navigation-sidebar-title {
-    @apply py-2 text-center
+    letter-spacing: .06em;
+    font-size: 1.1rem;
 }
 
 .navigation-sidebar-links {
-    @apply space-y-2
+    display: grid;
+    gap: .375rem;
 }
 
 .navigation-sidebar-link {
-    @apply inline-flex w-full justify-start px-4 py-2 text-sm hover:text-white;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .625rem .875rem;
+    border-radius: 10px;
+    color: var(--text-2);
+    font-size: .875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
 .navigation-sidebar-link:hover {
-    @apply text-white;
+    transform: translateX(2px);
+}
+
+.navigation-sidebar-link:not(.navigation-link-active):hover {
+    background: var(--surface-2);
+    color: var(--text);
+    transform: translateX(2px);
+}
+
+.navigation-link-active {
+    background: var(--text);
+    color: var(--surface) !important;
+}
+
+.navigation-sidebar-theme-toggle {
+    margin-top: auto;
+    margin-bottom: .75rem;
 }
 
 .navigation-sidebar-account {
-    @apply mt-auto flex flex-col gap-2 border-t border-white/10 pt-4;
+    display: grid;
+    gap: .625rem;
+    padding: 1rem .25rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: .8125rem;
+    font-weight: 700;
 }
 
-.navigation-sidebar-account button {
-    @apply text-left text-sm text-slate-400 hover:text-white;
+.navigation-sidebar-account > button {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    text-align: left;
+    font-size: .8125rem;
+    font-weight: 700;
 }
 
-/* Styles for the navigation mobile bar */
+.navigation-sidebar-account > button:hover {
+    color: var(--danger);
+}
+
 .navigation-mobile-bar {
-    @apply fixed bottom-0 left-0 right-0 flex justify-between gap-4 border-t border-white/10 px-8 py-2 lg:hidden
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-around;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: 0 -4px 20px rgb(12 24 48 / 8%);
 }
 
 .navigation-mobile-bar-link {
-    @apply flex items-center justify-center py-2 text-xs;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem;
+    border-radius: 10px;
+    color: var(--text-3);
+    font-size: .7rem;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.navigation-mobile-bar-link-label {
-    @apply text-[10px];
+.navigation-mobile-bar-link.navigation-link-active {
+    color: var(--surface) !important;
+}
+
+@media (min-width: 1024px) {
+    .navigation-mobile-bar {
+        display: none;
+    }
 }

@@ -4,6 +4,7 @@ import {useNavigate} from 'react-router-dom';
 import type {PageConfig} from '../../../../config/pages';
 import {useAuth} from '../../../../features/auth/useAuth';
 import '../AppNavigationBar.css';
+import ThemeToggle from '../../theme/ThemeToggle';
 
 type SidebarProps = {
     pages: PageConfig[];
@@ -20,12 +21,17 @@ export default function Sidebar({pages}: SidebarProps) {
 
     return (
         <aside className="navigation-sidebar">
-            <h4 className="navigation-sidebar-title">SPCEP</h4>
+            <div className="navigation-sidebar-brand">
+                <h4 className="navigation-sidebar-title">☼ SPCEP</h4>
+            </div>
 
             <nav className="navigation-sidebar-links">
                 <NavigationLinks pages={pages}/>
             </nav>
 
+            <div className="navigation-sidebar-theme-toggle">
+                <ThemeToggle/>
+            </div>
             <div className="navigation-sidebar-account">
                 <span>{user?.name}</span>
                 <button type="button" onClick={handleLogout}>
