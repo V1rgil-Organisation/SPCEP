@@ -121,12 +121,12 @@ function DashboardPage() {
             : 'down';
 
     const stats = useMemo(() => [
-        {title: 'Production solaire', value: current.solar, unit: 'W'},
-        {title: 'Consommation serveur', value: current.server, unit: 'W'},
-        {title: 'Batterie', value: current.battery, unit: '%', progress: true},
+        {title: 'Production solaire', value: current.solar.toFixed(2), unit: 'W'},
+        {title: 'Consommation serveur', value: current.server.toFixed(2), unit: 'W'},
+        {title: 'Batterie', value: current.battery.toFixed(2), unit: '%', progress: true},
         {
             title: 'Bilan énergétique',
-            value: current.solar - current.server,
+            value: (current.solar - current.server).toFixed(2),
             unit: 'W',
             direction: energyDirection,
         },

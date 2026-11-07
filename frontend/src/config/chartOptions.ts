@@ -35,7 +35,7 @@ export function getChartOptions(data: ChartPoint[], view: 'year' | 'month' | 'da
             trigger: 'axis',
             formatter: (params: Array<{ axisValue: string; marker: string; seriesName: string; value: number }>) =>
                 `<b>${params[0].axisValue}</b><br><br>` +
-                params.map((p, i) => `${p.marker} ${p.seriesName}: <b>${p.value} ${SERIES[i].unit}</b>`).join('<br>'),
+                params.map((p, i) => `${p.marker} ${p.seriesName}: <b>${p.value.toFixed(2)} ${SERIES[i].unit}</b>`).join('<br>'),
         },
 
         legend: {bottom: 0},
