@@ -9,7 +9,7 @@ import './ScenarioForm.css';
 
 interface ScenarioFormProps {
     scenario: Scenario;
-    periods: Period[];
+    periods: Period[] | null;
     isLoading: boolean;
     isSaving: boolean;
     message: FeedbackMessageData | null;
@@ -38,7 +38,7 @@ export default function ScenarioForm({
             <form className="scenario-form" onSubmit={handleSubmit}>
                 <ScenarioDetailsForm
                     scenario={scenario}
-                    scenarioEndDate={periods.at(-1)?.dateEnd ?? null}
+                    scenarioEndDate={periods?.at(-1)?.dateEnd ?? null}
                     onFieldChange={onFieldChange}
                 />
 
