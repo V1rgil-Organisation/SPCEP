@@ -1,4 +1,12 @@
-export const ListStatsGrid = ({stats}: { stats: dict }) => {
+type StatItem = {
+    title: string;
+    value: number | string;
+    unit: string;
+    progress?: boolean;
+    direction?: 'up' | 'down' | 'equal' | null;
+};
+
+export const ListStatsGrid = ({stats}: { stats: StatItem[] }) => {
     const stylesStats = {
         "div": "bg-white/5 rounded-xl p-4 lg:p-6 flex flex-col gap-2",
         "p": "text-3xl mt-auto",
