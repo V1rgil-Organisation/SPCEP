@@ -1,11 +1,15 @@
-import type { Scenario } from "../types/scenario.types.ts";
+import React from "react";
+import type { Scenario, Period } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
+import ScenarioDetailsForm from "./ScenarioDetailsForm";
+import PeriodForm from "./PeriodForm";
 import { FeedbackMessage } from "../../../shared/components/feedback-message";
 import './ScenarioForm.css';
 
 
 interface ScenarioFormProps {
-    scenario: Scenario | null;
+    scenario: Scenario;
+    periods: Period[];
     isLoading: boolean;
     isSaving: boolean;
     message: FeedbackMessageData | null;
@@ -16,15 +20,15 @@ interface ScenarioFormProps {
 
 export default function ScenarioForm({
     scenario,
+    periods,
     isLoading,
     isSaving,
     message,
     onFieldChange,
     onSave
 }: ScenarioFormProps) {
-    async function handleSubmit(
-        event: React.SubmitEvent<HTMLFormElement>,
-    ) {
+
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         await onSave();
     }
@@ -32,85 +36,16 @@ export default function ScenarioForm({
     return (
         <div className="overflow-x-auto rounded-lg mt-6">
             <form className="scenario-form" onSubmit={handleSubmit}>
-                <section className="scenario-form-section">
-                    <div className="scenario-form-fields">
-                        <div className="scenario-field scenario-field--third">
-                            <label htmlFor="name" className="scenario-field-label">
-                                Nom
-                            </label>
+                <ScenarioDetailsForm
+                    scenario={scenario}
+                    scenarioEndDate={periods.at(-1)?.dateEnd ?? null}
+                    onFieldChange={onFieldChange}
+                />
 
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                value={scenario?.name || ""}
-                                onChange={(event) => onFieldChange("name", event.target.value)}
-                                className="scenario-field-input"
-                                placeholder="Nom du scénario"
-                                required
-                                {...scenario?.userId == null && { readOnly: true }}
-                            />
-                        </div>
-
-                        <div className="scenario-field scenario-field--third">
-                            <label htmlFor="date_start" className="scenario-field-label">
-                                Date de début
-                            </label>
-
-                            <input
-                                id="date_start"
-                                name="date_start"
-                                type="datetime-local"
-                                value={scenario?.dateStart ? scenario.dateStart.slice(0, 16) : ""}
-                                onChange={(event) => onFieldChange("dateStart", event.target.value)}
-                                className="scenario-field-input"
-                                placeholder="2024-06-01 00:00"
-                                required
-                                {...scenario?.userId == null && { readOnly: true }}
-                            />
-                        </div>
-
-                        <div className="scenario-field scenario-field--third">
-                            <label htmlFor="date_end" className="scenario-field-label">
-                                Date de fin (calculée)
-                            </label>
-
-                            <input
-                                id="date_end"
-                                name="date_end"
-                                type="datetime-local"
-                                value=""
-                                className="scenario-field-input"
-                                placeholder="2024-06-01 00:00"
-                                readOnly
-                            />
-                        </div>
-                    </div>
-
-                    <div className="scenario-form-fields">
-                        <div className="scenario-field scenario-field--full">
-                            <label htmlFor="description" className="scenario-field-label">
-                                Description
-                            </label>
-
-                            <textarea
-                                id="description"
-                                name="description"
-                                value={scenario?.description || ""}
-                                onChange={(event) => onFieldChange("description", event.target.value)}
-                                className="scenario-field-input"
-                                placeholder="Description du scénario"
-                                {...scenario?.userId == null && { readOnly: true }}
-                            />
-                        </div>
-                    </div>
-
-                    {scenario?.userId == null && (
-                        <div className="scenario-form-notice">
-                            Ce scénario est prédéfini et ne peut pas être modifié.
-                        </div>
-                    )}
-                </section>
+                <PeriodForm
+                    scenarioDateStart={scenario.dateStart}
+                    periods={periods}
+                />
 
                 {scenario?.userId != null && (
                     <div className="scenario-form-actions">
@@ -120,8 +55,7 @@ export default function ScenarioForm({
                     </div>
                 )}
 
-
-                {message && (<FeedbackMessage message={message} />)}
+                {message && <FeedbackMessage message={message} />}
             </form>
         </div>
     );
