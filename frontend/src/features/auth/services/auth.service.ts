@@ -1,5 +1,5 @@
-import { apiFetch } from '../../../api/apiClient';
-import { API_ENDPOINTS } from '../../../config/api';
+import { apiFetch } from '../../../shared/api/apiClient';
+import { API_ENDPOINTS } from '../../../config/env';
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
 
 export function login(credentials: LoginRequest): Promise<LoginResponse> {

@@ -1,10 +1,10 @@
 import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react';
-import {setUnauthorizedHandler} from '../../api/apiClient';
+import {setTokenProvider, setUnauthorizedHandler} from '../../../shared/api/apiClient';
 import {AuthContext, type AuthContextValue} from './AuthContext';
-import {login as loginRequest} from './services/auth.service';
-import {AUTH_STORAGE_KEY, authStorage, EMPTY_AUTH, type StoredAuth} from './services/authStorage';
-import type {LoginRequest} from './types/auth.types';
-import {getTokenExpiration, isTokenExpired} from './utils/jwt';
+import {login as loginRequest} from '../services/auth.service';
+import {AUTH_STORAGE_KEY, authStorage, EMPTY_AUTH, type StoredAuth} from '../services/authStorage.service';
+import type {LoginRequest} from '../types/auth.types';
+import {getTokenExpiration, isTokenExpired} from '../utils/jwt';
 
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
@@ -34,6 +34,10 @@ export function AuthProvider({children}: { children: ReactNode }) {
 
     useEffect(() => {
         setUnauthorizedHandler(logout);
+        setTokenProvider(() => {
+            const current = authStorage.read();
+            return {token: current.token, tokenType: current.tokenType};
+        });
     }, [logout]);
 
     useEffect(() => {
