@@ -1,6 +1,6 @@
 import type { Scenario } from '../types/scenario.types';
-import {API_ENDPOINTS} from '../../../config/api';
-import { apiFetch } from '../../../api/apiClient';
+import {API_ENDPOINTS} from '../../../config/env';
+import { apiFetch } from '../../../shared/api/apiClient';
 
 export async function getScenarios(): Promise<Scenario[]> {
     return apiFetch<Scenario[]>(API_ENDPOINTS.SCENARIOS);
