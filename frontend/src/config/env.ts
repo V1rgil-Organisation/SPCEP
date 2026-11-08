@@ -5,7 +5,6 @@ export const API_ENDPOINTS = {
     INSTALLATIONS: `${API_BASE_URL}/installations`,
     SCENARIOS: `${API_BASE_URL}/scenarios`,
     APIMETEO: `${API_BASE_URL}/apimeteo`,
-
     BATTERY_TYPES: `${API_BASE_URL}/battery-types`,
     PANEL_TYPES: `${API_BASE_URL}/panel-types`,
     AUTHENTIFICATION_LOGIN: `${API_BASE_URL}/auth/login`,
