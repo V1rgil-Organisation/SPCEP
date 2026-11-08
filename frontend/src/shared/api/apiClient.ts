@@ -1,5 +1,3 @@
-import { authStorage } from '../features/auth/services/authStorage';
-
 export class ApiError extends Error {
     readonly status: number;
 
@@ -11,6 +9,14 @@ export class ApiError extends Error {
 }
 
 let unauthorizedHandler: () => void = () => {};
+let tokenProvider: () => { token: string | null; tokenType: string } = () => ({
+    token: null,
+    tokenType: 'Bearer',
+});
+
+export function setTokenProvider(provider: typeof tokenProvider): void {
+    tokenProvider = provider;
+}
 
 export function setUnauthorizedHandler(handler: () => void): void {
     unauthorizedHandler = handler;
@@ -26,7 +32,7 @@ export async function apiFetch<T>(
     url: string,
     { body, headers, authenticated = true, ...init }: ApiFetchOptions = {},
 ): Promise<T> {
-    const { token, tokenType } = authStorage.read();
+    const { token, tokenType } = tokenProvider();
     const requestHeaders: Record<string, string> = {};
 
     if (body !== undefined) {
