@@ -1,7 +1,7 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import * as echarts from 'echarts';
-import {type ChartPoint, getChartOptions} from '../../config/chartOptions';
-import DayWeather from './DayWeather';
+import {type ChartPoint, getChartOptions} from './barChartOptions';
+import DayWeather from '../../../features/weather/components/DayWeather';
 
 const YEAR = 2026;
 
@@ -47,23 +47,18 @@ export default function BarChart({onChange, data: externalData = []}: BarChartPr
 
     const sourceData = normalizedData;
 
-    useEffect(() => {
-        if (!sourceData.length) return;
-        if (selected >= sourceData.length) {
-            setSelected(0);
-        }
-    }, [sourceData, selected]);
+    const selectedIndex = sourceData.length ? Math.min(selected, sourceData.length - 1) : 0;
 
     useEffect(() => {
         if (sourceData[0] && onChange) {
-            onChange(sourceData[selected] ?? sourceData[0]);
+            onChange(sourceData[selectedIndex] ?? sourceData[0]);
         }
-    }, [sourceData, selected, onChange]);
+    }, [sourceData, selectedIndex, onChange]);
 
-    const select = (index: number) => {
+    const select = useCallback((index: number) => {
         setSelected(index);
         if (sourceData[index] && onChange) onChange(sourceData[index]);
-    };
+    }, [sourceData, onChange]);
 
     useEffect(() => {
         if (!sourceData.length) return;
@@ -105,7 +100,7 @@ export default function BarChart({onChange, data: externalData = []}: BarChartPr
             chart.getZr().off('click', click);
             window.removeEventListener('resize', resize);
         };
-    }, [sourceData]);
+    }, [sourceData, select]);
 
     useEffect(() => {
         if (!chartRef.current || !sourceData.length) return;
@@ -117,13 +112,13 @@ export default function BarChart({onChange, data: externalData = []}: BarChartPr
                     symbol: 'none',
                     label: {show: false},
                     lineStyle: {width: 2, color: '#ffffff'},
-                    data: [{xAxis: selected}],
+                    data: [{xAxis: selectedIndex}],
                 },
             }],
         });
-    }, [selected, sourceData]);
+    }, [selectedIndex, sourceData]);
 
-    const item = sourceData[selected] ?? sourceData[0];
+    const item = sourceData[selectedIndex] ?? sourceData[0];
 
     return (
         <div className="w-full">
@@ -132,7 +127,7 @@ export default function BarChart({onChange, data: externalData = []}: BarChartPr
             </div>
 
             <div className="mt-4 ml-18 pr-18">
-                <DayWeather data={sourceData as Array<{ weather?: string }>} selected={selected}/>
+                <DayWeather data={sourceData as Array<{ weather?: string }>} selected={selectedIndex}/>
             </div>
 
             <div ref={ref} className="h-[500px] w-full"/>
@@ -143,7 +138,7 @@ export default function BarChart({onChange, data: externalData = []}: BarChartPr
                         type="range"
                         min="0"
                         max={sourceData.length - 1}
-                        value={selected}
+                        value={selectedIndex}
                         onChange={(event) => select(Number(event.target.value))}
                         className="w-full cursor-pointer accent-white"
                     />
