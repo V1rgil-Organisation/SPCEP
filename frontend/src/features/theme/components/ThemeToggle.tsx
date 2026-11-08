@@ -1,5 +1,7 @@
 import {useEffect, useState} from 'react';
 
+import './ThemeToggle.css';
+
 type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'spcep-theme';
 
