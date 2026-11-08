@@ -1,7 +1,7 @@
 import {NavLink} from 'react-router-dom';
 
-import type {PageConfig} from '../../../../config/pages';
-import '../AppNavigationBar.css';
+import type {PageConfig} from '../../../config/routes';
+import './AppNavigationBar.css';
 
 type NavigationLinksProps = {
     pages: PageConfig[];

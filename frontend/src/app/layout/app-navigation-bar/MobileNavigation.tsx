@@ -1,6 +1,6 @@
 import NavigationLinks from './NavigationLinks';
 
-import type {PageConfig} from '../../../../config/pages';
+import type {PageConfig} from '../../../config/routes';
 
 type MobileNavigationProps = {
     pages: PageConfig[];

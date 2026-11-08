@@ -1,10 +1,10 @@
 import NavigationLinks from './NavigationLinks';
 import {useNavigate} from 'react-router-dom';
 
-import type {PageConfig} from '../../../../config/pages';
-import {useAuth} from '../../../../features/auth/useAuth';
-import '../AppNavigationBar.css';
-import ThemeToggle from '../../theme/ThemeToggle';
+import type {PageConfig} from '../../../config/routes';
+import {useAuth} from '../../../features/auth';
+import './AppNavigationBar.css';
+import ThemeToggle from '../../../features/theme/components/ThemeToggle';
 
 type SidebarProps = {
     pages: PageConfig[];
