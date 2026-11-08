@@ -1,5 +1,4 @@
-import SettingsForm from '../features/settings/components/SettingsForm';
-import useSettings from '../features/settings/hooks/useSettings';
+import {SettingsForm, useSettings} from '../../features/settings';
 
 import './SettingsPage.css';
 

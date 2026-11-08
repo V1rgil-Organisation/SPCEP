@@ -1,6 +1,4 @@
-import ScenariosList from "../features/scenarios/components/ScenarioList";
-import ScenarioForm from "../features/scenarios/components/ScenarioForm";
-import useScenarios from "../features/scenarios/hooks/useScenarios";
+import {ScenarioForm, ScenarioList, useScenarios} from "../../features/scenarios";
 
 function ScenariosPage() {
 
@@ -21,7 +19,7 @@ function ScenariosPage() {
 
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="w-1/5 mt-6">
-          <ScenariosList
+          <ScenarioList
             scenarios={scenarios}
             selectedScenario={selectedScenario}
             onSelectScenario={(scenario) => selectScenario(scenario.id)}/>

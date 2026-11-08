@@ -1,8 +1,8 @@
 import {useEffect, useMemo, useState} from 'react';
-import {apiFetch} from '../api/apiClient';
-import {API_ENDPOINTS} from '../config/api';
-import {ListStatsGrid} from '../shared/components/ListStatsGrid';
-import BarChart from '../shared/components/BarChart';
+import {apiFetch} from '../../shared/api/apiClient';
+import {API_ENDPOINTS} from '../../config/env';
+import {ListStatsGrid} from '../../shared/components/list-stats-grid';
+import {BarChart} from '../../shared/components/bar-chart';
 import './DashboardPage.css';
 
 interface WeatherChartPoint {

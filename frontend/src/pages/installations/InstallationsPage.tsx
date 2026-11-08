@@ -1,7 +1,5 @@
 import {useState} from "react";
-import InstallationDetails from "../features/installations/components/InstallationDetails";
-import InstallationsList from "../features/installations/components/InstallationList";
-import {useInstallations} from "../features/installations/hooks/useInstallation";
+import {InstallationDetails, InstallationList, useInstallations} from "../../features/installations";
 
 export default function InstallationsPage() {
     const {installations, loading, error} = useInstallations();
@@ -21,7 +19,7 @@ export default function InstallationsPage() {
 
             {!loading && !error && (
                 <>
-                    <InstallationsList
+                    <InstallationList
                         installations={installations}
                         selectedInstallation={selectedInstallation}
                         onSelectInstallation={(installation) => setSelectedInstallationId(installation.id)}
