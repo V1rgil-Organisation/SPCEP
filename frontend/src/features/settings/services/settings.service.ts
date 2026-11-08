@@ -1,6 +1,6 @@
 import type {SettingsParameters} from '../types/settings.types';
-import {API_ENDPOINTS} from '../../../config/api';
-import {apiFetch} from '../../../api/apiClient';
+import {API_ENDPOINTS} from '../../../config/env';
+import {apiFetch} from '../../../shared/api/apiClient';
 
 type SettingsApiResponse = {
     latitude?: number | string | null;
