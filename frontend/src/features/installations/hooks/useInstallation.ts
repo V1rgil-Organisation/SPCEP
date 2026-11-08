@@ -1,5 +1,5 @@
-import {useAsyncData} from "../../../shared/hook/useAsyncData.ts";
-import {getInstallations} from "../services/installationService";
+import {useAsyncData} from "../../../shared/hooks/useAsyncData.ts";
+import {getInstallations} from "../services/installation.service";
 
 export function useInstallations() {
     const {data, loading, error} = useAsyncData(

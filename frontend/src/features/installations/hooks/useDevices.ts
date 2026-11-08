@@ -1,6 +1,6 @@
 import {useCallback} from "react";
-import {useAsyncData} from "../../../shared/hook/useAsyncData.ts";
-import {getDeviceTypes, getInstallationDevices} from "../services/deviceService";
+import {useAsyncData} from "../../../shared/hooks/useAsyncData.ts";
+import {getDeviceTypes, getInstallationDevices} from "../services/device.service";
 
 export function useInstallationDevices(installationId: number) {
     const fetchDevices = useCallback(

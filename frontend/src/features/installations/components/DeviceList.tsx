@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Panel, Battery, PanelType, BatteryType } from "../../../shared/types/DeviceType";
+import type { Panel, Battery, PanelType, BatteryType } from "../types/device.types";
 import DeviceRow from "./DeviceRow.tsx";
 
 interface DevicesListProps {

@@ -1,6 +1,6 @@
-import {apiFetch} from "../../../api/apiClient";
-import {API_ENDPOINTS} from "../../../config/api";
-import type {Battery, BatteryType, Panel, PanelType} from "../../../shared/types/DeviceType";
+import {apiFetch} from "../../../shared/api/apiClient";
+import {API_ENDPOINTS} from "../../../config/env";
+import type {Battery, BatteryType, Panel, PanelType} from "../types/device.types";
 
 export interface InstallationDevices {
     panels: Panel[];

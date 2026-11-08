@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Battery, BatteryType, Panel, PanelType } from "../../../shared/types/DeviceType";
+import type { Battery, BatteryType, Panel, PanelType } from "../types/device.types";
 
 
 type DeviceRowProps = {
@@ -228,8 +228,8 @@ function featuresPanel(installationId: number, panels: Panel[], panelType: Panel
 
 function featuresBattery(batteryType: BatteryType) {
     const capacity = batteryType.capacity;
-    const maxPower = batteryType.maxPower;
-    const maxDischarging = batteryType.maxDischarging;
+    const maxPower = batteryType.maxPower ?? batteryType.maxPowerInput;
+    const maxDischarging = batteryType.maxDischarging ?? '—';
     const efficiency = batteryType.efficiency;
     return capacity + " Wh - " + maxPower + "W - " + maxDischarging + "W - " + efficiency + "%";
 }
@@ -241,4 +241,3 @@ function quantityDevice(installationId: number, panels: Panel[], batteries: Batt
         return batteries.filter(b => b.installationId === installationId && b.typeId === device.id).length;
     }
 }
-
