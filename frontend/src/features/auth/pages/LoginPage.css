@@ -21,7 +21,7 @@
 .login__form::before {
     content: '☼  SPCEP';
     margin-bottom: .75rem;
-    color: var(--production);
+    color: var(--text);
     font-family: var(--font-display);
     font-size: 1.125rem;
     font-weight: 700;
