@@ -1,0 +1,57 @@
+.installations-list-empty {
+    margin: 1.5rem 0 0;
+    color: var(--text-2);
+}
+
+.installations-list {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+}
+
+.installations-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.installations-list-header {
+    background: var(--surface-2);
+}
+
+.installations-list-header-cell,
+.installations-list-name-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.installations-list-name-header {
+    width: 33.333333%;
+}
+
+.installations-list-row {
+    border-left: 4px solid transparent;
+    background: var(--surface);
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.installations-list-row:hover {
+    background: var(--surface-2);
+}
+
+.installations-list-row.is-selected {
+    border-left-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.installations-list-cell {
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+}
