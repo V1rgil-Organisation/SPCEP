@@ -1,0 +1,51 @@
+.device-list {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-radius: .5rem;
+}
+
+.device-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.device-list-header {
+    background: var(--surface-2);
+}
+
+.device-list-header-cell {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: .875rem;
+    font-weight: 800;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.device-list-type-column {
+    width: 12.5%;
+}
+
+.device-list-name-column {
+    width: 25%;
+}
+
+.device-list-features-column {
+    width: 37.5%;
+}
+
+.device-list-quantity-column,
+.device-list-visibility-column {
+    width: 12.5%;
+}
+
+.device-list-visibility-column {
+    cursor: pointer;
+    text-align: center;
+}
+
+.device-list-eye {
+    display: inline-block;
+    color: var(--text-2);
+}
