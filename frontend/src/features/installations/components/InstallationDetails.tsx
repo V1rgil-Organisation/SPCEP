@@ -2,6 +2,7 @@ import {ListStatsGrid} from "../../../shared/components/list-stats-grid";
 import {useDeviceTypes, useInstallationDevices} from "../hooks/useDevices";
 import {batteryCapacity, countOperational, peakPower, totalSurface,} from "../utils/installationStats";
 import DevicesList from "./DeviceList";
+import "./InstallationDetails.css";
 
 interface InstallationDetailsProps {
     installationId: number;
@@ -13,11 +14,12 @@ export default function InstallationDetails({installationId}: InstallationDetail
 
     const errorMessage = devices.error ?? types.error;
     if (errorMessage) {
-        return <p role="alert" className="mt-6 text-red-300">{errorMessage}</p>;
+        return <p role="alert"
+                  className="installation-details-message installation-details-message--error">{errorMessage}</p>;
     }
 
     if (!devices.data || !types.data) {
-        return <p className="mt-6 text-white/70">Chargement des périphériques…</p>;
+        return <p className="installation-details-message">Chargement des périphériques…</p>;
     }
 
     const {panels, batteries} = devices.data;
@@ -33,7 +35,7 @@ export default function InstallationDetails({installationId}: InstallationDetail
 
     return (
         <>
-            <div className="overflow-x-auto rounded-lg mt-6">
+            <div className="installation-details-stats">
                 <ListStatsGrid stats={stats}/>
             </div>
 
