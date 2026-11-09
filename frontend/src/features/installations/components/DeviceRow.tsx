@@ -1,5 +1,6 @@
-import { useState } from "react";
-import type { Battery, BatteryType, Panel, PanelType } from "../types/device.types";
+import {useState} from "react";
+import type {Battery, BatteryType, Panel, PanelType} from "../types/device.types";
+import "./DeviceRow.css";
 
 
 type DeviceRowProps = {
@@ -12,13 +13,13 @@ type DeviceRowProps = {
 };
 
 export default function DeviceRow({
-    installationId,
-    panels,
-    batteries,
-    device,
-    isPanel,
-    visibility
-}: DeviceRowProps) {
+                                      installationId,
+                                      panels,
+                                      batteries,
+                                      device,
+                                      isPanel,
+                                      visibility
+                                  }: DeviceRowProps) {
 
     const [expanded, setExpanded] = useState(false);
 
@@ -36,175 +37,177 @@ export default function DeviceRow({
         <>
             <tr
                 onClick={() => setExpanded(!expanded)}
-                className={`cursor-pointer transition-all duration-200 border-l-4 ${expanded
-                    ? "bg-white/15 border-l-blue-200"
-                    : "bg-white/5 border-l-transparent hover:bg-white/10"
-                    }`}
+                className={`device-row ${expanded ? "is-expanded" : ""}`}
             >
 
-                <td className="border border-white/10 px-6 py-4 text-white/80"> {type} </td>
-                <td className="border border-white/10 px-6 py-4 text-white/80"> {device.name} </td>
-                <td className="border border-white/10 px-6 py-4 text-white/80"> {features} </td>
-                <td className="border border-white/10 px-6 py-4 text-white/80"> x{quantity}</td>
+                <td className="device-row-cell"> {type} </td>
+                <td className="device-row-cell"> {device.name} </td>
+                <td className="device-row-cell"> {features} </td>
+                <td className="device-row-cell"> x{quantity}</td>
 
-                <td className="border border-white/10 px-6 py-4 text-center">
-                    <div className="flex items-center justify-center gap-6">
+                <td className="device-row-cell device-row-actions-cell">
+                    <div className="device-row-actions">
 
-                        <button className="text-white hover:text-blue-400 transition-colors text-xl" title="Modifier">
+                        <button className="device-row-action device-row-edit-action" title="Modifier">
                             <svg
                                 viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="20"
                                 height="20"
-                                fill="#FFFFFF">
-                                <path d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z" />
+                                fill="currentColor">
+                                <path
+                                    d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z"/>
                             </svg>
                         </button>
 
                         <button
                             onClick={() => setExpanded(!expanded)}
-                            className="text-white hover:text-blue-400 font-bold transition-colors text-xl"
+                            className="device-row-action device-row-expand-action"
                         >
-                            <span className={`inline-block transition-transform ${expanded ? "rotate-180" : ""}`}>▼</span>
+                            <span className={`device-row-expand-icon ${expanded ? "is-expanded" : ""}`}>▼</span>
                         </button>
                     </div>
                 </td>
             </tr>
 
             {expanded && (
-                <tr className="bg-white/5">
-                    <td colSpan={5} className="border border-white/10 p-4 md:p-6">
+                <tr className="device-row-details">
+                    <td colSpan={5} className="device-row-details-cell">
                         {isPanel ? (
-                            <table className="w-full border-collapse text-white/80">
+                            <table className="device-row-details-table">
 
                                 <thead>
-                                    <tr className="bg-white/10 text-white/70 uppercase text-sm">
-                                        <th className="border border-white/10 p-3 text-left"> Numéro </th>
-                                        <th className="border border-white/10 p-3"> Angle </th>
-                                        <th className="border border-white/10 p-3"> Fonctionnel </th>
-                                        <th className="border border-white/10 p-3"> Surface </th>
-                                        <th className="border border-white/10 p-3"></th>
-                                    </tr>
+                                <tr className="device-row-details-header">
+                                    <th className="device-row-details-header-cell"> Numéro</th>
+                                    <th className="device-row-details-header-cell"> Angle</th>
+                                    <th className="device-row-details-header-cell"> Fonctionnel</th>
+                                    <th className="device-row-details-header-cell"> Surface</th>
+                                    <th className="device-row-details-header-cell"></th>
+                                </tr>
                                 </thead>
 
                                 <tbody>
-                                    <tr>
-                                        <td className="border border-white/10 px-6 py-3 text-left"> Nouveau </td>
-                                        <td className="border border-white/10 px-6 py-3 text-center">
-                                            <input
-                                                type="number"
-                                                placeholder="Angle"
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                                            />
-                                        </td>
+                                <tr>
+                                    <td className="device-row-details-cell-item"> Nouveau</td>
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <input
+                                            type="number"
+                                            placeholder="Angle"
+                                            className="device-row-input"
+                                        />
+                                    </td>
 
-                                        <td className="border border-white/10 px-6 py-3 text-center">
-                                            <input
-                                                type="checkbox"
-                                                className="accent-blue-500 w-5 h-5 cursor-pointer"
-                                            />
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <input
+                                            type="checkbox"
+                                            className="device-row-checkbox"
+                                        />
 
-                                        </td>
+                                    </td>
 
-                                        <td className="border border-white/10 px-6 py-3 text-center">
-                                            <input
-                                                type="number"
-                                                placeholder="Surface"
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                                            />
-                                        </td>
-                                        <td className="border border-white/10 p-2 text-center">
-                                            <button className="text-green-400 text-xl"> + </button>
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <input
+                                            type="number"
+                                            placeholder="Surface"
+                                            className="device-row-input"
+                                        />
+                                    </td>
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <button className="device-row-add-action"> +</button>
+                                    </td>
+                                </tr>
+
+                                {devicePanels.map((panel, index) => (
+                                    <tr key={panel.id} className="device-row-details-item">
+                                        <td className="device-row-details-cell-item"> {index + 1}</td>
+                                        <td className="device-row-details-cell-item"> {panel.angle}°</td>
+                                        <td className="device-row-details-cell-item"> {panel.operational} </td>
+                                        <td className="device-row-details-cell-item"> {panel.area}m²</td>
+                                        <td className="device-row-details-cell-item device-row-centered">
+                                            <button className="device-row-edit-action device-row-inline-action">
+                                                <svg
+                                                    viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="20"
+                                                    height="20"
+                                                    fill="currentColor">
+                                                    <path
+                                                        d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z"/>
+                                                </svg>
+                                            </button>
+                                            <button className="device-row-delete-action device-row-inline-action">
+                                                <svg viewBox="0 0 1024 1024"
+                                                     xmlns="http://www.w3.org/2000/svg"
+                                                     width="20"
+                                                     height="20"
+                                                     fill="currentColor">
+                                                    <path
+                                                        d="M308.224 168.813714v-33.938285c0-56.32 45.641143-101.888 101.888-101.888h203.776c56.32 0 101.888 45.641143 101.888 101.888v33.938285h237.714286a33.938286 33.938286 0 0 1 0 67.949715H70.509714a33.938286 33.938286 0 0 1 0-67.949715h237.714286z m67.949714 0h271.652572v-33.938285a33.938286 33.938286 0 0 0-33.938286-33.938286H410.112a33.938286 33.938286 0 0 0-33.938286 33.938286v33.938285z m407.186286 710.582857V304.786286a34.084571 34.084571 0 1 1 68.242286 0v605.915428a73.142857 73.142857 0 0 1-73.142857 73.142857H245.540571a73.142857 73.142857 0 0 1-73.142857-73.142857V304.64a33.938286 33.938286 0 0 1 67.949715 0v574.756571a36.571429 36.571429 0 0 0 36.571428 36.571429h469.869714a36.571429 36.571429 0 0 0 36.571429-36.571429zM376.173714 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.140571-33.938285 33.938285-33.938285zM512 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876572 0V372.589714c0-18.724571 15.213714-33.938285 33.938286-33.938285z m135.826286 0c18.797714 0 33.938286 15.213714 33.938285 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.213714-33.938286 33.938286-33.938285z"/>
+                                                </svg>
+                                            </button>
                                         </td>
                                     </tr>
-
-                                    {devicePanels.map((panel, index) => (
-                                        <tr key={panel.id} className="hover:bg-white/10 transition-colors">
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {index + 1}</td>
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {panel.angle}° </td>
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {panel.operational} </td>
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {panel.area}m² </td>
-                                            <td className="border border-white/10 px-6 py-3 text-center">
-                                                <button className="text-red-400 mr-3">
-                                                    <svg
-                                                        viewBox="0 0 20 20"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="20"
-                                                        height="20"
-                                                        fill="#FFFFFF">
-                                                        <path d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z" />
-                                                    </svg>
-                                                </button>
-                                                <button className="text-red-400">
-                                                    <svg viewBox="0 0 1024 1024"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="20"
-                                                        height="20"
-                                                        fill="#FFFFFF">
-                                                        <path d="M308.224 168.813714v-33.938285c0-56.32 45.641143-101.888 101.888-101.888h203.776c56.32 0 101.888 45.641143 101.888 101.888v33.938285h237.714286a33.938286 33.938286 0 0 1 0 67.949715H70.509714a33.938286 33.938286 0 0 1 0-67.949715h237.714286z m67.949714 0h271.652572v-33.938285a33.938286 33.938286 0 0 0-33.938286-33.938286H410.112a33.938286 33.938286 0 0 0-33.938286 33.938286v33.938285z m407.186286 710.582857V304.786286a34.084571 34.084571 0 1 1 68.242286 0v605.915428a73.142857 73.142857 0 0 1-73.142857 73.142857H245.540571a73.142857 73.142857 0 0 1-73.142857-73.142857V304.64a33.938286 33.938286 0 0 1 67.949715 0v574.756571a36.571429 36.571429 0 0 0 36.571428 36.571429h469.869714a36.571429 36.571429 0 0 0 36.571429-36.571429zM376.173714 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.140571-33.938285 33.938285-33.938285zM512 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876572 0V372.589714c0-18.724571 15.213714-33.938285 33.938286-33.938285z m135.826286 0c18.797714 0 33.938286 15.213714 33.938285 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.213714-33.938286 33.938286-33.938285z" />
-                                                    </svg>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
+                                ))}
                                 </tbody>
                             </table>
 
                         ) : (
 
-                            <table className="w-full border-collapse text-white/80">
+                            <table className="device-row-details-table">
 
                                 <thead>
-                                    <tr className="bg-white/10 text-white/70 uppercase text-sm">
-                                        <th className="border border-white/10 p-3 text-left"> Numéro </th>
-                                        <th className="border border-white/10 p-3"> Fonctionnel </th>
-                                        <th className="border border-white/10 p-3"></th>
-                                    </tr>
+                                <tr className="device-row-details-header">
+                                    <th className="device-row-details-header-cell"> Numéro</th>
+                                    <th className="device-row-details-header-cell"> Fonctionnel</th>
+                                    <th className="device-row-details-header-cell"></th>
+                                </tr>
                                 </thead>
 
                                 <tbody>
-                                    <tr>
-                                        <td className="border border-white/10 px-6 py-3 text-left"> Nouveau </td>
+                                <tr>
+                                    <td className="device-row-details-cell-item"> Nouveau</td>
 
-                                        <td className="border border-white/10 px-6 py-3 text-center">
-                                            <input
-                                                type="checkbox"
-                                                className="accent-blue-500 w-5 h-5 cursor-pointer"
-                                            />
-                                        </td>
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <input
+                                            type="checkbox"
+                                            className="device-row-checkbox"
+                                        />
+                                    </td>
 
-                                        <td className="border border-white/10 p-2 text-center">
-                                            <button className="text-green-400 text-xl"> + </button>
+                                    <td className="device-row-details-cell-item device-row-centered">
+                                        <button className="device-row-add-action"> +</button>
+                                    </td>
+                                </tr>
+
+                                {deviceBatteries.map((battery, index) => (
+                                    <tr key={battery.id} className="device-row-details-item">
+                                        <td className="device-row-details-cell-item"> {index + 1}</td>
+                                        <td className="device-row-details-cell-item"> {battery.operational} </td>
+                                        <td className="device-row-details-cell-item device-row-centered">
+                                            <button className="device-row-edit-action device-row-inline-action">
+                                                <svg
+                                                    viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="20"
+                                                    height="20"
+                                                    fill="currentColor">
+                                                    <path
+                                                        d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z"/>
+                                                </svg>
+                                            </button>
+                                            <button className="device-row-delete-action device-row-inline-action">
+                                                <svg viewBox="0 0 1024 1024"
+                                                     xmlns="http://www.w3.org/2000/svg"
+                                                     width="20"
+                                                     height="20"
+                                                     fill="currentColor">
+                                                    <path
+                                                        d="M308.224 168.813714v-33.938285c0-56.32 45.641143-101.888 101.888-101.888h203.776c56.32 0 101.888 45.641143 101.888 101.888v33.938285h237.714286a33.938286 33.938286 0 0 1 0 67.949715H70.509714a33.938286 33.938286 0 0 1 0-67.949715h237.714286z m67.949714 0h271.652572v-33.938285a33.938286 33.938286 0 0 0-33.938286-33.938286H410.112a33.938286 33.938286 0 0 0-33.938286 33.938286v33.938285z m407.186286 710.582857V304.786286a34.084571 34.084571 0 1 1 68.242286 0v605.915428a73.142857 73.142857 0 0 1-73.142857 73.142857H245.540571a73.142857 73.142857 0 0 1-73.142857-73.142857V304.64a33.938286 33.938286 0 0 1 67.949715 0v574.756571a36.571429 36.571429 0 0 0 36.571428 36.571429h469.869714a36.571429 36.571429 0 0 0 36.571429-36.571429zM376.173714 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.140571-33.938285 33.938285-33.938285zM512 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876572 0V372.589714c0-18.724571 15.213714-33.938285 33.938286-33.938285z m135.826286 0c18.797714 0 33.938286 15.213714 33.938285 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.213714-33.938286 33.938286-33.938285z"/>
+                                                </svg>
+                                            </button>
                                         </td>
                                     </tr>
-
-                                    {deviceBatteries.map((battery, index) => (
-                                        <tr key={battery.id} className="hover:bg-white/10 transition-colors">
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {index + 1}</td>
-                                            <td className="border border-white/10 px-6 py-3 text-left"> {battery.operational} </td>
-                                            <td className="border border-white/10 px-6 py-3 text-center">
-                                                <button className="text-blue-400 mr-3">
-                                                    <svg
-                                                        viewBox="0 0 20 20"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="20"
-                                                        height="20"
-                                                        fill="#FFFFFF">
-                                                        <path d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z" />
-                                                    </svg>
-                                                </button>
-                                                <button className="text-red-400">
-                                                    <svg viewBox="0 0 1024 1024"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="20"
-                                                        height="20"
-                                                        fill="#FFFFFF">
-                                                        <path d="M308.224 168.813714v-33.938285c0-56.32 45.641143-101.888 101.888-101.888h203.776c56.32 0 101.888 45.641143 101.888 101.888v33.938285h237.714286a33.938286 33.938286 0 0 1 0 67.949715H70.509714a33.938286 33.938286 0 0 1 0-67.949715h237.714286z m67.949714 0h271.652572v-33.938285a33.938286 33.938286 0 0 0-33.938286-33.938286H410.112a33.938286 33.938286 0 0 0-33.938286 33.938286v33.938285z m407.186286 710.582857V304.786286a34.084571 34.084571 0 1 1 68.242286 0v605.915428a73.142857 73.142857 0 0 1-73.142857 73.142857H245.540571a73.142857 73.142857 0 0 1-73.142857-73.142857V304.64a33.938286 33.938286 0 0 1 67.949715 0v574.756571a36.571429 36.571429 0 0 0 36.571428 36.571429h469.869714a36.571429 36.571429 0 0 0 36.571429-36.571429zM376.173714 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.140571-33.938285 33.938285-33.938285zM512 338.651429c18.724571 0 33.938286 15.213714 33.938286 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876572 0V372.589714c0-18.724571 15.213714-33.938285 33.938286-33.938285z m135.826286 0c18.797714 0 33.938286 15.213714 33.938285 33.938285v407.478857a33.938286 33.938286 0 0 1-67.876571 0V372.589714c0-18.724571 15.213714-33.938286 33.938286-33.938285z" />
-                                                    </svg>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
+                                ))}
                                 </tbody>
                             </table>
                         )}
