@@ -3,10 +3,12 @@ import {API_ENDPOINTS} from '../../../config/env';
 import {getDashboardOptions} from '../services/dashboard.service';
 import type {DashboardFilter, DashboardOption} from '../types/dashboard.types';
 
+const FALLBACK_OPTION: DashboardOption = 'Aucune option disponible';
+
 const INITIAL_FILTERS: DashboardFilter[] = [
-    {title: 'Scenarios', options: ['Option A', 'Option B', 'Option C'], selected: null},
-    {title: 'Charge sur le serveur', options: ['Faible', 'Moyenne', 'Forte'], selected: null},
-    {title: 'Installation', options: [], selected: null},
+    {title: 'Installation', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Scenarios', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Charge sur le serveur', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION}
 ];
 
 export function useDashboardFilters() {
@@ -17,10 +19,21 @@ export function useDashboardFilters() {
             try {
                 const options = await getDashboardOptions(endpoint);
                 setFilters((current) => current.map((filter) =>
-                    filter.title === title ? {...filter, options} : filter
+                    filter.title === title
+                        ? {
+                            ...filter,
+                            options: options.length > 0 ? options : [FALLBACK_OPTION],
+                            selected: options[0] ?? FALLBACK_OPTION
+                        }
+                        : filter
                 ));
             } catch (error) {
                 console.error(`Impossible de charger les options « ${title} ».`, error);
+                setFilters((current) => current.map((filter) =>
+                    filter.title === title
+                        ? {...filter, options: [FALLBACK_OPTION], selected: filter.selected ?? FALLBACK_OPTION}
+                        : filter
+                ));
             }
         };
 

@@ -19,7 +19,14 @@ export default function DashboardFilters({filters, onSelect}: DashboardFiltersPr
             {filters.map((filter) => (
                 <details key={filter.title} className="dashboard-filter">
                     <summary className="dashboard-filter-summary">
-                        {filter.title}
+                        <span>
+                            {filter.title}
+                            {filter.selected && (
+                                <span className="dashboard-filter-selected-label">
+                                    : {getOptionLabel(filter.selected)}
+                                </span>
+                            )}
+                        </span>
                         <span className="dashboard-filter-chevron">▼</span>
                     </summary>
                     <ul className="dashboard-filter-options">
@@ -27,7 +34,10 @@ export default function DashboardFilters({filters, onSelect}: DashboardFiltersPr
                             <li
                                 key={getOptionKey(option)}
                                 className={`dashboard-filter-option ${filter.selected === option ? 'dashboard-filter-option-selected' : ''}`}
-                                onClick={() => onSelect(filter.title, option)}
+                                onClick={(event) => {
+                                    onSelect(filter.title, option);
+                                    event.currentTarget.closest('details')?.removeAttribute('open');
+                                }}
                             >
                                 {getOptionLabel(option)}
                             </li>

@@ -34,6 +34,11 @@
     display: none;
 }
 
+.dashboard-filter-selected-label {
+    color: var(--text-2);
+    font-weight: 500;
+}
+
 .dashboard-filter[open] .dashboard-filter-summary {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
