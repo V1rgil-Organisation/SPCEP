@@ -5,16 +5,41 @@ interface PeriodFormProps {
     userId: number | null,
     periods: PeriodFormData[] | null;
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
+    onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
 }
 
-export default function PeriodForm({ userId, periods, onPeriodChange }: PeriodFormProps) {
+export default function PeriodForm({ userId, periods, onPeriodChange,onMovePeriod }: PeriodFormProps) {
     return (
         <>
             {periods && periods.length > 0 ? (
                 periods.map((period, index) => (
                     <section key={period.id} className="scenario-form-section">
-                        <div className="scenario-form-fields">
-                            Période {index + 1}
+                        <div className="scenario-form-fields flex items-center justify-between">
+                            <span>Période {index + 1}</span>
+
+                            {userId != null && (
+                                <div className="flex gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => onMovePeriod(period.id, 'up')}
+                                        disabled={index === 0}
+                                        className="scenario-period-button"
+                                        title="Déplacer vers le haut"
+                                    >
+                                        ↑
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => onMovePeriod(period.id, 'down')}
+                                        disabled={index === periods.length - 1}
+                                        className="scenario-period-button"
+                                        title="Déplacer vers le bas"
+                                    >
+                                        ↓
+                                    </button>
+                                </div>
+                            )}
                         </div>
                         <div className="scenario-form-fields">
                             <div className="scenario-field w-1/3">

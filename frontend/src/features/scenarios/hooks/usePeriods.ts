@@ -1,25 +1,7 @@
 import { useCallback, useState, useEffect } from 'react';
-import { useAsyncData } from "../../../shared/hook/useAsyncData.ts";
 import { getScenarioPeriods, savePeriods as savePeriodsRequest } from "../services/periodsService.ts"
-import type { PeriodFormData, Period } from "../types/scenario.types.ts";
+import type { PeriodFormData } from "../types/scenario.types.ts";
 
-// export function useScenarioPeriods(scenarioId: number | null) {
-//     const fetchPeriods = useCallback(
-//         () => {
-//             if (scenarioId === null) {
-//                 return Promise.resolve([]);
-//             }
-
-//             return getScenarioPeriods(scenarioId);
-//         },
-//         [scenarioId]
-//     );
-
-//     return useAsyncData(
-//         fetchPeriods,
-//         "Impossible de récupérer les périodes du scénario."
-//     );
-// }
 
 export function usePeriods(scenarioId: number | null, scenarioDateStart: string | null) {
     const [periods, setPeriods] = useState<PeriodFormData[]>([]);
@@ -90,6 +72,22 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         []
     );
 
+    const movePeriod = useCallback((periodId: number, direction: 'up' | 'down') => {
+        setPeriods(current => {
+            const index = current.findIndex(period => period.id === periodId);
+            if (index === -1) return current;
+
+            const newIndex = direction === 'up' ? index - 1 : index + 1;
+            if (newIndex < 0 || newIndex >= current.length) return current;
+
+            const updatedPeriods = [...current];
+
+            [updatedPeriods[index], updatedPeriods[newIndex]] = [updatedPeriods[newIndex], updatedPeriods[index]];
+
+            return updatedPeriods;
+        });
+    }, []);
+
     const savePeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) return;
 
@@ -127,6 +125,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         isLoading,
         isSaving,
         updatePeriod,
+        movePeriod,
         savePeriods,
     };
 }

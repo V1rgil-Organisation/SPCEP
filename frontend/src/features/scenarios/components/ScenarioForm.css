@@ -69,6 +69,31 @@
     display: flex;
 }
 
+.scenario-period-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    background-color: rgb(255 255 255 / 10%);
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease-in-out;
+}
+
+.scenario-period-button:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 15%);
+}
+
+.scenario-period-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
 .scenario-form-submit {
     min-height: 44px;
     padding: .625rem 1rem;

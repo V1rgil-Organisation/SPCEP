@@ -15,6 +15,7 @@ interface ScenarioFormProps {
     message: FeedbackMessageData | null;
     onFieldChange: (field: keyof Scenario, value: string) => void;
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
+    onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
     onSave: () => Promise<void>;
 }
 
@@ -27,6 +28,7 @@ export default function ScenarioForm({
     message,
     onFieldChange,
     onPeriodChange,
+    onMovePeriod,
     onSave
 }: ScenarioFormProps) {
 
@@ -48,6 +50,7 @@ export default function ScenarioForm({
                     userId={scenario.userId}
                     periods={periods}
                     onPeriodChange={onPeriodChange}
+                    onMovePeriod={onMovePeriod}
                 />
 
                 {scenario?.userId != null && (
