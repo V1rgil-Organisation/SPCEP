@@ -12,3 +12,9 @@ export interface Period {
     dateEnd: string;
     temperature: number;
 }
+
+export type PeriodFormData = Period & {
+    weeks: number;
+    days: number;
+    hours: number;
+};

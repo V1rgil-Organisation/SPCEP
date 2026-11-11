@@ -1,5 +1,5 @@
 import React from "react";
-import type { Scenario, Period } from "../types/scenario.types";
+import type { Scenario, Period, PeriodFormData } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
 import ScenarioDetailsForm from "./ScenarioDetailsForm";
 import PeriodForm from "./PeriodForm";
@@ -9,11 +9,12 @@ import './ScenarioForm.css';
 
 interface ScenarioFormProps {
     scenario: Scenario;
-    periods: Period[] | null;
+    periods: PeriodFormData[] | null;
     isLoading: boolean;
     isSaving: boolean;
     message: FeedbackMessageData | null;
     onFieldChange: (field: keyof Scenario, value: string) => void;
+    onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
     onSave: () => Promise<void>;
 }
 
@@ -25,6 +26,7 @@ export default function ScenarioForm({
     isSaving,
     message,
     onFieldChange,
+    onPeriodChange,
     onSave
 }: ScenarioFormProps) {
 
@@ -43,8 +45,9 @@ export default function ScenarioForm({
                 />
 
                 <PeriodForm
-                    scenarioDateStart={scenario.dateStart}
+                    userId={scenario.userId}
                     periods={periods}
+                    onPeriodChange={onPeriodChange}
                 />
 
                 {scenario?.userId != null && (
