@@ -1,13 +1,17 @@
 package com.example.backend.scenario.entity;
 
+import com.example.backend.period.entity.Period;
 import com.example.backend.user.entity.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.jspecify.annotations.NonNull;
 
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "scenario")
@@ -34,6 +38,10 @@ public class Scenario {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @NonNull
+    @OneToMany(mappedBy = "idScenario")
+    private Set<Period> periods = new LinkedHashSet<>();
 
     public Integer getId() {
         return id;
@@ -73,6 +81,15 @@ public class Scenario {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    @NonNull
+    public Set<Period> getPeriods() {
+        return periods;
+    }
+
+    public void setPeriods(@NonNull Set<Period> periods) {
+        this.periods = periods;
     }
 
 }
