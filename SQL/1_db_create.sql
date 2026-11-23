@@ -92,6 +92,8 @@ CREATE TABLE weather
     id         INT UNSIGNED AUTO_INCREMENT,
     name       VARCHAR(100)  NOT NULL,
     cloud_cover FLOAT NOT NULL,
+    -- fcloud = a + (1 - a)(1 - cloud_cover) with a as residual radiation
+    fcloud AS 0.35 + (1 - 0.35) * (1 - cloud_cover) PERSISTED,
 
     CONSTRAINT pk_weather
         PRIMARY KEY (id),

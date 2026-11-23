@@ -25,37 +25,6 @@ BEGIN
     RETURN end_period;
 END$$
 
-/*
-   Function: F_CLOUD
-   Description: Converts a weather cloud-cover value into a production factor.
-                A completely clear sky (0) gives 1.0; a completely overcast
-                sky (1) gives 0.35.
-   Parameters:
-       - weather_id: The ID of the weather record to use.
-   Returns:
-       - FLOAT: The production factor, or NULL if the weather ID does not exist.
-*/
-
-DROP FUNCTION IF EXISTS F_CLOUD$$
-
-CREATE FUNCTION F_CLOUD(weather_id INT UNSIGNED)
-    RETURNS FLOAT
-    READS SQL DATA
-BEGIN
-    DECLARE c FLOAT;
-
-    SELECT cloud_cover
-    INTO c
-    FROM weather
-    WHERE id = weather_id;
-
-    IF c IS NULL THEN
-        RETURN NULL;
-    END IF;
-
-    RETURN 0.35 + (1 - 0.35) * (1 - c); /*0.35 correspond to residual radiation*/
-END$$
-
 
 /*
    Function: START_DATE_PERIOD
