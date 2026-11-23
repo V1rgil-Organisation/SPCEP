@@ -118,6 +118,7 @@ public class PeriodService {
     private void copyRequestToPeriod(PeriodRequest request, Period period) {
         period.setDateEnd(request.dateEnd());
         period.setTemperature(request.temperature());
+        period.setNbConnections(request.nbConnections());
     }
 
     private PeriodResponse toPeriodResponse(Period period) {
@@ -125,7 +126,8 @@ public class PeriodService {
                 period.getId(),
                 period.getIdScenario().getId(),
                 period.getDateEnd(),
-                period.getTemperature()
+                period.getTemperature(),
+                period.getNbConnections()
         );
     }
 }
