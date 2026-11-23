@@ -10,18 +10,7 @@ export type DashboardFilter = {
 };
 
 export type DashboardChartPoint = {
-    date: string;
     solar: number;
     server: number;
     battery: number;
-    label?: string;
-    day?: number;
-    month?: number;
-};
-
-export type WeatherPreviewResponse = {
-    dates: string[];
-    tiltedIrradiances: number[];
-    panelPower: number[];
-    batteryPower: number[];
 };

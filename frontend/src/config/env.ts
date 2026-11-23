@@ -9,9 +9,6 @@ export const API_ENDPOINTS = {
     PANEL_TYPES: `${API_BASE_URL}/panel-types`,
     AUTHENTIFICATION_LOGIN: `${API_BASE_URL}/auth/login`,
 
-    installationPanels: (installationId: number) =>
-        `${API_BASE_URL}/installations/${installationId}/panels`,
-
-    installationBatteries: (installationId: number) =>
-        `${API_BASE_URL}/installations/${installationId}/batteries`,
+    installationPanels: (installationId: number) => `${API_BASE_URL}/installations/${installationId}/panels`,
+    installationBatteries: (installationId: number) => `${API_BASE_URL}/installations/${installationId}/batteries`,
 } as const;

@@ -1,14 +1,20 @@
+import { useState } from "react";
 import {
-    DashboardChartCard,
     DashboardFilters,
     DashboardStats,
     useDashboardFilters,
-    useDashboardWeather,
 } from '../../features/dashboard';
+import BarChart from "../../shared/components/chart/BarChart";
+import type {DashboardChartPoint} from '../../types/dashboard.types';
 
 export default function DashboardPage() {
     const {filters, selectOption} = useDashboardFilters();
-    const {data, current, loading, error, setCurrent} = useDashboardWeather();
+
+    const [current, setCurrent]: DashboardChartPoint = useState({
+        solar: 0,
+        server: 0,
+        battery: 0
+    });
 
     return (
         <>
@@ -16,10 +22,11 @@ export default function DashboardPage() {
 
             <DashboardFilters filters={filters} onSelect={selectOption}/>
 
-            {error && <p role="alert" className="dashboard-error">{error}</p>}
-
             <DashboardStats current={current}/>
-            <DashboardChartCard data={data} loading={loading} onChange={setCurrent}/>
+
+            <div className="mt-4 bg-white/5 rounded-xl p-4">
+                <BarChart onChange={setCurrent}/>
+            </div>
         </>
     );
 }
