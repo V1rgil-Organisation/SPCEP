@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import {API_ENDPOINTS} from '../../../config/env';
 import {getDashboardOptions} from '../services/dashboard.service';
-import type {DashboardFilter, DashboardOption} from '../types/dashboard.types';
+import type {DashboardFilter, ServerLoad, DashboardOption} from '../types/dashboard.types';
 
 const FALLBACK_OPTION: DashboardOption = 'Aucune option disponible';
 
@@ -11,8 +11,14 @@ const INITIAL_FILTERS: DashboardFilter[] = [
     {title: 'Charge sur le serveur', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION}
 ];
 
+const INITIAL_SERVER_LOAD: ServerLoad = {
+    connectionCost: 0.001,
+    idle: 100
+};
+
 export function useDashboardFilters() {
     const [filters, setFilters] = useState(INITIAL_FILTERS);
+    const [serverLoad, setServerLoad] = useState<ServerLoad>(INITIAL_SERVER_LOAD);
 
     useEffect(() => {
         const loadOptions = async (title: string, endpoint: string) => {
@@ -47,5 +53,9 @@ export function useDashboardFilters() {
         ));
     }, []);
 
-    return {filters, selectOption};
+    const updateServerLoad = useCallback((range: ServerLoad) => {
+        setServerLoad(range);
+    }, []);
+
+    return {filters, selectOption, serverLoad, updateServerLoad};
 }
