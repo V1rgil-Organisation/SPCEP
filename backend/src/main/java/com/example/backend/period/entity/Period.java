@@ -3,6 +3,8 @@ package com.example.backend.period.entity;
 import com.example.backend.scenario.entity.Scenario;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -29,6 +31,12 @@ public class Period {
     @NotNull
     @Column(name = "temperature", nullable = false)
     private Integer temperature;
+
+    @NotNull
+    @ColumnDefault("0")
+    @PositiveOrZero
+    @Column(name = "nb_connections", nullable = false)
+    private Integer nbConnections = 0;
 
     public Integer getId() {
         return id;
@@ -60,6 +68,14 @@ public class Period {
 
     public void setTemperature(Integer temperature) {
         this.temperature = temperature;
+    }
+
+    public Integer getNbConnections() {
+        return nbConnections;
+    }
+
+    public void setNbConnections(Integer nbConnections) {
+        this.nbConnections = nbConnections;
     }
 
 }
