@@ -77,7 +77,7 @@
     height: 2.5rem;
     border: none;
     border-radius: 0.75rem;
-    background-color: rgb(255 255 255 / 10%);
+    background-color: color-mix(in srgb, var(--primary) 40%);
     color: white;
     font-size: 1.25rem;
     font-weight: 600;
@@ -86,7 +86,7 @@
 }
 
 .scenario-period-button:hover:not(:disabled) {
-    background-color: rgb(255 255 255 / 15%);
+    background-color: color-mix(in srgb, var(--primary) 60%);
 }
 
 .scenario-period-button:disabled {
@@ -121,7 +121,7 @@
 }
 
 @media (max-width: 699px) {
-    .scenario-form-fields > .scenario-field--third {
+    .scenario-form-fields>.scenario-field--third {
         width: 100%;
     }
 }
