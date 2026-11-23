@@ -1,0 +1,63 @@
+.scenario-list-empty {
+    margin: 1.5rem 0 0;
+    color: var(--text-2);
+}
+
+.scenario-list {
+    max-height: calc(100vh - 180px);
+    margin-top: 1.5rem;
+    padding-right: 1rem;
+    overflow-x: auto;
+    border-radius: .5rem;
+}
+
+.scenario-list-count,
+.scenario-list-item-badge {
+    display: inline-block;
+    padding: .25rem .625rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: .75rem;
+}
+
+.scenario-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+.scenario-list-item {
+    padding: 1rem 1.5rem;
+    border-radius: .5rem;
+    background: var(--surface);
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.scenario-list-item:hover {
+    background: var(--surface-2);
+}
+
+.scenario-list-item.is-selected {
+    border-left: 4px solid var(--primary);
+    padding-left: calc(1.5rem - 4px);
+    background: var(--primary-soft);
+}
+
+.scenario-list-item-title {
+    color: var(--text);
+    font-weight: 800;
+}
+
+.scenario-list-item-description {
+    margin: .25rem 0 0;
+    color: var(--text-2);
+    font-size: .875rem;
+}
+
+.scenario-list-item-badge {
+    margin-top: .5rem;
+    font-weight: 600;
+}

@@ -1,0 +1,51 @@
+import {useCallback, useEffect, useState} from 'react';
+import {API_ENDPOINTS} from '../../../config/env';
+import {getDashboardOptions} from '../services/dashboard.service';
+import type {DashboardFilter, DashboardOption} from '../types/dashboard.types';
+
+const FALLBACK_OPTION: DashboardOption = 'Aucune option disponible';
+
+const INITIAL_FILTERS: DashboardFilter[] = [
+    {title: 'Installation', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Scenarios', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Charge sur le serveur', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION}
+];
+
+export function useDashboardFilters() {
+    const [filters, setFilters] = useState(INITIAL_FILTERS);
+
+    useEffect(() => {
+        const loadOptions = async (title: string, endpoint: string) => {
+            try {
+                const options = await getDashboardOptions(endpoint);
+                setFilters((current) => current.map((filter) =>
+                    filter.title === title
+                        ? {
+                            ...filter,
+                            options: options.length > 0 ? options : [FALLBACK_OPTION],
+                            selected: options[0] ?? FALLBACK_OPTION
+                        }
+                        : filter
+                ));
+            } catch (error) {
+                console.error(`Impossible de charger les options « ${title} ».`, error);
+                setFilters((current) => current.map((filter) =>
+                    filter.title === title
+                        ? {...filter, options: [FALLBACK_OPTION], selected: filter.selected ?? FALLBACK_OPTION}
+                        : filter
+                ));
+            }
+        };
+
+        void loadOptions('Installation', API_ENDPOINTS.INSTALLATIONS);
+        void loadOptions('Scenarios', API_ENDPOINTS.SCENARIOS);
+    }, []);
+
+    const selectOption = useCallback((filterTitle: string, option: DashboardOption) => {
+        setFilters((current) => current.map((filter) =>
+            filter.title === filterTitle ? {...filter, selected: option} : filter
+        ));
+    }, []);
+
+    return {filters, selectOption};
+}

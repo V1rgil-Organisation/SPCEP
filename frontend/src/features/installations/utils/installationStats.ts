@@ -1,4 +1,4 @@
-import type {Battery, BatteryType, Panel, PanelType} from "../../../shared/types/DeviceType";
+import type {Battery, BatteryType, Panel, PanelType} from "../types/device.types";
 
 function sum(values: number[]): number {
     return values.reduce((total, value) => total + value, 0);

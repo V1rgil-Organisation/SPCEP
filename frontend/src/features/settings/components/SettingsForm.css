@@ -2,18 +2,20 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    max-width: 760px;
 }
 
 .settings-form-section {
     padding: 1.5rem;
-    border: 1px solid rgb(255 255 255 / 10%);
-    border-radius: 0.75rem;
-    background-color: rgb(255 255 255 / 5%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
 }
 
 .settings-form-fields {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 1rem;
 }
 
@@ -22,27 +24,29 @@
     justify-content: flex-start;
 }
 
-.settings-form-submit {
-    padding: 0.875rem 1.25rem;
-    border: none;
-    border-radius: 0.75rem;
-    background-color: #16a34a;
-    color: white;
-    font-weight: 600;
+.settings-form-submit, .scenario-form-submit {
+    min-height: 44px;
+    padding: .625rem 1.125rem;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--on-primary);
     cursor: pointer;
-    transition: background-color 150ms ease-in-out;
+    font-weight: 800;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.settings-form-submit:hover:not(:disabled) {
-    background-color: #22c55e;
+.settings-form-submit:hover:not(:disabled), .scenario-form-submit:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
 }
 
-.settings-form-submit:disabled {
-    opacity: 0.5;
+.settings-form-submit:disabled, .scenario-form-submit:disabled {
+    opacity: .45;
     cursor: not-allowed;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 700px) {
     .settings-form-fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

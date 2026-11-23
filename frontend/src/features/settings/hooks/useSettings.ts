@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
-import {getSettings, saveSettings as saveSettingsRequest} from '../services/settingsService';
+import {getSettings, saveSettings as saveSettingsRequest} from '../services/settings.service';
 import type {SettingsFormValues, SettingsParameters,} from '../types/settings.types';
 import {type FeedbackMessageData, FeedbackMessageType} from '../../../shared/components/feedback-message'
 

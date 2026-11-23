@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getScenarios, saveScenario as saveScenarioRequest } from '../services/scenariosService';
+import { getScenarios, saveScenario as saveScenarioRequest } from '../services/scenario.service';
 import type { Scenario, } from '../types/scenario.types';
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 

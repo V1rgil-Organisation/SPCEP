@@ -34,7 +34,7 @@ export default function ScenarioForm({
             <form className="scenario-form" onSubmit={handleSubmit}>
                 <section className="scenario-form-section">
                     <div className="scenario-form-fields">
-                        <div className="scenario-field w-1/3">
+                        <div className="scenario-field scenario-field--third">
                             <label htmlFor="name" className="scenario-field-label">
                                 Nom
                             </label>
@@ -52,7 +52,7 @@ export default function ScenarioForm({
                             />
                         </div>
 
-                        <div className="scenario-field w-1/3">
+                        <div className="scenario-field scenario-field--third">
                             <label htmlFor="date_start" className="scenario-field-label">
                                 Date de début
                             </label>
@@ -70,7 +70,7 @@ export default function ScenarioForm({
                             />
                         </div>
 
-                        <div className="scenario-field w-1/3">
+                        <div className="scenario-field scenario-field--third">
                             <label htmlFor="date_end" className="scenario-field-label">
                                 Date de fin (calculée)
                             </label>
@@ -79,7 +79,7 @@ export default function ScenarioForm({
                                 id="date_end"
                                 name="date_end"
                                 type="datetime-local"
-                                value={"datefin"}
+                                value=""
                                 className="scenario-field-input"
                                 placeholder="2024-06-01 00:00"
                                 readOnly
@@ -88,7 +88,7 @@ export default function ScenarioForm({
                     </div>
 
                     <div className="scenario-form-fields">
-                        <div className="scenario-field w-full">
+                        <div className="scenario-field scenario-field--full">
                             <label htmlFor="description" className="scenario-field-label">
                                 Description
                             </label>
@@ -106,7 +106,7 @@ export default function ScenarioForm({
                     </div>
 
                     {scenario?.userId == null && (
-                        <div className="rounded-xl border border-blue-500/40 bg-blue-950/40 px-4 py-3 text-sm text-blue-200">
+                        <div className="scenario-form-notice">
                             Ce scénario est prédéfini et ne peut pas être modifié.
                         </div>
                     )}

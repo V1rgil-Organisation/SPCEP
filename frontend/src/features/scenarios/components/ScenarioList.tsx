@@ -1,4 +1,5 @@
-import type { Scenario } from '../types/scenario.types';
+import type {Scenario} from '../types/scenario.types';
+import "./ScenarioList.css";
 
 interface ScenariosListProps {
     scenarios: Scenario[];
@@ -7,27 +8,27 @@ interface ScenariosListProps {
 }
 
 export default function ScenariosList({
-    scenarios,
-    selectedScenario,
-    onSelectScenario
-}: ScenariosListProps) {
+                                          scenarios,
+                                          selectedScenario,
+                                          onSelectScenario
+                                      }: ScenariosListProps) {
 
     if (scenarios.length === 0) {
         return (
-            <p className="mt-6 text-white/70">
+            <p className="scenario-list-empty">
                 Aucun scénario disponible.
             </p>
         );
     }
 
     return (
-        <div className="mt-6 max-h-[calc(100vh-180px)] overflow-x-auto rounded-lg pr-4">
-            <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/60">
+        <div className="scenario-list">
+            <span className="scenario-list-count">
                 {scenarios.length} scénarios disponibles
             </span>
 
 
-            <div className="mt-6 flex flex-col gap-3">
+            <div className="scenario-list-items">
                 {scenarios.map((scenario) => {
                     const isSelected =
                         scenario.id === selectedScenario?.id;
@@ -36,18 +37,15 @@ export default function ScenariosList({
                         <div
                             key={scenario.id}
                             onClick={() => onSelectScenario(scenario)}
-                            className={`cursor-pointer rounded-lg px-6 py-4 transition-colors ${isSelected
-                                ? "bg-white/15 border-l-4 border-l-blue-200"
-                                : "bg-white/5 hover:bg-white/10"
-                                }`}
+                            className={`scenario-list-item ${isSelected ? "is-selected" : ""}`}
                             aria-selected={isSelected}
                         >
-                            <h3 className="font-bold text-white/90">
+                            <h3 className="scenario-list-item-title">
                                 {scenario.name}
                             </h3>
 
                             {scenario.description && (
-                                <p className="mt-1 text-sm text-white/60">
+                                <p className="scenario-list-item-description">
                                     {scenario.description}
                                     {/* TODO: durée scénario */}
                                     {/* TODO: nombre de période */}
@@ -56,7 +54,7 @@ export default function ScenariosList({
 
 
                             {scenario.userId == null && (
-                                <span className="inline-block mt-2 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white/70">
+                                <span className="scenario-list-item-badge">
                                     Prédéfini
                                 </span>
                             )}
@@ -64,6 +62,6 @@ export default function ScenariosList({
                     );
                 })}
             </div>
-        </div >
+        </div>
     );
 }

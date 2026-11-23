@@ -1,0 +1,22 @@
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    width: 100%;
+    min-height: 44px;
+    padding: .625rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    cursor: pointer;
+    font-size: .8125rem;
+    font-weight: 700;
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    background: var(--primary-soft);
+    color: var(--text);
+}

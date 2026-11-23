@@ -1,33 +1,36 @@
 .coordinate-field {
     padding: 1rem;
-    border-radius: 0.75rem;
-    background-color: rgb(255 255 255 / 5%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-2);
 }
 
-.coordinate-field-label {
+.coordinate-field-label, .scenario-field-label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
-    opacity: 0.6;
+    margin-bottom: .5rem;
+    color: var(--text-2);
+    font-size: .8125rem;
+    font-weight: 700;
 }
 
-.coordinate-field-input {
+.coordinate-field-input, .scenario-field-input {
     width: 100%;
-    padding: 0.5rem;
-    border: none;
-    border-radius: 0.75rem;
-    outline: none;
-    background-color: rgb(255 255 255 / 10%);
-    color: white;
-    font-size: 1.125rem;
+    min-height: 44px;
+    padding: .625rem .875rem;
+    border: 1px solid var(--outline);
+    border-radius: 10px;
+    outline: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
     font-weight: 600;
 }
 
-.coordinate-field-input:focus-visible {
-    outline: 2px solid rgb(255 255 255 / 30%);
-    outline-offset: 2px;
+.coordinate-field-input:focus-visible, .scenario-field-input:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
-.coordinate-field-input::placeholder {
-    color: rgb(255 255 255 / 40%);
+.coordinate-field-input::placeholder, .scenario-field-input::placeholder {
+    color: var(--text-3);
 }

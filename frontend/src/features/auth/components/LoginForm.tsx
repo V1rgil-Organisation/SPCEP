@@ -1,0 +1,55 @@
+import {useState, type FormEvent} from 'react';
+import {useNavigate} from 'react-router-dom';
+
+import {ApiError} from '../../../shared/api/apiClient';
+import {useAuth} from '../hooks/useAuth';
+import './LoginForm.css';
+
+function getErrorMessage(error: unknown): string {
+    if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
+        return "Nom d'utilisateur ou mot de passe incorrect.";
+    }
+    if (error instanceof TypeError) {
+        return 'Impossible de joindre le serveur.';
+    }
+    return error instanceof Error ? error.message : 'Une erreur est survenue.';
+}
+
+export default function LoginForm({redirectTo}: {redirectTo: string}) {
+    const {login} = useAuth();
+    const navigate = useNavigate();
+    const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setError(null);
+        setIsSubmitting(true);
+
+        try {
+            await login({name: name.trim(), password});
+            navigate(redirectTo, {replace: true});
+        } catch (err) {
+            setError(getErrorMessage(err));
+            setPassword('');
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
+
+    return (
+        <form className="login__form" onSubmit={handleSubmit}>
+            <h1>Connexion</h1>
+            <label htmlFor="name">Nom d&apos;utilisateur</label>
+            <input id="name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="username" autoFocus required />
+            <label htmlFor="password">Mot de passe</label>
+            <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />
+            {error && <p role="alert" className="login__error">{error}</p>}
+            <button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Connexion…' : 'Se connecter'}
+            </button>
+        </form>
+    );
+}

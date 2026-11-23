@@ -1,10 +1,11 @@
 import type { Installation } from "../types/installation.types.ts";
+import "./InstallationList.css";
 
 interface InstallationsListProps {
     installations: Installation[];
     selectedInstallation: Installation | null;
     onSelectInstallation: (installation: Installation) => void;
-} 
+}
 
 export default function InstallationsList({
     installations,
@@ -13,22 +14,22 @@ export default function InstallationsList({
 }: InstallationsListProps) {
     if (installations.length === 0) {
         return (
-            <p className="mt-6 text-white/70">
+            <p className="installations-list-empty">
                 Aucune installation disponible.
             </p>
         );
     }
 
     return (
-        <div className="overflow-x-auto rounded-lg mt-6">
-            <table className="w-full border-collapse">
+        <div className="installations-list">
+            <table className="installations-list-table">
                 <thead>
-                    <tr className="bg-white/10">
-                        <th className="w-1/3 border-b border-white/10 px-6 py-4 uppercase text-white/70 text-left">
+                    <tr className="installations-list-header">
+                        <th className="installations-list-name-header">
                             Installation
                         </th>
 
-                        <th className="border-b border-white/10 px-6 py-4 uppercase text-white/70 text-left">
+                        <th className="installations-list-header-cell">
                             Description
                         </th>
                     </tr>
@@ -44,17 +45,13 @@ export default function InstallationsList({
                                 key={installation.id}
                                 onClick={() => onSelectInstallation(installation)}
                                 aria-selected={isSelected}
-                                className={`cursor-pointer transition-all duration-200 border-l-4 ${isSelected
-                                        ? "bg-white/15 border-l-blue-200"
-                                        : "bg-white/5 border-l-transparent hover:bg-white/10"
-                                    }`}
-
+                                className={`installations-list-row ${isSelected ? "is-selected" : ""}`}
                             >
-                                <td className="border border-white/10 px-6 py-4 text-white/80">
+                                <td className="installations-list-cell">
                                     {installation.name}
                                 </td>
 
-                                <td className="border border-white/10 px-6 py-4 text-white/80">
+                                <td className="installations-list-cell">
                                     {installation.description ?? "Aucune description"}
                                 </td>
                             </tr>

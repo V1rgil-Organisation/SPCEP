@@ -1,5 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap');
 @import "tailwindcss";
 
+/* =========================================
+   LIGHT MODE
+   ========================================= */
+
 :root {
-  color-scheme: light dark;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light;
+
+    --font-display: 'Sora', ui-sans-serif, sans-serif;
+    --font-body: 'Manrope', ui-sans-serif, sans-serif;
+
+    /* Accent principal */
+    --primary: #315C45;
+    --primary-hover: #244735;
+    --primary-soft: #E5EEE7;
+    --on-primary: #FFFFFF;
+
+    /* Surfaces */
+    --bg: #F5F5F2;
+    --surface: #FFFFFF;
+    --surface-2: #ECEDE8;
+    --border: #DEDFD8;
+    --outline: #77796F;
+
+    /* Typographie */
+    --text: #20221E;
+    --text-2: #51534C;
+    --text-3: #6D6F66;
+
+    /* Données */
+    --production: #B7791F;
+    --production-soft: #F8EBD5;
+    --consumption: #59636E;
+
+    /* États */
+    --success: #247A50;
+    --success-soft: #E1F1E7;
+    --danger: #C43D36;
+    --danger-soft: #F9E5E2;
+
+    /* Ombres */
+    --shadow: 0 1px 2px rgb(32 34 30 / 4%),
+    0 6px 20px rgb(32 34 30 / 5%);
+
+    --shadow-hover: 0 2px 4px rgb(32 34 30 / 6%),
+    0 14px 32px rgb(32 34 30 / 10%);
+}
+
+/* =========================================
+   DARK MODE — BLACK / WHITE / GREY
+   ========================================= */
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Accent monochrome */
+    --primary: #F2F2F2;
+    --primary-hover: #FFFFFF;
+    --primary-soft: #292929;
+    --on-primary: #101010;
+
+    /* Surfaces */
+    --bg: #090909;
+    --surface: #141414;
+    --surface-2: #202020;
+    --border: #303030;
+    --outline: #858585;
+
+    /* Typographie */
+    --text: #F5F5F5;
+    --text-2: #C2C2C2;
+    --text-3: #929292;
+
+    /* Données */
+    --production: #F5F5F5;
+    --production-soft: #292929;
+    --consumption: #A3A3A3;
+
+    /* États */
+    --success: #4ADE80;
+    --success-soft: #15301F;
+    --danger: #F87171;
+    --danger-soft: #351B1B;
+
+    /* Ombres */
+    --shadow: 0 1px 2px rgb(0 0 0 / 35%),
+    0 8px 24px rgb(0 0 0 / 25%);
+
+    --shadow-hover: 0 4px 8px rgb(0 0 0 / 40%),
+    0 16px 36px rgb(0 0 0 / 35%);
+}
+
+/* =========================================
+   SYSTEM DARK MODE
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        color-scheme: dark;
+
+        --primary: #F2F2F2;
+        --primary-hover: #FFFFFF;
+        --primary-soft: #292929;
+        --on-primary: #101010;
+
+        --bg: #090909;
+        --surface: #141414;
+        --surface-2: #202020;
+        --border: #303030;
+        --outline: #858585;
+
+        --text: #F5F5F5;
+        --text-2: #C2C2C2;
+        --text-3: #929292;
+
+        --production: #F5F5F5;
+        --production-soft: #292929;
+        --consumption: #A3A3A3;
+
+        --success: #4ADE80;
+        --success-soft: #15301F;
+        --danger: #F87171;
+        --danger-soft: #351B1B;
+
+        --shadow: 0 1px 2px rgb(0 0 0 / 35%),
+        0 8px 24px rgb(0 0 0 / 25%);
+
+        --shadow-hover: 0 4px 8px rgb(0 0 0 / 40%),
+        0 16px 36px rgb(0 0 0 / 35%);
+    }
+}
+
+/* =========================================
+   BASE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+
+    transition: background-color 180ms ease,
+    color 180ms ease;
+}
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--text);
+}
+
+h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+}
+
+h2 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+h3,
+h4 {
+    font-size: .9375rem;
+}
+
+/* =========================================
+   FORMS & BUTTONS
+   ========================================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a,
+summary,
+[role='button'] {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   TAILWIND OVERRIDES
+   ========================================= */
+
+.bg-white\/5 {
+    background: color-mix(
+            in srgb,
+            var(--surface) 72%,
+            transparent
+    ) !important;
+}
+
+.bg-white\/10 {
+    background: color-mix(
+            in srgb,
+            var(--surface-2) 78%,
+            transparent
+    ) !important;
+}
+
+.bg-white\/15 {
+    background: color-mix(
+            in srgb,
+            var(--primary-soft) 86%,
+            transparent
+    ) !important;
+}
+
+.bg-white {
+    background: var(--surface) !important;
+}
+
+.text-black {
+    color: var(--text) !important;
+}
+
+.text-white,
+.text-white\/90,
+.text-white\/80 {
+    color: var(--text) !important;
+}
+
+.text-white\/70,
+.text-white\/60,
+.text-slate-400 {
+    color: var(--text-2) !important;
+}
+
+.border-white\/10 {
+    border-color: var(--border) !important;
+}
+
+.text-red-300 {
+    color: var(--danger) !important;
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
