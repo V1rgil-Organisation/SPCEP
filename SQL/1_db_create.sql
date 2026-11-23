@@ -66,9 +66,12 @@ CREATE TABLE period (
     id_scenario  INT UNSIGNED NOT NULL,
     -- weather_rate DECIMAL(5,2) NULL,
     temperature  INT NOT NULL,
+    nb_connections INT NOT NULL DEFAULT 0,
 
     CONSTRAINT pk_period
         PRIMARY KEY (id),
+    
+    CONSTRAINT c_nb_connections CHECK (nb_connections >= 0),
 
     CONSTRAINT fk_period_scenario
         FOREIGN KEY (id_scenario)
