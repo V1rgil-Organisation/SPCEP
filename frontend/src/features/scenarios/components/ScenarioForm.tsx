@@ -1,5 +1,5 @@
 import React from "react";
-import type { Scenario, Period, PeriodFormData } from "../types/scenario.types";
+import type { Scenario, PeriodFormData } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
 import ScenarioDetailsForm from "./ScenarioDetailsForm";
 import PeriodForm from "./PeriodForm";
