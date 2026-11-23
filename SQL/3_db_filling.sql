@@ -55,14 +55,15 @@ VALUES
 INSERT INTO period (
     date_end,
     id_scenario,
-    temperature
+    temperature,
+    nb_connections
 )
 VALUES
-    ('2026-07-01 12:00:00', 1, 28),
-    ('2026-07-01 18:00:00', 1, 25),
-    ('2026-01-15 12:00:00', 2, 8),
-    ('2026-02-01 00:00:00', 2, 5),
-    ('2026-10-01 20:00:00', 3, 18);
+    ('2026-07-01 12:00:00', 1, 28, 0),
+    ('2026-07-01 18:00:00', 1, 25, 0),
+    ('2026-01-15 12:00:00', 2, 8, 0),
+    ('2026-02-01 00:00:00', 2, 5, 0),
+    ('2026-10-01 20:00:00', 3, 18, 5);
 
 /* ============================================================
    Données : Weather
@@ -134,9 +135,9 @@ INSERT INTO panel (
 VALUES
     (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
     (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
-    (1, 3, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
-    (2, 4, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
-    (2, 4, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
+    (1, 8, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
+    (2, 9, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
+    (2, 9, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
     (3, 5, 0.0, 0.50, TRUE),
     (3, 6, 0.0, 0.10, TRUE),
     (4, 1, 30.0, 1.80, TRUE),
