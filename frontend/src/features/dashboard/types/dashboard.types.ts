@@ -9,6 +9,11 @@ export type DashboardFilter = {
     selected: DashboardOption | null;
 };
 
+export type ServerLoad = {
+    connectionCost: number;
+    idle: number;
+};
+
 export type DashboardChartPoint = {
     date: string;
     solar: number;
