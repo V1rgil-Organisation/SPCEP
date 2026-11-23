@@ -1,13 +1,13 @@
 import type { Period } from '../types/scenario.types';
-import { API_ENDPOINTS } from '../../../config/api';
-import { apiFetch } from '../../../api/apiClient';
+import { API_ENDPOINTS } from '../../../config/env';
+import { apiFetch } from '../../../shared/api/apiClient';
 
 export async function getScenarioPeriods(scenarioId : number): Promise<Period[]> {
     return apiFetch<Period[]>(API_ENDPOINTS.scenarioPeriods(scenarioId))
 }
 
 export async function savePeriod(scenarioId : number, period: Period): Promise<void> {
-    await apiFetch<void>(API_ENDPOINTS.SCENARIOS + '/' + scenarioId + '/periods/' + period.id, {
+    await apiFetch<void>(API_ENDPOINTS.scenarioPeriod(scenarioId,period.id), {
         method: 'PUT',
         body: period,
     });
