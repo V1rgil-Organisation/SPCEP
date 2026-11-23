@@ -8,7 +8,7 @@ import type {DashboardChartPoint} from '../../../types/dashboard.types';
 
 const YEAR = 2025;
 
-export default function BarChart({onChange} : {current:DashboardChartPoint}) {
+export default function BarChart({current, onChange} : {current:DashboardChartPoint, onChange:DashboardChartPoint}) {
   const ref = useRef(null);
   const chartRef = useRef(null);
 
@@ -53,7 +53,10 @@ export default function BarChart({onChange} : {current:DashboardChartPoint}) {
 
       const response: any = await apiFetch(API_ENDPOINTS.APIMETEO, {
         method: 'POST',
-        body: {dateStart, dateEnd, idInstallation: 1, nbDot},
+        body: {dateStart, dateEnd, nbDot,
+          idInstallation: current.idInstallation,
+          idScenario: current.idScenario,
+        },
       });
 
       const result = response.dates.map((date: string, index: number) => {
@@ -90,7 +93,7 @@ export default function BarChart({onChange} : {current:DashboardChartPoint}) {
       if(result[0]) onChange(result[0]);
     };
     loadApiDataGraph();
-  }, [view, month, day]);
+  }, [view, month, day, current.idInstallation, current.idScenario]);
 
   // Sélection progress bar
   const select = index => {

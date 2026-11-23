@@ -13,4 +13,6 @@ export type DashboardChartPoint = {
     solar: number;
     server: number;
     battery: number;
+    idInstallation: number;
+    idScenario: number;
 };

@@ -10,22 +10,29 @@ import type {DashboardChartPoint} from '../../types/dashboard.types';
 export default function DashboardPage() {
     const {filters, selectOption} = useDashboardFilters();
 
-    const [current, setCurrent]: DashboardChartPoint = useState({
+    const [current, setCurrent] = useState<DashboardChartPoint>({
         solar: 0,
         server: 0,
-        battery: 0
+        battery: 0,
+        idInstallation: 0,
+        idScenario: 0,
     });
 
     return (
         <>
             <h1 className="dashboard-page-title">Tableau de bord</h1>
 
-            <DashboardFilters filters={filters} onSelect={selectOption}/>
+            <DashboardFilters
+                filters={filters}
+                onSelect={selectOption}
+                onChangeIdInstallation={(idInstallation) => setCurrent(current => ({...current, idInstallation}))}
+                onChangeIdScenario={(idScenario) => setCurrent(current => ({...current, idScenario}))}
+            />
 
             <DashboardStats current={current}/>
 
             <div className="mt-4 bg-white/5 rounded-xl p-4">
-                <BarChart onChange={setCurrent}/>
+                <BarChart current={current} onChange={setCurrent}/>
             </div>
         </>
     );
