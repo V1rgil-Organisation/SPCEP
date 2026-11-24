@@ -5,7 +5,6 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
@@ -67,16 +66,17 @@ public class ApiMeteoService {
             double longitude,
             double tilt,
             double azimuth,
-            LocalDate dateEnd
+            LocalDateTime dateEnd
     ) throws IOException, InterruptedException {
 
-        LocalDate today = LocalDate.now(ZoneId.of("Europe/Paris"));
+        // LocalDateTime today = LocalDateTime.now(ZoneId.of("Europe/Paris"));
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Paris"));
 
         if (dateEnd == null) {
-            dateEnd = today.plusDays(7);
+            dateEnd = now.plusDays(7);
         }
 
-        long days = ChronoUnit.DAYS.between(today, dateEnd) + 1;
+        long days = ChronoUnit.DAYS.between(now, dateEnd) + 1;
 
         if (days < 1 || days > 16) {
             throw new IllegalArgumentException(
@@ -117,7 +117,7 @@ public class ApiMeteoService {
 
         List<MeteoHour> result = new ArrayList<>();
 
-        LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Paris"));
+        // LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Paris"));
 
         for (int i = 0; i < times.size(); i++) {
 
@@ -178,7 +178,7 @@ public class ApiMeteoService {
                     -0.6156,
                     0,
                     0,
-                    LocalDate.parse(request.dateEnd())
+                    LocalDateTime.parse(request.dateEnd())
             );
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
