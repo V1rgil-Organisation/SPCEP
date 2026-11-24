@@ -1,5 +1,6 @@
-import {ScenarioForm, ScenarioList, useScenarios} from "../../features/scenarios";
+import { ScenarioForm, ScenarioList, useScenarios } from "../../features/scenarios";
 import { usePeriods } from "../../features/scenarios/hooks/usePeriods";
+import { FeedbackMessageType } from '../../shared/components/feedback-message'
 
 function ScenariosPage() {
 
@@ -18,6 +19,7 @@ function ScenariosPage() {
     periods,
     isLoading: isPeriodsLoading,
     isSaving: isPeriodsSaving,
+    message: messagePeriod,
     updatePeriod,
     movePeriod,
     savePeriods,
@@ -35,7 +37,7 @@ function ScenariosPage() {
           <ScenarioList
             scenarios={scenarios}
             selectedScenario={selectedScenario}
-            onSelectScenario={(scenario) => selectScenario(scenario.id)}/>
+            onSelectScenario={(scenario) => selectScenario(scenario.id)} />
         </div>
 
         <div className="w-4/5 mt-6">
@@ -51,7 +53,11 @@ function ScenariosPage() {
               periods={periods}
               isLoading={isLoading || isPeriodsLoading}
               isSaving={isSaving || isPeriodsSaving}
-              message={message}
+              message={
+                messagePeriod?.type === FeedbackMessageType.ERROR
+                  ? messagePeriod
+                  : message
+              }
               onFieldChange={updateField}
               onPeriodChange={updatePeriod}
               onMovePeriod={movePeriod}

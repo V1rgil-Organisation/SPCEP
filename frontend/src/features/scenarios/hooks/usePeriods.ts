@@ -1,12 +1,21 @@
 import { useCallback, useState, useEffect } from 'react';
 import { getScenarioPeriods, savePeriods as savePeriodsRequest } from "../services/periodsService.ts"
 import type { PeriodFormData } from "../types/scenario.types.ts";
+import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 
+function getErrorMessage(error: unknown): string {
+    if (error instanceof Error) {
+        return error.message;
+    }
+
+    return 'Une erreur inattendue est survenue.';
+}
 
 export function usePeriods(scenarioId: number | null, scenarioDateStart: string | null) {
     const [periods, setPeriods] = useState<PeriodFormData[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
+    const [message, setMessage] = useState<FeedbackMessageData | null>(null);
 
     const fetchPeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) {
@@ -47,6 +56,10 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
                 await fetchPeriods();
             } catch (error) {
                 console.error(error);
+                setMessage({
+                    text: getErrorMessage(error),
+                    type: FeedbackMessageType.ERROR,
+                });
             } finally {
                 if (isMounted) setIsLoading(false);
             }
@@ -68,6 +81,8 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
                         : period
                 )
             );
+
+            setMessage(null);
         },
         []
     );
@@ -84,6 +99,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
 
             [updatedPeriods[index], updatedPeriods[newIndex]] = [updatedPeriods[newIndex], updatedPeriods[index]];
 
+            setMessage(null);
             return updatedPeriods;
         });
     }, []);
@@ -92,6 +108,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         if (scenarioId === null || !scenarioDateStart) return;
 
         setIsSaving(true);
+        setMessage(null);
 
         try {
             let previousDate = new Date(scenarioDateStart);
@@ -114,7 +131,12 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
 
             await savePeriodsRequest(scenarioId, periodsToSave);
             await fetchPeriods();
-
+        
+        } catch (error: unknown) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
         } finally {
             setIsSaving(false);
         }
@@ -124,6 +146,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         periods,
         isLoading,
         isSaving,
+        message,
         updatePeriod,
         movePeriod,
         savePeriods,

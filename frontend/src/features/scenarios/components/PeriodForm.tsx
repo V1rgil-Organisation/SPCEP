@@ -41,8 +41,8 @@ export default function PeriodForm({ userId, periods, onPeriodChange,onMovePerio
                                 </div>
                             )}
                         </div>
-                        <div className="scenario-form-fields">
-                            <div className="scenario-field w-1/3">
+                        <div className="grid grid-cols-7 gap-4">
+                            <div className="scenario-field col-span-1">
                                 <label htmlFor={`weeks-${period.id}`} className="scenario-field-label">
                                     Semaines
                                 </label>
@@ -57,7 +57,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange,onMovePerio
                                 />
                             </div>
 
-                            <div className="scenario-field w-1/3">
+                            <div className="scenario-field col-span-1">
                                 <label htmlFor={`days-${period.id}`} className="scenario-field-label">
                                     Jours
                                 </label>
@@ -72,7 +72,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange,onMovePerio
                                 />
                             </div>
 
-                            <div className="scenario-field w-1/3">
+                            <div className="scenario-field col-span-1">
                                 <label htmlFor={`hours-${period.id}`} className="scenario-field-label">
                                     Heures
                                 </label>
@@ -87,7 +87,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange,onMovePerio
                                 />
                             </div>
 
-                            <div className="scenario-field w-1/2">
+                            <div className="scenario-field col-span-2">
                                 <label htmlFor={`temperature-${period.id}`} className="scenario-field-label">
                                     Température (en °C)
                                 </label>
@@ -98,6 +98,22 @@ export default function PeriodForm({ userId, periods, onPeriodChange,onMovePerio
                                     type="number"
                                     value={period.temperature}
                                     onChange={(event) => onPeriodChange(period.id, "temperature", Number(event.target.value))}
+                                    className="scenario-field-input"
+                                    readOnly={userId == null}
+                                />
+                            </div>
+
+                            <div className="scenario-field col-span-2">
+                                <label htmlFor={`nbconnections-${period.id}`} className="scenario-field-label">
+                                    Nombre d'utilisateurs connectés
+                                </label>
+
+                                <input
+                                    id={`nbconnections-${period.id}`}
+                                    name={`nbconnections-${period.id}`}
+                                    type="number"
+                                    value={period.nbConnections}
+                                    onChange={(event) => onPeriodChange(period.id, "nbConnections", Number(event.target.value))}
                                     className="scenario-field-input"
                                     readOnly={userId == null}
                                 />

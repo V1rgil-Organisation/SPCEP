@@ -11,6 +11,7 @@ export interface Period {
     scenarioId: number;
     dateEnd: string;
     temperature: number;
+    nbConnections: number;
 }
 
 export type PeriodFormData = Period & {
