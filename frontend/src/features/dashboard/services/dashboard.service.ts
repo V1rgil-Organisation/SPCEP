@@ -4,7 +4,7 @@ import type {DashboardChartPoint, WeatherPreviewResponse} from '../types/dashboa
 
 const WEATHER_PREVIEW_REQUEST = {
     dateStart: '2025-01-01T00:00',
-    dateEnd: '2025-01-31T23:00',
+    dateEnd: '2026-11-30T23:00',
     idInstallation: 1,
     nbDot: 10,
 };
