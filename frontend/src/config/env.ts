@@ -9,6 +9,7 @@ export const API_ENDPOINTS = {
     PANEL_TYPES: `${API_BASE_URL}/panel-types`,
     AUTHENTIFICATION_LOGIN: `${API_BASE_URL}/auth/login`,
 
+<<<<<<< HEAD
     installationPanels: (installationId: number) =>
         `${API_BASE_URL}/installations/${installationId}/panels`,
 
@@ -20,4 +21,8 @@ export const API_ENDPOINTS = {
 
     scenarioPeriod: (scenarioId: number, periodId: number) =>
         `${API_BASE_URL}/scenarios/${scenarioId}/periods/${periodId}`,
+=======
+    installationPanels: (installationId: number) => `${API_BASE_URL}/installations/${installationId}/panels`,
+    installationBatteries: (installationId: number) => `${API_BASE_URL}/installations/${installationId}/batteries`,
+>>>>>>> 99-accueil-correction-de-laffichage-du-graphique
 } as const;
