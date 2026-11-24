@@ -65,6 +65,9 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
         return {
           date,
 
+          idInstallation: current.idInstallation,
+          idScenario: current.idScenario,
+
           solar: response.panelPower[index],
 
           server: response.tiltedIrradiances[index],
