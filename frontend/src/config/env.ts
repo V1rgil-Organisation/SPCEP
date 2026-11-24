@@ -14,4 +14,10 @@ export const API_ENDPOINTS = {
 
     installationBatteries: (installationId: number) =>
         `${API_BASE_URL}/installations/${installationId}/batteries`,
+
+    scenarioPeriods: (scenarioId: number) =>
+        `${API_BASE_URL}/scenarios/${scenarioId}/periods`,
+
+    scenarioPeriod: (scenarioId: number, periodId: number) =>
+        `${API_BASE_URL}/scenarios/${scenarioId}/periods/${periodId}`,
 } as const;
