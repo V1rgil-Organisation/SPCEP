@@ -71,7 +71,7 @@ VALUES
 
 INSERT INTO weather (
     name,
-    efficiency
+    cloud_cover
 )
 VALUES
     ('Ensoleillé', 0.05),
