@@ -5,6 +5,7 @@ import com.example.backend.period.dto.PeriodResponse;
 import com.example.backend.period.entity.Period;
 import com.example.backend.scenario.ScenarioRepository;
 import com.example.backend.scenario.entity.Scenario;
+import com.example.backend.weather_application.WeatherApplicationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,13 +19,16 @@ public class PeriodService {
 
     private final PeriodRepository periodRepository;
     private final ScenarioRepository scenarioRepository;
+    private final WeatherApplicationService weatherApplicationService;
 
     public PeriodService(
             PeriodRepository periodRepository,
-            ScenarioRepository scenarioRepository
+            ScenarioRepository scenarioRepository,
+            WeatherApplicationService weatherApplicationService
     ) {
         this.periodRepository = periodRepository;
         this.scenarioRepository = scenarioRepository;
+        this.weatherApplicationService = weatherApplicationService;
     }
 
     public List<PeriodResponse> getAllPeriods(Integer scenarioId, String username) {
@@ -59,7 +63,12 @@ public class PeriodService {
         period.setIdScenario(scenario);
         copyRequestToPeriod(request, period);
 
-        return toPeriodResponse(periodRepository.save(period));
+        Period savedPeriod = periodRepository.save(period);
+        weatherApplicationService.synchronizeWeatherApplications(
+                savedPeriod,
+                request.weatherApplications()
+        );
+        return toPeriodResponse(savedPeriod);
     }
 
     @Transactional
@@ -75,7 +84,12 @@ public class PeriodService {
                 .orElseThrow(() -> periodNotFound(periodId));
         copyRequestToPeriod(request, period);
 
-        return toPeriodResponse(periodRepository.save(period));
+        Period savedPeriod = periodRepository.save(period);
+        weatherApplicationService.synchronizeWeatherApplications(
+                savedPeriod,
+                request.weatherApplications()
+        );
+        return toPeriodResponse(savedPeriod);
     }
 
     @Transactional
@@ -127,7 +141,8 @@ public class PeriodService {
                 period.getIdScenario().getId(),
                 period.getDateEnd(),
                 period.getTemperature(),
-                period.getNbConnections()
+                period.getNbConnections(),
+                weatherApplicationService.getWeatherApplicationsByPeriodId(period.getId())
         );
     }
 }
