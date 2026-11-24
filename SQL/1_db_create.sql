@@ -93,7 +93,7 @@ CREATE TABLE weather
     name       VARCHAR(100)  NOT NULL,
     cloud_cover FLOAT NOT NULL,
     -- fcloud = a + (1 - a)(1 - cloud_cover) with a as residual radiation
-    fcloud AS 0.35 + (1 - 0.35) * (1 - cloud_cover) PERSISTED,
+    fcloud FLOAT GENERATED ALWAYS AS (0.35 + (1 - 0.35) * (1 - cloud_cover)) STORED,
 
     CONSTRAINT pk_weather
         PRIMARY KEY (id),
