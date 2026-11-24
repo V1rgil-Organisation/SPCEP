@@ -1,7 +1,5 @@
 package com.example.backend.scenario;
 
-import com.example.backend.apimeteo.dto.ApiMeteoRequest;
-import com.example.backend.apimeteo.dto.ApiMeteoResponse;
 import com.example.backend.scenario.dto.ScenarioRequest;
 import com.example.backend.scenario.dto.ScenarioResponse;
 import com.example.backend.scenario.dto.ScenarioSimuRequest;
@@ -90,7 +88,7 @@ public class ScenarioController {
         );
     }
 
-    @GetMapping("/simulate")
+    @PostMapping ("/simulate")
     @Operation(
             summary = "Compute meteorological scenario",
             description = "Computes the meteorological scenario with an installation."
