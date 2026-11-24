@@ -74,10 +74,11 @@ INSERT INTO weather (
     efficiency
 )
 VALUES
-    ('Ensoleillé', 100.00),
-    ('Nuageux', 70.00),
-    ('Pluvieux', 40.00),
-    ('Orageux', 20.00);
+    ('Ensoleillé', 0.05),
+    ('Partiellement couvert', 0.4),
+    ('Nuageux', 0.8),
+    ('Pluvieux', 0.95),
+    ('Orageux', 1.0);
 
 /* ============================================================
    Données : Weather_application
