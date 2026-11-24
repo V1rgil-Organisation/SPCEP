@@ -157,6 +157,10 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         });
     }, []);
 
+    const addPeriod = useCallback(() => {
+        // TO DO
+    }, []);
+
     const savePeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) return;
 
@@ -203,6 +207,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         updateWeatherApplication,
         updatePeriod,
         movePeriod,
+        addPeriod,
         savePeriods,
     };
 }

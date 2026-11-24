@@ -4,6 +4,7 @@ import type { FeedbackMessageData } from "../../../shared/components/feedback-me
 import ScenarioDetailsForm from "./ScenarioDetailsForm";
 import PeriodForm from "./PeriodForm";
 import { FeedbackMessage } from "../../../shared/components/feedback-message";
+import Button from "../../../shared/components/button/Button";
 import './ScenarioForm.css';
 
 
@@ -17,6 +18,8 @@ interface ScenarioFormProps {
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
     onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
+    onAddScenario: () => void;          // TO DO
+    onAddPeriod: () => void;            // TO DO
     onSave: () => Promise<void>;
 }
 
@@ -31,6 +34,8 @@ export default function ScenarioForm({
     onPeriodChange,
     onWeatherChange,
     onMovePeriod,
+    onAddScenario,
+    onAddPeriod,
     onSave
 }: ScenarioFormProps) {
 
@@ -40,13 +45,27 @@ export default function ScenarioForm({
     }
 
     return (
-        <div className="overflow-x-auto rounded-lg mt-6">
+        <div className="overflow-x-auto rounded-lg">
             <form className="scenario-form" onSubmit={handleSubmit}>
+                <div className="flex justify-end mt-6">
+                    <Button onClick={onAddScenario}>
+                        <span>+</span>
+                        Nouveau scénario
+                    </Button>
+                </div>
+
                 <ScenarioDetailsForm
                     scenario={scenario}
                     scenarioEndDate={periods?.at(-1)?.dateEnd ?? null}
                     onFieldChange={onFieldChange}
                 />
+
+                <div className="flex justify-end mt-6">
+                    <Button onClick={onAddPeriod}>
+                        <span>+</span>
+                        Nouvelle période
+                    </Button>
+                </div>
 
                 <PeriodForm
                     userId={scenario.userId}
