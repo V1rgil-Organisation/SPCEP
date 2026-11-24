@@ -9,7 +9,6 @@ import type {DashboardChartPoint} from '../../types/dashboard.types';
 
 export default function DashboardPage() {
     const {filters, selectOption, serverLoad, updateServerLoad} = useDashboardFilters();
-    const {data, current, loading, error, setCurrent} = useDashboardWeather();
 
     const [current, setCurrent] = useState<DashboardChartPoint>({
         solar: 0,
@@ -30,8 +29,6 @@ export default function DashboardPage() {
                 onChangeIdScenario={(idScenario) => setCurrent(current => ({...current, idScenario}))}
                 serverLoad={serverLoad} updateServerLoad={updateServerLoad}
             />
-
-            {error && <p role="alert" className="dashboard-error">{error}</p>}
 
             <DashboardStats current={current}/>
 

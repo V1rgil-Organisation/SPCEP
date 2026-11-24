@@ -17,7 +17,7 @@ function getOptionLabel(option: DashboardOption) {
     return typeof option === 'string' ? option : option.name;
 }
 
-export default function DashboardFilters({filters, onSelect}: DashboardFiltersProps) {
+export default function DashboardFilters({filters, onSelect, serverLoad, updateServerLoad, onChangeIdInstallation, onChangeIdScenario}: DashboardFiltersProps) {
     return (
         <div className="dashboard-filters">
             {filters.map((filter) => (
@@ -46,6 +46,8 @@ export default function DashboardFilters({filters, onSelect}: DashboardFiltersPr
                                 className={`dashboard-filter-option ${filter.selected === option ? 'dashboard-filter-option-selected' : ''}`}
                                 onClick={(event) => {
                                     onSelect(filter.title, option);
+                                    if(filter.title=="Installation") onChangeIdInstallation(option.id);
+                                    if(filter.title=="Scenarios") onChangeIdScenario(option.id);
                                     event.currentTarget.closest('details')?.removeAttribute('open');
                                 }}
                             >
