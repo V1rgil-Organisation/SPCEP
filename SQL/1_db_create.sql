@@ -91,7 +91,9 @@ CREATE TABLE weather
 (
     id         INT UNSIGNED AUTO_INCREMENT,
     name       VARCHAR(100)  NOT NULL,
-    efficiency DECIMAL(5, 2) NOT NULL,
+    cloud_cover FLOAT NOT NULL,
+    -- fcloud = a + (1 - a)(1 - cloud_cover) with a as residual radiation
+    fcloud FLOAT GENERATED ALWAYS AS (0.35 + (1 - 0.35) * (1 - cloud_cover)) STORED,
 
     CONSTRAINT pk_weather
         PRIMARY KEY (id),
@@ -99,8 +101,8 @@ CREATE TABLE weather
     CONSTRAINT uq_weather_name
         UNIQUE (name),
 
-    CONSTRAINT chk_weather_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100)
+    CONSTRAINT chk_cloud_cover
+        CHECK (cloud_cover >= 0 AND cloud_cover <= 1)
 );
 
 /* ============================================================

@@ -285,3 +285,11 @@ summary:focus-visible {
         animation-duration: .01ms !important;
     }
 }
+
+.weather-cursor {
+    border-color: black;
+}
+
+html[data-theme="dark"] .weather-cursor {
+    border-color: white;
+}

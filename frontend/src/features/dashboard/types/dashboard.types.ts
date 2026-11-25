@@ -15,18 +15,9 @@ export type ServerLoad = {
 };
 
 export type DashboardChartPoint = {
-    date: string;
     solar: number;
     server: number;
     battery: number;
-    label?: string;
-    day?: number;
-    month?: number;
-};
-
-export type WeatherPreviewResponse = {
-    dates: string[];
-    tiltedIrradiances: number[];
-    panelPower: number[];
-    batteryPower: number[];
+    idInstallation: number;
+    idScenario: number;
 };

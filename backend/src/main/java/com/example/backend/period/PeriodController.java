@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/scenarios/{scenarioId}/period")
+@RequestMapping("/api/scenarios/{scenarioId}/periods")
 @PreAuthorize("hasRole('USER')")
 @Tag(name = "Period", description = "Endpoints used to manage scenario periods.")
 @SecurityRequirement(name = "bearerAuth")

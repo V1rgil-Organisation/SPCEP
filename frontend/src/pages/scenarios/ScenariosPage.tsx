@@ -1,4 +1,6 @@
-import {ScenarioForm, ScenarioList, useScenarios} from "../../features/scenarios";
+import { ScenarioForm, ScenarioList, useScenarios } from "../../features/scenarios";
+import { usePeriods } from "../../features/scenarios/hooks/usePeriods";
+import { FeedbackMessageType } from '../../shared/components/feedback-message'
 
 function ScenariosPage() {
 
@@ -13,6 +15,19 @@ function ScenariosPage() {
     saveScenario,
   } = useScenarios();
 
+  const {
+    periods,
+    isLoading: isPeriodsLoading,
+    isSaving: isPeriodsSaving,
+    message: messagePeriod,
+    updatePeriod,
+    movePeriod,
+    savePeriods,
+  } = usePeriods(
+    selectedScenario?.id ?? null,
+    selectedScenario?.dateStart ?? null,
+  );
+
   return (
     <>
       <h1>Scenarios</h1>
@@ -22,17 +37,35 @@ function ScenariosPage() {
           <ScenarioList
             scenarios={scenarios}
             selectedScenario={selectedScenario}
-            onSelectScenario={(scenario) => selectScenario(scenario.id)}/>
+            onSelectScenario={(scenario) => selectScenario(scenario.id)} />
         </div>
 
         <div className="w-4/5 mt-6">
-          <ScenarioForm
-            scenario={selectedScenario}
-            isLoading={isLoading}
-            isSaving={isSaving}
-            message={message}
-            onFieldChange={updateField}
-            onSave={saveScenario} />
+          {isLoading && <p>Chargement des scénarios…</p>}
+
+          {!isLoading && !selectedScenario && (
+            <p>Aucun scénario sélectionné.</p>
+          )}
+
+          {selectedScenario && (
+            <ScenarioForm
+              scenario={selectedScenario}
+              periods={periods}
+              isLoading={isLoading || isPeriodsLoading}
+              isSaving={isSaving || isPeriodsSaving}
+              message={
+                messagePeriod?.type === FeedbackMessageType.ERROR
+                  ? messagePeriod
+                  : message
+              }
+              onFieldChange={updateField}
+              onPeriodChange={updatePeriod}
+              onMovePeriod={movePeriod}
+              onSave={async () => {
+                await saveScenario();
+                await savePeriods();
+              }} />
+          )}
         </div>
       </div>
     </>

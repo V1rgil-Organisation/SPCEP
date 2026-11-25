@@ -61,7 +61,7 @@ INSERT INTO period (
 VALUES
     ('2026-07-01 12:00:00', 1, 28, 0),
     ('2026-07-01 18:00:00', 1, 25, 0),
-    ('2026-01-15 12:00:00', 2, 8, 0),
+    ('2027-01-15 12:00:00', 2, 8, 0),
     ('2026-02-01 00:00:00', 2, 5, 0),
     ('2026-10-01 20:00:00', 3, 18, 5);
 
@@ -71,13 +71,14 @@ VALUES
 
 INSERT INTO weather (
     name,
-    efficiency
+    cloud_cover
 )
 VALUES
-    ('Ensoleillé', 100.00),
-    ('Nuageux', 70.00),
-    ('Pluvieux', 40.00),
-    ('Orageux', 20.00);
+    ('Ensoleillé', 0.05),
+    ('Partiellement couvert', 0.4),
+    ('Nuageux', 0.8),
+    ('Pluvieux', 0.95),
+    ('Orageux', 1.0);
 
 /* ============================================================
    Données : Weather_application
