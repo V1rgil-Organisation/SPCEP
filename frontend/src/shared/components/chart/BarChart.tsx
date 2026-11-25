@@ -26,10 +26,6 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
   // Charge les données
   useEffect(() => {
     const loadApiDataGraph = async () => {
-      /*let nbDot = 12;
-      if(view=="month") nbDot = new Date(YEAR, month + 1, 0).getDate();
-      if(view=="day") nbDot = 24;*/
-
       let dateStart = "";
       let dateEnd = "";
 
