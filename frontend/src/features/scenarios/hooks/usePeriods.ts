@@ -1,7 +1,8 @@
 import { useCallback, useState, useEffect } from 'react';
 import { getScenarioPeriods, savePeriods as savePeriodsRequest } from "../services/periodsService.ts"
-import type { PeriodFormData } from "../types/scenario.types.ts";
+import type { PeriodFormData, Weather } from "../types/scenario.types.ts";
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
+import { useWeathers } from './useWeathers.ts';
 
 function getErrorMessage(error: unknown): string {
     if (error instanceof Error) {
@@ -16,6 +17,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
     const [isLoading, setIsLoading] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [message, setMessage] = useState<FeedbackMessageData | null>(null);
+    const { weathers } = useWeathers();
 
     const fetchPeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) {
@@ -71,6 +73,57 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
             isMounted = false;
         };
     }, [fetchPeriods]);
+
+    const updateWeatherApplication = useCallback(
+        (periodId: number, weatherId: number, weatherWeight: number) => {
+            setPeriods(current =>
+                current.map(period => {
+                    if (period.id !== periodId) return period;
+
+                    if (weatherWeight === 0) {
+                        return {
+                            ...period,
+                            weatherApplications: period.weatherApplications.filter(
+                                application => application.weather.id !== weatherId
+                            )
+                        };
+                    }
+
+                    const existingApplication = period.weatherApplications.find(
+                        application => application.weather.id === weatherId
+                    );
+
+                    let weatherApplications;
+
+                    if (existingApplication) {
+                        weatherApplications = period.weatherApplications.map(application =>
+                            application.weather.id === weatherId
+                                ? { ...application, weatherWeight }
+                                : application
+                        );
+                    } else {
+                        const weather = weathers.find(w => w.id === weatherId);
+
+                        if (!weather) return period;
+
+                        weatherApplications = [
+                            ...period.weatherApplications,
+                            { weather, weatherWeight }
+                        ];
+                    }
+
+                    return {
+                        ...period,
+                        weatherApplications
+                    };
+                })
+            );
+
+            setMessage(null);
+        },
+        [weathers]
+    );
+
 
     const updatePeriod = useCallback(
         (periodId: number, field: keyof PeriodFormData, value: number) => {
@@ -131,7 +184,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
 
             await savePeriodsRequest(scenarioId, periodsToSave);
             await fetchPeriods();
-        
+
         } catch (error: unknown) {
             setMessage({
                 text: getErrorMessage(error),
@@ -147,6 +200,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         isLoading,
         isSaving,
         message,
+        updateWeatherApplication,
         updatePeriod,
         movePeriod,
         savePeriods,

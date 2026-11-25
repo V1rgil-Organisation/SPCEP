@@ -15,6 +15,7 @@ interface ScenarioFormProps {
     message: FeedbackMessageData | null;
     onFieldChange: (field: keyof Scenario, value: string) => void;
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
+    onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
     onSave: () => Promise<void>;
 }
@@ -28,6 +29,7 @@ export default function ScenarioForm({
     message,
     onFieldChange,
     onPeriodChange,
+    onWeatherChange,
     onMovePeriod,
     onSave
 }: ScenarioFormProps) {
@@ -50,6 +52,7 @@ export default function ScenarioForm({
                     userId={scenario.userId}
                     periods={periods}
                     onPeriodChange={onPeriodChange}
+                    onWeatherChange={onWeatherChange}
                     onMovePeriod={onMovePeriod}
                 />
 

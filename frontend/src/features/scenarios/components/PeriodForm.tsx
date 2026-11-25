@@ -6,10 +6,11 @@ interface PeriodFormProps {
     userId: number | null,
     periods: PeriodFormData[] | null;
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
+    onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
 }
 
-export default function PeriodForm({ userId, periods, onPeriodChange, onMovePeriod }: PeriodFormProps) {
+export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod }: PeriodFormProps) {
     const { weathers, loading, error } = useWeathers();
 
     return (
@@ -74,6 +75,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onMovePeri
                                     <input
                                         id={`weeks-${period.id}`}
                                         type="number"
+                                        min={0}
                                         value={period.weeks}
                                         onChange={(event) => onPeriodChange(period.id, "weeks", Number(event.target.value))}
                                         className="scenario-field-input"
@@ -89,6 +91,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onMovePeri
                                     <input
                                         id={`days-${period.id}`}
                                         type="number"
+                                        min={0}
                                         value={period.days}
                                         onChange={(event) => onPeriodChange(period.id, "days", Number(event.target.value))}
                                         className="scenario-field-input"
@@ -104,6 +107,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onMovePeri
                                     <input
                                         id={`hours-${period.id}`}
                                         type="number"
+                                        min={0}
                                         value={period.hours}
                                         onChange={(event) => onPeriodChange(period.id, "hours", Number(event.target.value))}
                                         className="scenario-field-input"
@@ -159,7 +163,13 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onMovePeri
                                                 period.weatherApplications.find(
                                                     (application) => application.weather.id === weather.id
                                                 )?.weatherWeight ?? 0
-                                            } onChange={(event) => onPeriodChange(period.id, "nbConnections", Number(event.target.value))}
+                                            }
+                                            onChange={(event) =>
+                                                onWeatherChange(
+                                                    period.id,
+                                                    weather.id,
+                                                    Number(event.target.value)
+                                                )}
                                             className="scenario-field-input"
                                             readOnly={userId == null}
                                         />
