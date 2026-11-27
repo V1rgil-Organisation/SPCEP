@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {InstallationDetails, InstallationList, useInstallations} from "../../features/installations";
+import {InstallationDetails, InstallationList, useInstallations} from "../features/installations";
 
 export default function InstallationsPage() {
     const {installations, loading, error} = useInstallations();

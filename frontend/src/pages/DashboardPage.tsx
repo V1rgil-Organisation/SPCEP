@@ -3,9 +3,9 @@ import {
     DashboardFilters,
     DashboardStats,
     useDashboardFilters,
-} from '../../features/dashboard';
-import BarChart from "../../shared/components/chart/BarChart";
-import type {DashboardChartPoint} from '../../types/dashboard.types';
+} from '../features/dashboard';
+import BarChart from "../shared/components/chart/BarChart.tsx";
+import type {DashboardChartPoint} from '@/features/dashboard';
 
 export default function DashboardPage() {
     const {filters, selectOption, serverLoad, updateServerLoad} = useDashboardFilters();
