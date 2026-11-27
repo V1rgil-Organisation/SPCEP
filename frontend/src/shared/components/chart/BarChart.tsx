@@ -18,15 +18,14 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
   const [data, setData] = useState([]);
   const [selected, setSelected] = useState(0);
 
+  const [nbDot, setNbDot] = useState(12);
+  const [refreshKey, setRefreshKey] = useState(0);
+
   const monthName = new Date(YEAR, month).toLocaleString("fr-FR", {month: "long"});
 
   // Charge les données
   useEffect(() => {
     const loadApiDataGraph = async () => {
-      let nbDot = 12;
-      if(view=="month") nbDot = new Date(YEAR, month + 1, 0).getDate();
-      if(view=="day") nbDot = 24;
-
       let dateStart = "";
       let dateEnd = "";
 
@@ -96,7 +95,13 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
       if(result[0]) onChange(result[0]);
     };
     loadApiDataGraph();
-  }, [view, month, day, current.idInstallation, current.idScenario]);
+  }, [view, month, day, current.idInstallation, current.idScenario, refreshKey]);
+
+  useEffect(() => {
+    if(view == "year") setNbDot(12);
+    if(view == "month") setNbDot(new Date(YEAR, month + 1, 0).getDate());
+    if(view == "day") setNbDot(24);
+  }, [view, month]);
 
   // Sélection progress bar
   const select = index => {
@@ -204,8 +209,18 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
     <div className="w-full">
 
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-semibold capitalize">{title}</h2>
-        {view!="year" &&<button onClick={back} className="rounded border px-3 py-1">Retour</button>}
+        {/* Gauche : date sélectionnée */}
+        <div className="flex items-center gap-3">
+          <h2 className="text-lg font-semibold capitalize">{title}</h2>
+          {view !== "year" && <button onClick={back} className="rounded border px-3 py-1">Retour</button>}
+        </div>
+
+        {/* Droite : nombre de points */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="nbDot">Points :</label>
+          <input id="nbDot" type="number" min="1" value={nbDot} className="w-20 rounded border px-2 py-1" onChange={(e) => setNbDot(Number(e.target.value))} />
+          <button className="rounded border px-3 py-1" onClick={() => setRefreshKey(key => key + 1)}>Actualiser</button>
+        </div>
       </div>
 
       <div className="mt-4 ml-18 pr-18">
