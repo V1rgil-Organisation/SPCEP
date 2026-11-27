@@ -1,4 +1,4 @@
-export type DashboardOption = string | {
+export type DashboardOption = {
     id: number;
     name: string;
 };
