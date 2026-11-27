@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
-import {getSettings, saveSettings as saveSettingsRequest} from '../services/settings.service';
-import type {SettingsFormValues, SettingsParameters,} from '../types/settings.types';
-import {type FeedbackMessageData, FeedbackMessageType} from '../../../shared/components/feedback-message'
+import {getSettings, saveSettings as saveSettingsRequest} from './settings.service.ts';
+import type {SettingsFormValues, SettingsParameters,} from './settings.types.ts';
+import {type FeedbackMessageData, FeedbackMessageType} from '@/shared/components/feedback-message'
 
 const INITIAL_VALUES: SettingsFormValues = {
     latitude: '',
