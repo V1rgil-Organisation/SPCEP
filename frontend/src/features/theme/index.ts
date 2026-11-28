@@ -1,1 +1,1 @@
-// export {default as ThemeToggle} from './ThemeToggle.tsx';
+export {default as ThemeToggle} from './ThemeToggle.tsx';

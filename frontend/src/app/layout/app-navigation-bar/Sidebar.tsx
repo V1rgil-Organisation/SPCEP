@@ -2,7 +2,7 @@ import NavigationLinks from './NavigationLinks';
 import {useNavigate} from 'react-router-dom';
 import type {PageConfig} from '@/config/routes.ts';
 import {useAuth} from '@/features/auth';
-import ThemeToggle from '@/features/theme/ThemeToggle.tsx';
+import ThemeToggle from '@/features/theme/ThemeToggle';
 import './AppNavigationBar.css';
 
 type SidebarProps = {
