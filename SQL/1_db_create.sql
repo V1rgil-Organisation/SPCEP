@@ -238,6 +238,8 @@ CREATE TABLE parameter (
     user_id    INT UNSIGNED NOT NULL,
     latitude  DECIMAL(8,6) NOT NULL,
     longitude DECIMAL(9,6) NOT NULL,
+    connection_cost DECIMAL(12,6) NOT NULL DEFAULT 0.001,
+    idle_consumption DECIMAL(12,6) NOT NULL DEFAULT 100,
     CONSTRAINT pk_parameter PRIMARY KEY (id),
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
@@ -250,5 +252,11 @@ CREATE TABLE parameter (
         CHECK (latitude >= -90 AND latitude <= 90),
 
     CONSTRAINT chk_parameter_longitude
-        CHECK (longitude >= -180 AND longitude <= 180)
+        CHECK (longitude >= -180 AND longitude <= 180),
+
+    CONSTRAINT chk_parameter_connection_cost
+        CHECK (connection_cost >= 0),
+
+    CONSTRAINT chk_parameter_idle_consumption
+        CHECK (idle_consumption >= 0)
 );

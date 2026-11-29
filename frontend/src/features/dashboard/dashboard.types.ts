@@ -13,6 +13,8 @@ export type Coordinates = {
     latitude: number;
 };
 
+export type DashboardParameters = Coordinates & ServerLoad;
+
 export type DashboardChartPoint = {
     solar: number;
     server: number;

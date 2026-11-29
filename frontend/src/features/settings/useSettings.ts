@@ -34,12 +34,8 @@ export default function useSettings() {
                 }
 
                 setValues({
-                    latitude: settings.latitude == null
-                        ? ''
-                        : String(settings.latitude),
-                    longitude: settings.longitude == null
-                        ? ''
-                        : String(settings.longitude),
+                    latitude: String(settings.latitude),
+                    longitude: String(settings.longitude),
                 });
             } catch (error: unknown) {
                 if (!isMounted) {

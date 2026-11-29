@@ -22,6 +22,12 @@ public class Parameter {
     @Column(name = "longitude", precision = 9, scale = 6)
     private BigDecimal longitude;
 
+    @Column(name = "connection_cost", precision = 12, scale = 6, nullable = false)
+    private BigDecimal connectionCost;
+
+    @Column(name = "idle_consumption", precision = 12, scale = 6, nullable = false)
+    private BigDecimal idleConsumption;
+
     @NotNull
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -50,6 +56,22 @@ public class Parameter {
 
     public void setLongitude(BigDecimal longitude) {
         this.longitude = longitude;
+    }
+
+    public BigDecimal getConnectionCost() {
+        return connectionCost;
+    }
+
+    public void setConnectionCost(BigDecimal connectionCost) {
+        this.connectionCost = connectionCost;
+    }
+
+    public BigDecimal getIdleConsumption() {
+        return idleConsumption;
+    }
+
+    public void setIdleConsumption(BigDecimal idleConsumption) {
+        this.idleConsumption = idleConsumption;
     }
 
     public User getUser() {

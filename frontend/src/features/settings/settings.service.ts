@@ -3,8 +3,10 @@ import {API_ENDPOINTS} from '@/config/env.ts';
 import {apiFetch} from '@/shared/api/apiClient.ts';
 
 type SettingsApiResponse = {
-    latitude?: number | string | null;
-    longitude?: number | string | null;
+    latitude: number | string;
+    longitude: number | string;
+    connectionCost: number | string;
+    idle: number | string;
 };
 
 export async function getSettings(): Promise<SettingsApiResponse> {
