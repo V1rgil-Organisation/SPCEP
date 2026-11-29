@@ -9,7 +9,6 @@ const DashboardPage = lazy(() => import('../pages/DashboardPage.tsx'));
 const InstallationsPage = lazy(() => import('../pages/InstallationsPage.tsx'));
 const LoginPage = lazy(() => import('../pages/LoginPage.tsx'));
 const ScenariosPage = lazy(() => import('../pages/ScenariosPage.tsx'));
-const SettingsPage = lazy(() => import('../pages/SettingsPage.tsx'));
 
 export default function AppRouter() {
     return (
@@ -22,7 +21,6 @@ export default function AppRouter() {
                             <Route path={ROUTES.DASHBOARD} element={<DashboardPage/>}/>
                             <Route path={ROUTES.INSTALLATIONS} element={<InstallationsPage/>}/>
                             <Route path={ROUTES.SCENARIOS} element={<ScenariosPage/>}/>
-                            <Route path={ROUTES.SETTINGS} element={<SettingsPage/>}/>
                         </Route>
                     </Route>
                     <Route path="*" element={<LoginPage/>}/>

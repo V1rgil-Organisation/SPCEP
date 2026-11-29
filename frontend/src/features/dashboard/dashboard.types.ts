@@ -8,6 +8,11 @@ export type ServerLoad = {
     idle: number;
 };
 
+export type Coordinates = {
+    longitude: number;
+    latitude: number;
+};
+
 export type DashboardChartPoint = {
     solar: number;
     server: number;

@@ -4,7 +4,7 @@ import type {DashboardChartPoint} from '@/features/dashboard';
 import BarChart from '@/shared/components/chart/BarChart';
 
 export default function DashboardPage() {
-    const {installations, scenarios, serverLoad, setServerLoad} = useDashboardFilters();
+    const {installations, scenarios, serverLoad, setServerLoad, coordinates, setCoordinates} = useDashboardFilters();
 
     const [values, setValues] = useState<DashboardChartPoint>({
         solar: 0,
@@ -29,6 +29,8 @@ export default function DashboardPage() {
                 scenarios={scenarios}
                 serverLoad={serverLoad}
                 onServerLoadChange={setServerLoad}
+                coordinates={coordinates}
+                onCoordinatesChange={setCoordinates}
             />
 
             <DashboardStats current={current}/>

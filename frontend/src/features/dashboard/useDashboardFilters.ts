@@ -1,9 +1,10 @@
 import {useEffect, useState} from 'react';
 import {API_ENDPOINTS} from '@/config/env';
 import {getDashboardOptions} from './dashboard.service';
-import type {DashboardOption, ServerLoad} from './dashboard.types';
+import type {Coordinates, DashboardOption, ServerLoad} from './dashboard.types';
 
 const INITIAL_SERVER_LOAD: ServerLoad = {connectionCost: 0.001, idle: 100};
+const INITIAL_COORDINATES: Coordinates = {longitude: 0, latitude: 0};
 
 function useOptionList(endpoint: string) {
     const [options, setOptions] = useState<DashboardOption[]>([]);
@@ -36,6 +37,7 @@ export function useDashboardFilters() {
     const installations = useOptionList(API_ENDPOINTS.INSTALLATIONS);
     const scenarios = useOptionList(API_ENDPOINTS.SCENARIOS);
     const [serverLoad, setServerLoad] = useState(INITIAL_SERVER_LOAD);
+    const [coordinates, setCoordinates] = useState(INITIAL_COORDINATES);
 
-    return {installations, scenarios, serverLoad, setServerLoad};
+    return {installations, scenarios, serverLoad, setServerLoad, coordinates, setCoordinates};
 }
