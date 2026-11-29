@@ -3,12 +3,6 @@ export type DashboardOption = {
     name: string;
 };
 
-export type DashboardFilter = {
-    title: string;
-    options: DashboardOption[];
-    selected: DashboardOption | null;
-};
-
 export type ServerLoad = {
     connectionCost: number;
     idle: number;

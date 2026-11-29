@@ -1,16 +1,12 @@
-import { useState, useEffect } from "react";
-import {
-    DashboardFilters,
-    DashboardStats,
-    useDashboardFilters,
-} from '../features/dashboard';
-import BarChart from "../shared/components/chart/BarChart.tsx";
+import {useState} from 'react';
+import {DashboardFilters, DashboardStats, useDashboardFilters} from '@/features/dashboard';
 import type {DashboardChartPoint} from '@/features/dashboard';
+import BarChart from '@/shared/components/chart/BarChart';
 
 export default function DashboardPage() {
-    const {filters, selectOption, serverLoad, updateServerLoad} = useDashboardFilters();
+    const {installations, scenarios, serverLoad, setServerLoad} = useDashboardFilters();
 
-    const [current, setCurrent] = useState<DashboardChartPoint>({
+    const [values, setValues] = useState<DashboardChartPoint>({
         solar: 0,
         server: 0,
         battery: 0,
@@ -18,29 +14,27 @@ export default function DashboardPage() {
         idScenario: 0,
     });
 
-    // Récupérer la première Installation disponible
-    useEffect(() => {
-        const installationFilter = filters.find(filter => filter.title === "Installation");
-        const firstInstallation = installationFilter?.options.find(option => typeof option !== "string");
-        if (firstInstallation) setCurrent(current => ({...current, idInstallation: firstInstallation.id}));
-    }, [filters]);
+    const current: DashboardChartPoint = {
+        ...values,
+        idInstallation: installations.selected?.id ?? 0,
+        idScenario: scenarios.selected?.id ?? 0,
+    };
 
     return (
         <>
             <h1 className="dashboard-page-title">Tableau de bord</h1>
 
             <DashboardFilters
-                filters={filters}
-                onSelect={selectOption}
-                onChangeIdInstallation={(idInstallation) => setCurrent(current => ({...current, idInstallation}))}
-                onChangeIdScenario={(idScenario) => setCurrent(current => ({...current, idScenario}))}
-                serverLoad={serverLoad} updateServerLoad={updateServerLoad}
+                installations={installations}
+                scenarios={scenarios}
+                serverLoad={serverLoad}
+                onServerLoadChange={setServerLoad}
             />
 
             <DashboardStats current={current}/>
 
             <div className="mt-4 bg-white/5 rounded-xl p-4">
-                <BarChart current={current} onChange={setCurrent}/>
+                <BarChart current={current} onChange={setValues}/>
             </div>
         </>
     );
