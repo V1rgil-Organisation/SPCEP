@@ -2,6 +2,9 @@ package com.example.backend.scenario;
 
 import com.example.backend.scenario.dto.ScenarioRequest;
 import com.example.backend.scenario.dto.ScenarioResponse;
+import com.example.backend.scenario.dto.ScenarioSimuRequest;
+import com.example.backend.scenario.dto.ScenarioSimuResponse;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -83,6 +86,41 @@ public class ScenarioController {
         return ResponseEntity.ok(
                 scenarioService.getScenarioById(id, authentication.getName())
         );
+    }
+
+    @PostMapping ("/simulate")
+    @Operation(
+            summary = "Compute meteorological scenario",
+            description = "Computes the meteorological scenario with an installation."
+    )
+    @ApiResponses({
+            @ApiResponse(
+                responseCode = "200",
+                description = "Scenario successfully computed.",
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(implementation = ScenarioSimuResponse.class)
+                )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid request data.",
+                    content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Installation not found.",
+                    content = @Content
+            )
+    })
+    public ResponseEntity<@NonNull ScenarioSimuResponse> computeScenario(
+        @Valid @RequestBody ScenarioSimuRequest request,
+        Authentication authentication
+    ) {
+        ScenarioSimuResponse computeScen =
+                scenarioService.computeScenario(request, authentication.getName());
+
+        return ResponseEntity.ok().body(computeScen);
     }
 
     @PostMapping
