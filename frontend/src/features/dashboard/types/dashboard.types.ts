@@ -12,7 +12,6 @@ export type DashboardFilter = {
 export type ServerLoad = {
     connectionCost: number;
     idle: number;
-    forecastDays: number;
 };
 
 export type DashboardChartPoint = {

@@ -1,20 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
-import { API_ENDPOINTS } from '../../../config/env';
-import { getDashboardOptions } from '../services/dashboard.service';
-import type { DashboardFilter, ServerLoad, DashboardOption } from '../types/dashboard.types';
+import {useCallback, useEffect, useState} from 'react';
+import {API_ENDPOINTS} from '../../../config/env';
+import {getDashboardOptions} from '../services/dashboard.service';
+import type {DashboardFilter, ServerLoad, DashboardOption} from '../types/dashboard.types';
 
 const FALLBACK_OPTION: DashboardOption = 'Aucune option disponible';
 
 const INITIAL_FILTERS: DashboardFilter[] = [
-    { title: 'Installation', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION },
-    { title: 'Scenarios', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION },
-    { title: 'Charge sur le serveur', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION }
+    {title: 'Installation', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Scenarios', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION},
+    {title: 'Charge sur le serveur', options: [FALLBACK_OPTION], selected: FALLBACK_OPTION}
 ];
 
 const INITIAL_SERVER_LOAD: ServerLoad = {
     connectionCost: 0.001,
-    idle: 100,
-    forecastDays: 1
+    idle: 100
 };
 
 export function useDashboardFilters() {
@@ -25,17 +24,12 @@ export function useDashboardFilters() {
         const loadOptions = async (title: string, endpoint: string) => {
             try {
                 const options = await getDashboardOptions(endpoint);
-
-                const finalOptions = title === 'Scenarios'
-                    ? ['Temps réel', ...options]
-                    : options;
-
                 setFilters((current) => current.map((filter) =>
                     filter.title === title
                         ? {
                             ...filter,
-                            options: finalOptions.length > 0 ? finalOptions : [FALLBACK_OPTION],
-                            selected: finalOptions[0] ?? FALLBACK_OPTION
+                            options: options.length > 0 ? options : [FALLBACK_OPTION],
+                            selected: options[0] ?? FALLBACK_OPTION
                         }
                         : filter
                 ));
@@ -43,15 +37,7 @@ export function useDashboardFilters() {
                 console.error(`Impossible de charger les options « ${title} ».`, error);
                 setFilters((current) => current.map((filter) =>
                     filter.title === title
-                        ? {
-                            ...filter,
-                            options: title === 'Scenarios'
-                                ? ['Temps réel']
-                                : [FALLBACK_OPTION],
-                            selected: title === 'Scenarios'
-                                ? 'Temps réel'
-                                : FALLBACK_OPTION
-                        }
+                        ? {...filter, options: [FALLBACK_OPTION], selected: filter.selected ?? FALLBACK_OPTION}
                         : filter
                 ));
             }
@@ -63,7 +49,7 @@ export function useDashboardFilters() {
 
     const selectOption = useCallback((filterTitle: string, option: DashboardOption) => {
         setFilters((current) => current.map((filter) =>
-            filter.title === filterTitle ? { ...filter, selected: option } : filter
+            filter.title === filterTitle ? {...filter, selected: option} : filter
         ));
     }, []);
 
@@ -71,5 +57,5 @@ export function useDashboardFilters() {
         setServerLoad(range);
     }, []);
 
-    return { filters, selectOption, serverLoad, updateServerLoad };
+    return {filters, selectOption, serverLoad, updateServerLoad};
 }
