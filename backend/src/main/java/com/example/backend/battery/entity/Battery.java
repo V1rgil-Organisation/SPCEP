@@ -4,7 +4,6 @@ import com.example.backend.batterytype.entity.BatteryType;
 import com.example.backend.installation.entity.Installation;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -27,10 +26,8 @@ public class Battery {
     @JoinColumn(name = "type_id", nullable = false)
     private BatteryType type;
 
-    @NotNull
-    @ColumnDefault("1")
-    @Column(name = "operational", nullable = false)
-    private Boolean operational = false;
+    @Column(name = "operational")
+    private Boolean operational;
 
     public Integer getId() {
         return id;

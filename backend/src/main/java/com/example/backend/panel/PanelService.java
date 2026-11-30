@@ -99,19 +99,15 @@ public class PanelService {
 
     private void copyRequestToPanel(PanelRequest request, Panel panel, String username) {
         panel.setType(findAccessiblePanelTypeOrThrow(request.typeId(), username));
-        panel.setAngle(request.angle());
-        panel.setArea(request.area());
-        panel.setOperational(request.operational());
+        panel.setAngle(null);
+        panel.setOperational(null);
     }
 
     private PanelResponse toPanelResponse(Panel panel) {
         return new PanelResponse(
                 panel.getId(),
                 panel.getInstallation().getId(),
-                panel.getType().getId(),
-                panel.getAngle(),
-                panel.getArea(),
-                panel.getOperational()
+                panel.getType().getId()
         );
     }
 }

@@ -1,6 +1,6 @@
 import {ListStatsGrid} from "../../../shared/components/list-stats-grid";
 import {useDeviceTypes, useInstallationDevices} from "../hooks/useDevices";
-import {batteryCapacity, countOperational, peakPower, totalSurface,} from "../utils/installationStats";
+import {batteryCapacity, peakPower, totalSurface,} from "../utils/installationStats";
 import DevicesList from "./DeviceList";
 import "./InstallationDetails.css";
 
@@ -28,9 +28,9 @@ export default function InstallationDetails({installationId}: InstallationDetail
     const stats = [
         {title: "Puissance crête", value: peakPower(panels, panelTypes), unit: "Wc"},
         {title: "Capacité batterie", value: batteryCapacity(batteries, batteryTypes), unit: "Wh"},
-        {title: "Panneaux actifs", value: countOperational(panels), unit: ''},
-        {title: "Batteries actives", value: countOperational(batteries), unit: ''},
-        {title: "Surface totale", value: totalSurface(panels), unit: "m²"},
+        {title: "Panneaux installés", value: panels.length, unit: ''},
+        {title: "Batteries installées", value: batteries.length, unit: ''},
+        {title: "Surface totale", value: totalSurface(panels, panelTypes), unit: "m²"},
     ];
 
     return (

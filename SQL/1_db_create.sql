@@ -140,6 +140,7 @@ CREATE TABLE panel_type (
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
     temperature_coefficient FLOAT NOT NULL,
+    area       FLOAT NOT NULL,
 
     CONSTRAINT pk_panel_type
         PRIMARY KEY (id),
@@ -159,9 +160,8 @@ CREATE TABLE panel (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
-    angle       FLOAT NOT NULL,
-    area        FLOAT NOT NULL,
-    operational BOOLEAN NOT NULL DEFAULT TRUE,
+    angle       FLOAT NULL,
+    operational BOOLEAN NULL,
 
     CONSTRAINT pk_panel
         PRIMARY KEY (id),
@@ -212,7 +212,7 @@ CREATE TABLE battery (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
-    operational BOOLEAN NOT NULL DEFAULT TRUE,
+    operational BOOLEAN NULL,
 
     CONSTRAINT pk_battery
         PRIMARY KEY (id),

@@ -108,18 +108,19 @@ INSERT INTO panel_type (
     name,
     user_id,
     power,
-    temperature_coefficient
+    temperature_coefficient,
+    area
 )
 VALUES
-    ('Monocristallin PERC', NULL, 400.0, 0.00),
-    ('Monocristallin TOPCon', NULL, 440.0, 0.00),
-    ('Polycristallin', NULL, 300.0, 0.00),
-    ('Couches minces', NULL, 250.0, 0.00),
-    ('Panneau-test 50Wc', NULL, 50, 0.00),
-    ('Panneau-test 10Wc', NULL, 10, 0.00),
-    ('SunPower 400W', 1,400.0, 0.00),
-    ('EcoPanel 300W', 2,300.0, 0.00),
-    ('SolarMax 450W', 3,450.0, 0.00);
+    ('Monocristallin PERC', NULL, 400.0, 0.00, 1.80),
+    ('Monocristallin TOPCon', NULL, 440.0, 0.00, 2.00),
+    ('Polycristallin', NULL, 300.0, 0.00, 2.00),
+    ('Couches minces', NULL, 250.0, 0.00, 1.80),
+    ('Panneau-test 50Wc', NULL, 50, 0.00, 0.50),
+    ('Panneau-test 10Wc', NULL, 10, 0.00, 0.10),
+    ('SunPower 400W', 1, 400.0, 0.00, 1.80),
+    ('EcoPanel 300W', 2, 300.0, 0.00, 1.60),
+    ('SolarMax 450W', 3, 450.0, 0.00, 2.00);
 
 
 /* ============================================================
@@ -130,20 +131,19 @@ INSERT INTO panel (
     installation_id,
     type_id,
     angle,
-    area,
     operational
 )
 VALUES
-    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
-    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
-    (1, 8, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
-    (2, 9, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
-    (2, 9, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
-    (3, 5, 0.0, 0.50, TRUE),
-    (3, 6, 0.0, 0.10, TRUE),
-    (4, 1, 30.0, 1.80, TRUE),
-    (4, 2, 30.0, 1.60, TRUE),
-    (4, 3, 35.0, 2.00, TRUE);
+    (1, 1, NULL, NULL),   -- Alice : type global
+    (1, 1, NULL, NULL),   -- Alice : type global
+    (1, 8, NULL, NULL),   -- Alice : son propre type (EcoPanel 300W)
+    (2, 9, NULL, NULL),   -- Bob : son propre type (SolarMax 450W)
+    (2, 9, NULL, NULL),   -- Bob : son propre type (SolarMax 450W)
+    (3, 5, NULL, NULL),
+    (3, 6, NULL, NULL),
+    (4, 1, NULL, NULL),
+    (4, 2, NULL, NULL),
+    (4, 3, NULL, NULL);
 
 
 /* ============================================================
@@ -175,7 +175,7 @@ INSERT INTO battery (
     operational
 )
 VALUES
-    (1, 1, TRUE),    -- Alice : type global
-    (2, 5, TRUE),    -- Bob : son propre type (SolarStorage 15)
-    (2, 1, FALSE),   -- Bob : type global
-    (3, 1, TRUE);    -- Installation globale : type global uniquement
+    (1, 1, NULL),    -- Alice : type global
+    (2, 5, NULL),    -- Bob : son propre type (SolarStorage 15)
+    (2, 1, NULL),    -- Bob : type global
+    (3, 1, NULL);    -- Installation globale : type global uniquement

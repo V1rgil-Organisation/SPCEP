@@ -5,10 +5,7 @@ import jakarta.validation.constraints.NotNull;
 public record BatteryRequest(
 
         @NotNull
-        Integer typeId,
-
-        @NotNull
-        Boolean operational
+        Integer typeId
 
 ) {
 }
