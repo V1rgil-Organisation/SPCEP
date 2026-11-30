@@ -22,9 +22,10 @@ export default function DashboardFilters({filters, onSelect, serverLoad, updateS
         <div className="dashboard-filters">
             {filters.map((filter) => (
                 <details key={filter.title} className="dashboard-filter">
-                    <summary className="dashboard-filter-summary">
-                        <span>
-                            {filter.title}
+                    <summary className="dashboard-filter-summary justify-between gap-4">
+                        <div className="flex items-center gap-1 min-w-0">
+                            <span>{filter.title}</span>
+
                             {filter.title === 'Charge sur le serveur' ? (
                                 <span className="dashboard-filter-selected-label">
                                     : {serverLoad.connectionCost} W / {serverLoad.idle} W
@@ -36,7 +37,32 @@ export default function DashboardFilters({filters, onSelect, serverLoad, updateS
                                     </span>
                                 )
                             )}
-                        </span>
+                        </div>
+
+                        {filter.selected && (
+                            <span className="dashboard-filter-selected-label">
+                                {filter.title === 'Scenarios' && getOptionLabel(filter.selected) === 'Temps réel' && (
+                                    <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                                        <label htmlFor="forecast-days" className="text-xs text-gray-500 whitespace-nowrap">
+                                            Durée (jours)
+                                        </label>
+
+                                        <input
+                                            id="forecast-days"
+                                            className="dashboard-row-input w-20"
+                                            type="number"
+                                            min={0}
+                                            max={16}
+                                            value={serverLoad.forecastDays}
+                                            onChange={(e) => updateServerLoad({
+                                                ...serverLoad,
+                                                forecastDays: Math.min(16, Math.max(0, Number(e.target.value)))
+                                            })}
+                                        />
+                                    </div>
+                                )}
+                            </span>
+                        )}
                         <span className="dashboard-filter-chevron">▼</span>
                     </summary>
                     <ul className="dashboard-filter-options">
