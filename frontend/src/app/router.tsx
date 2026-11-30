@@ -5,12 +5,10 @@ import {ROUTES} from '../config/routes';
 import {AppNavigationBar} from './layout/app-navigation-bar';
 import {ProtectedRoute} from '../features/auth';
 
-const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
-const InstallationsPage = lazy(() => import('../pages/installations/InstallationsPage'));
-const LoginPage = lazy(() => import('../pages/login/LoginPage'));
-const ScenariosPage = lazy(() => import('../pages/scenarios/ScenariosPage'));
-const ServerMetricsPage = lazy(() => import('../pages/server-metrics/ServerMetricsPage'));
-const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
+const DashboardPage = lazy(() => import('../pages/DashboardPage.tsx'));
+const InstallationsPage = lazy(() => import('../pages/InstallationsPage.tsx'));
+const LoginPage = lazy(() => import('../pages/LoginPage.tsx'));
+const ScenariosPage = lazy(() => import('../pages/ScenariosPage.tsx'));
 
 export default function AppRouter() {
     return (
@@ -23,8 +21,6 @@ export default function AppRouter() {
                             <Route path={ROUTES.DASHBOARD} element={<DashboardPage/>}/>
                             <Route path={ROUTES.INSTALLATIONS} element={<InstallationsPage/>}/>
                             <Route path={ROUTES.SCENARIOS} element={<ScenariosPage/>}/>
-                            <Route path={ROUTES.SERVER_METRICS} element={<ServerMetricsPage/>}/>
-                            <Route path={ROUTES.SETTINGS} element={<SettingsPage/>}/>
                         </Route>
                     </Route>
                     <Route path="*" element={<LoginPage/>}/>

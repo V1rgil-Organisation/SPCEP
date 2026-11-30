@@ -1,10 +1,12 @@
-import type {SettingsParameters} from '../types/settings.types';
-import {API_ENDPOINTS} from '../../../config/env';
-import {apiFetch} from '../../../shared/api/apiClient';
+import type {SettingsParameters} from './settings.types.ts';
+import {API_ENDPOINTS} from '@/config/env.ts';
+import {apiFetch} from '@/shared/api/apiClient.ts';
 
 type SettingsApiResponse = {
-    latitude?: number | string | null;
-    longitude?: number | string | null;
+    latitude: number | string;
+    longitude: number | string;
+    connectionCost: number | string;
+    idle: number | string;
 };
 
 export async function getSettings(): Promise<SettingsApiResponse> {

@@ -1,15 +1,8 @@
-import CoordinateField from './CoordinateField';
-
-import type {
-    SettingsFormValues,
-} from '../types/settings.types';
-
-import type {
-    FeedbackMessageData
-} from "../../../shared/components/feedback-message";
-
+import CoordinateField from './CoordinateField.tsx';
+import type {SettingsFormValues,} from './settings.types.ts';
+import type {FeedbackMessageData} from "@/shared/components/feedback-message";
+import {FeedbackMessage} from "@/shared/components/feedback-message";
 import './SettingsForm.css';
-import {FeedbackMessage} from "../../../shared/components/feedback-message";
 
 type SettingsFormProps = {
     values: SettingsFormValues;

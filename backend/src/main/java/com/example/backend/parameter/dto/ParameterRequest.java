@@ -12,5 +12,11 @@ public record ParameterRequest(
 
         @DecimalMin("-180.0")
         @DecimalMax("180.0")
-        BigDecimal longitude
+        BigDecimal longitude,
+
+        @DecimalMin("0.0")
+        BigDecimal connectionCost,
+
+        @DecimalMin("0.0")
+        BigDecimal idle
 ) {}
