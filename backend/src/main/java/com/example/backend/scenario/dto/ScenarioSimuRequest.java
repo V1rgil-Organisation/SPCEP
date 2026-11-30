@@ -4,25 +4,26 @@ import java.time.Instant;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 public record ScenarioSimuRequest(
 
     Instant dateStart,
     Instant dateEnd,
 
-    @Positive
+    @PositiveOrZero
     @NotNull
     int idScenario,
 
-    @Positive
+    @PositiveOrZero
     @NotNull
     int idInstallation,
 
-    @Positive
+    @PositiveOrZero
     @NotNull
     int serverBaseConsumption,
 
-    @Positive
+    @PositiveOrZero
     @NotNull
     int consumptionPerPerson,
 

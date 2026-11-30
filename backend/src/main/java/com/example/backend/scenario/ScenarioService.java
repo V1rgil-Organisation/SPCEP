@@ -1,5 +1,11 @@
 package com.example.backend.scenario;
 
+import com.example.backend.battery.BatteryRepository;
+import com.example.backend.battery.entity.Battery;
+import com.example.backend.batterytype.entity.BatteryType;
+import com.example.backend.panel.PanelRepository;
+import com.example.backend.panel.entity.Panel;
+import com.example.backend.paneltype.entity.PanelType;
 import com.example.backend.parameter.ParameterRepository;
 import com.example.backend.parameter.entity.Parameter;
 import com.example.backend.scenario.dto.ScenarioRequest;
@@ -9,6 +15,7 @@ import com.example.backend.scenario.dto.ScenarioSimuResponse;
 import com.example.backend.scenario.entity.Scenario;
 import com.example.backend.user.UserRepository;
 import com.example.backend.user.entity.User;
+import com.example.backend.weather_application.entity.WeatherApplication;
 import com.example.backend.period.entity.Period;
 
 import org.springframework.http.HttpStatus;
@@ -19,27 +26,35 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.time.Duration;
+import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 @Service
 @Transactional(readOnly = true)
 public class ScenarioService {
 
+    private final double NOCT = 45.0; // Normal Operating Cell Temperature in °C
     private final ScenarioRepository scenarioRepository;
     private final UserRepository userRepository;
     private final ParameterRepository parameterRepository;
+    private final PanelRepository panelRepository;
+    private final BatteryRepository batteryRepository;
 
     public ScenarioService(
             ScenarioRepository scenarioRepository,
             UserRepository userRepository,
-            ParameterRepository parameterRepository
+            ParameterRepository parameterRepository,
+            PanelRepository panelRepository,
+            BatteryRepository batteryRepository
+
     ) {
         this.scenarioRepository = scenarioRepository;
         this.userRepository = userRepository;
         this.parameterRepository = parameterRepository;
+        this.panelRepository = panelRepository;
+        this.batteryRepository = batteryRepository;
     }
 
     public List<ScenarioResponse> getAllScenarios(String username) {
@@ -90,15 +105,13 @@ public class ScenarioService {
         return userRepository.findByName(username)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
-                        "User not found with name: " + username
-                ));
+                        "User not found with name: " + username));
     }
 
     private ResponseStatusException scenarioNotFound(Integer id) {
         return new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
-                "Scenario not found with id: " + id
-        );
+                "Scenario not found with id: " + id);
     }
 
     private void copyRequestToScenario(ScenarioRequest request, Scenario scenario) {
@@ -115,8 +128,7 @@ public class ScenarioService {
                 ownerId,
                 scenario.getName(),
                 scenario.getDescription(),
-                scenario.getDateStart()
-        );
+                scenario.getDateStart());
     }
 
     public static double calculerGHI(
@@ -126,216 +138,310 @@ public class ScenarioService {
 
         // Vérification des paramètres
         if (jour < 0 || jour > 365) {
-            throw new IllegalArgumentException("Jour invalide");}
+            throw new IllegalArgumentException("Jour invalide");
+        }
         if (heureSolaire < 0 || heureSolaire > 24) {
-            throw new IllegalArgumentException("Heure invalide");}
+            throw new IllegalArgumentException("Heure invalide");
+        }
         if (latitude < -90 || latitude > 90) {
-            throw new IllegalArgumentException("Latitude invalide");}
+            throw new IllegalArgumentException("Latitude invalide");
+        }
 
         // degrés -> radians
         double lat = Math.toRadians(latitude);
 
-        // 1. Déclinaison solaire
+        // Déclinaison solaire
         double n = jour + 1;
 
         double declinaison = Math.toRadians(
-            23.45 * Math.sin(
-                Math.toRadians(360.0 * (284 + n) / 365.0)
-            )
-        );
+                23.45 * Math.sin(
+                        Math.toRadians(360.0 * (284 + n) / 365.0)));
 
-        // 2. Angle horaire solaire
+        // Angle horaire solaire
         double angleHoraire = Math.toRadians(
-            15.0 * (heureSolaire - 12.0)
-        );
+                15.0 * (heureSolaire - 12.0));
 
-        // 3. Calcul du cosinus de l'angle zénithal
-        double cosZenith =
-            Math.sin(lat) * Math.sin(declinaison)
-            + Math.cos(lat) * Math.cos(declinaison)
-            * Math.cos(angleHoraire);
+        // Calcul du cosinus de l'angle zénithal
+        double cosZenith = Math.sin(lat) * Math.sin(declinaison)
+                + Math.cos(lat) * Math.cos(declinaison)
+                        * Math.cos(angleHoraire);
 
         // si soleil sous l'horizon
-        if (cosZenith <= 0) return 0.0;
+        if (cosZenith <= 0)
+            return 0.0;
 
-        // 4. Modèle de Haurwitz
+        // Modèle de Haurwitz
         double ghi = 1098.0 * cosZenith
                 * Math.exp(-0.059 / cosZenith);
         return ghi;
     }
 
-    private BigDecimal getLatitudeOfUser(String username){
+    private BigDecimal getLatitudeOfUser(String username) {
         User user = userRepository.findByName(username)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "User not found with name: " + username
-        ));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found with name: " + username));
         Parameter p = parameterRepository.findByUser_Id(user.getId());
         return p.getLatitude();
     }
 
+    private double fCloud(Period p) {
+        double fCloud = 0.0;
+        int weight = 0;
+        for (WeatherApplication wA : p.getWeatherApplications()) {
+            fCloud += wA.getWeather().getFcloud() * wA.getWeatherWeight();
+            weight += wA.getWeatherWeight();
+        }
+        return fCloud / weight;
+    }
+
+    public double getPowerFromPanel(double irradiance, double temperature, PanelType panelType, Period period) {
+        double tempcell = temperature + (NOCT - 20) / 800 * irradiance;
+        double Wctemp = panelType.getPower() * (1 + panelType.getTemperatureCoefficient() * (tempcell - 25));
+
+        return (irradiance * fCloud(period)) / 1000 * Wctemp;
+    }
+
+    private String getDominantWeatherName(Period period) {
+        return period.getWeatherApplications().stream()
+                .max(Comparator.comparingInt(
+                        WeatherApplication::getWeatherWeight))
+                .map(application -> application.getWeather().getName())
+                .orElse("inconnu");
+    }
+
     public ScenarioSimuResponse computeScenario(ScenarioSimuRequest request, String username) {
+        Scenario scenario = findOwnedScenarioOrThrow(request.idScenario(), username);
+        double latitude = getLatitudeOfUser(username).doubleValue();
 
-        BigDecimal latitude = getLatitudeOfUser(username);
-        Optional<Scenario> opScenario = scenarioRepository
-        .findOwnedByIdAndUsername(request.idScenario(), username);
+        List<Period> periods = scenario.getPeriods().stream()
+                .sorted(Comparator.comparing(Period::getDateEnd))
+                .toList();
+        if (periods.isEmpty()) {
+            throw new IllegalArgumentException("Le scénario ne contient aucune période.");
+        }
+        Instant scenarioEnd = periods.get(periods.size() - 1).getDateEnd();
+        Instant simulationStart = scenario.getDateStart();
 
-        if (!opScenario.isPresent()){
-            throw new IllegalArgumentException("scenario inexistant");}
-        Scenario scenario = opScenario.get();
+        Instant requestedStart = request.dateStart() != null ? request.dateStart() : simulationStart;
+        Instant requestedEnd = request.dateEnd() != null ? request.dateEnd() : scenarioEnd;
+        if (requestedEnd.isAfter(scenarioEnd)) {
+            throw new IllegalArgumentException(
+                    "La date de fin demandée dépasse la dernière période du scénario.");
+        }
 
-        List<Period> ps = new ArrayList<>(scenario.getPeriods());
-        ps.sort( (a, b) -> {return a.getDateEnd().isBefore(b.getDateEnd()) ? -1 : 0;});
-        Instant dateStart = scenario.getDateStart();
-        Instant dateEnd = ps.getLast().getDateEnd();
+        if (requestedStart.isBefore(simulationStart)) {
+            throw new IllegalArgumentException(
+                    "La date de début demandée ne peut pas être antérieure au début du scénario.");
+        }
 
-        int pInt = 0;
-        Period p = ps.get(pInt);
-        Instant dateNow = (Instant) dateStart;
+        if (requestedEnd.isBefore(requestedStart)) {
+            throw new IllegalArgumentException(
+                    "La date de fin doit être postérieure à la date de début.");
+        }
+
+        // la date de début doit correspondre à un pas horaire.
+        Duration offset = Duration.between(simulationStart, requestedStart);
+        if (offset.getNano() != 0 || offset.getSeconds() % 3600 != 0) {
+            throw new IllegalArgumentException(
+                    "La date de début doit être alignée sur un pas horaire du scénario.");
+        }
+
+        // Récup matériel
+        List<PanelType> panelTypes = panelRepository
+                .findByInstallation_Id(request.idInstallation())
+                .stream()
+                .map(Panel::getType)
+                .toList();
+
+        List<BatteryType> batteryTypes = batteryRepository
+                .findByInstallation_Id(request.idInstallation())
+                .stream()
+                .map(Battery::getType)
+                .toList();
+        double batteryCapacity = batteryTypes.stream()
+                .mapToDouble(BatteryType::getCapacity)
+                .sum();
+        double totalMaxInputPower = batteryTypes.stream()
+                .mapToDouble(BatteryType::getMaxPowerInput)
+                .sum();
 
         List<Instant> dates = new ArrayList<>();
         List<String> events = new ArrayList<>();
         List<Float> panelsPower = new ArrayList<>();
         List<Float> batteriesPower = new ArrayList<>();
-        List<Float> serverConsumption = new ArrayList<>();
+        List<Float> serverConsumptions = new ArrayList<>();
 
-        while (dateNow.isBefore(dateEnd)) {
-            if (dateNow.isAfter(p.getDateEnd())){
-                pInt ++;
-                p = ps.get(pInt);
+        Instant dateNow = simulationStart;
+
+        double batteryLevel = 0.0;
+        int periodIndex = 0;
+        Period currentPeriod = periods.get(periodIndex);
+        String currentWeatherName = getDominantWeatherName(currentPeriod);
+
+        double baseConsumption = request.serverBaseConsumption();
+        double consumptionPerPerson = request.consumptionPerPerson();
+
+        // Simulation horaire
+        while (!dateNow.isAfter(requestedEnd)) {
+
+            // Passage à la période suivante si nécessaire
+            while (periodIndex < periods.size() - 1
+                    && dateNow.isAfter(currentPeriod.getDateEnd())) {
+
+                periodIndex++;
+                currentPeriod = periods.get(periodIndex);
+                currentWeatherName = getDominantWeatherName(currentPeriod);
             }
-            dates.add(dateNow);
 
-            int day = dateNow.atZone(ZoneOffset.UTC).getDayOfYear();
-            int heureSol = dateNow.atZone(ZoneOffset.UTC).getHour();
-            double power = ScenarioService.calculerGHI(day, heureSol, latitude.doubleValue());
+            if (dateNow.isAfter(currentPeriod.getDateEnd())) {
+                throw new IllegalArgumentException(
+                        "Aucune période ne couvre la date : " + dateNow);
+            }
 
-            if (power <= 10){ //nuit
-                events.add("night");
-            }else{
-                events.add("waiting for main");
+            var utcDate = dateNow.atZone(ZoneOffset.UTC);
+            int day = utcDate.getDayOfYear() - 1;
+            double hour = utcDate.getHour();
+            double irradiance = calculerGHI(day, hour, latitude);
+
+            double panelPower = 0.0;
+            for (PanelType panelType : panelTypes) {
+                panelPower += getPowerFromPanel(
+                        irradiance,
+                        currentPeriod.getTemperature(),
+                        panelType,
+                        currentPeriod);
+            }
+
+            double energyToAdd = Math.min(panelPower, totalMaxInputPower);
+            double availableEnergy = batteryLevel + energyToAdd;
+            double requestedConsumption = baseConsumption
+                    + consumptionPerPerson * currentPeriod.getNbConnections();
+            double actualConsumption = Math.min(
+                    requestedConsumption,
+                    availableEnergy);
+
+            batteryLevel = availableEnergy - actualConsumption;
+            batteryLevel = Math.max(0.0, batteryLevel);
+            batteryLevel = Math.min(batteryLevel, batteryCapacity);
+
+            if (!dateNow.isBefore(requestedStart)) {
+                dates.add(dateNow);
+                events.add(irradiance <= 10 ? "nuit" : currentWeatherName);
+
+                panelsPower.add((float) panelPower);
+                batteriesPower.add((float) batteryLevel);
+                serverConsumptions.add((float) actualConsumption);
             }
 
             dateNow = dateNow.plusSeconds(3600);
         }
 
-        return new ScenarioSimuResponse(dates, events, panelsPower, batteriesPower, serverConsumption);
-    }
-
-    /*
-    public double getPowerFromPanel(double irradiance, double temperature, PanelType panelType) {
-        double tempcell = temperature + (NOCT - 20)/800 * irradiance;
-        double Wctemp = panelType.getPower() * (1 + panelType.getTemperatureCoefficient() * (tempcell - 25));
-        return irradiance / 1000 * Wctemp;
-    }
-
-    public ApiMeteoResponse computescenario(ApiMeteoRequest request) {
-        List<Panel> panels = panelRepository.findByInstallation_Id(request.idInstallation());
-        List<Battery> batteries = batteryRepository.findByInstallation_Id(request.idInstallation());
-
-        List<PanelType> panelTypes = panels.stream()
-                .map(Panel::getType)
-                .toList();
-        List<BatteryType> batteryTypes = batteries.stream()
-                .map(Battery::getType)
-                .toList();
-
-        Float batterysize = 0.0f;
-        Float totalmaxinputpower = 0.0f;
-        for (BatteryType bt : batteryTypes) {
-            batterysize += bt.getCapacity();
-            totalmaxinputpower += bt.getMaxPowerInput();
+        for (int i = 0; i < batteriesPower.size(); i++) {
+            batteriesPower.set(i, (float) (batteriesPower.get(i) / batteryCapacity * 100));
         }
-        
 
-        String cheminFichier = "csvopenmeteo/open-meteo-gradignant-2025.csv";
-        String ligne;
-        String separateur = ",";
-        Boolean stop = true;
-        Boolean end = false;
+        return avgResult(request.nbDot(),
+                dates,
+                events,
+                panelsPower,
+                batteriesPower,
+                serverConsumptions);
 
-        List<String> dates = new ArrayList<>();
-        List<Float> tilted_irradiances = new ArrayList<>();
-        List<Float> panelpower = new ArrayList<>();
-        List<Float> batterypower = new ArrayList<>();
-        
+    }
 
-        // Utilisation du try-with-resources pour fermer automatiquement le reader
-        try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
-            
-            
-            // Itération ligne par ligne
-            while (((ligne = br.readLine()) != null) && !end) {
+    private ScenarioSimuResponse avgResult(int dotWanted, List<Instant> dates,
+            List<String> events, List<Float> panelsPower,
+            List<Float> batteriesPower, List<Float> serverConsumptions) {
 
-                // Découpage de la ligne selon le séparateur
-                String[] valeurs = ligne.split(separateur);
+        List<Instant> datesAvg = new ArrayList<>();
+        List<String> eventsAvg = new ArrayList<>();
+        List<Float> panelsPowerAvg = new ArrayList<>();
+        List<Float> batteriesPowerAvg = new ArrayList<>();
+        List<Float> serverConsumptionsAvg = new ArrayList<>();
 
-                if (stop) {
-                    stop = !valeurs[0].equals(request.dateStart());
-                    continue;
-                }
-                
-                if (valeurs[0].equals(request.dateEnd())) {
-                    end = true;
-                }
-                
-                dates.add(valeurs[0]);
-                tilted_irradiances.add(Float.parseFloat(valeurs[2]));
-                panelpower.add(0.0f);
-                batterypower.add(0.0f);
-                for (PanelType pt : panelTypes) {
-                    double power = getPowerFromPanel(Float.parseFloat(valeurs[2]), Float.parseFloat(valeurs[1]), pt);
-                    panelpower.set(panelpower.size() - 1, (float) (panelpower.get(panelpower.size() - 1) + power));
-                }
+        int nbPoints = dates.size();
+        int nbDots = Math.min(dotWanted, nbPoints);
 
-                float buff = batterypower.size() > 1 ? batterypower.get(batterypower.size() - 2) : 0.0f;
+        for (int dot = 0; dot < nbDots; dot++) {
+            int startIndex = dot * nbPoints / nbDots;
+            int endIndex = (dot + 1) * nbPoints / nbDots;
 
-                if (panelpower.get(panelpower.size() - 1) > totalmaxinputpower) {
-                    batterypower.set(batterypower.size() - 1, buff + totalmaxinputpower);
-                } else {
-                    batterypower.set(batterypower.size() - 1, buff + panelpower.get(panelpower.size() - 1));
-                }
+            int middleIndex = startIndex + (endIndex - startIndex) / 2;
 
-                // P -> B -> S with not P -> S
-                double new_value = batterypower.get(batterypower.size() - 1) - CONSO_INACTIF;
-                new_value = Math.max(0, new_value);
-                new_value = Math.min(new_value, batterysize);
-                batterypower.set(batterypower.size() - 1, (float) new_value);
+            datesAvg.add(dates.get(middleIndex));
+            eventsAvg.add(
+                    getNearestNonNightEvent(events, middleIndex, startIndex, endIndex));
+
+            // Calcul des moyennes
+            double panelSum = 0;
+            double batterySum = 0;
+            double consumptionSum = 0;
+
+            for (int i = startIndex; i < endIndex; i++) {
+                panelSum += panelsPower.get(i);
+                batterySum += batteriesPower.get(i);
+                consumptionSum += serverConsumptions.get(i);
             }
-            
-        } catch (IOException e) {
-            e.printStackTrace();
+
+            int groupSize = endIndex - startIndex;
+
+            panelsPowerAvg.add((float) (panelSum / groupSize));
+            batteriesPowerAvg.add((float) (batterySum / groupSize));
+            serverConsumptionsAvg.add((float) (consumptionSum / groupSize));
+        }
+        return new ScenarioSimuResponse(
+                datesAvg,
+                eventsAvg,
+                panelsPowerAvg,
+                batteriesPowerAvg,
+                serverConsumptionsAvg);
+    }
+
+    private String getNearestNonNightEvent(
+            List<String> events,
+            int targetIndex,
+            int startIndex,
+            int endIndex) {
+
+        int maxDistance = Math.max(
+                targetIndex - startIndex,
+                endIndex - 1 - targetIndex);
+
+        for (int distance = 0; distance <= maxDistance; distance++) {
+
+            // Recherche vers le passé
+            int previousIndex = targetIndex - distance;
+
+            if (previousIndex >= startIndex) {
+                String event = events.get(previousIndex);
+
+                if (isNonNightEvent(event)) {
+                    return event;
+                }
+            }
+
+            // Recherche vers le futur
+            if (distance > 0) {
+
+                int nextIndex = targetIndex + distance;
+
+                if (nextIndex < endIndex) {
+                    String event = events.get(nextIndex);
+
+                    if (isNonNightEvent(event)) {
+                        return event;
+                    }
+                }
+            }
         }
 
-        List<String> dates_avg = new ArrayList<>();
-        List<Float> tilted_irradiances_avg= new ArrayList<>();
-        List<Float> panelpower_avg = new ArrayList<>();
-        List<Float> batterypower_avg = new ArrayList<>();
+        return "nuit";
+    }
 
-        int deplacement = dates.size() / request.nbDot();
-
-        if (deplacement == 0) {
-            deplacement = 1;
-        }
-
-        for (int i = 0; i < dates.size()-deplacement; i += deplacement) {
-            int endIndex = Math.min(i + deplacement, dates.size());
-            List<String> subDates = dates.subList(i, endIndex);
-            List<Float> subTiltedIrradiances = tilted_irradiances.subList(i, endIndex);
-            List<Float> subPanelPower = panelpower.subList(i, endIndex);
-            List<Float> subBatteryPower = batterypower.subList(i, endIndex);
-
-            String avgDate = subDates.get(subDates.size() / 2);
-            float avgTiltedIrradiance = (float) subTiltedIrradiances.stream().mapToDouble(Float::doubleValue).average().orElse(0.0);
-            float avgPanelPower = (float) subPanelPower.stream().mapToDouble(Float::doubleValue).average().orElse(0.0);
-            float avgBatteryPower = (float) subBatteryPower.stream().mapToDouble(Float::doubleValue).average().orElse(0.0);
-
-            dates_avg.add(avgDate);
-            tilted_irradiances_avg.add(avgTiltedIrradiance);
-            panelpower_avg.add(avgPanelPower);
-            batterypower_avg.add(avgBatteryPower);
-        }
-
-        return new ApiMeteoResponse(dates_avg, tilted_irradiances_avg, panelpower_avg, batterypower_avg);
-    } */
+    private boolean isNonNightEvent(String event) {
+        return event != null
+                && !event.isBlank()
+                && !"nuit".equalsIgnoreCase(event.trim());
+    }
 }
