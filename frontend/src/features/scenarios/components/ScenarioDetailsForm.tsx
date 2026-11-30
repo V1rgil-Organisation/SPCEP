@@ -15,7 +15,7 @@ export default function ScenarioDetailsForm({
     onFieldChange,
 }: ScenarioDetailsFormProps) {
     return (
-        <div className="overflow-x-auto rounded-lg mt-6">
+        <div className="overflow-x-auto rounded-lg">
             <section className="scenario-form-section">
                 <div className="scenario-form-fields">
                     <div className="scenario-field w-1/3">

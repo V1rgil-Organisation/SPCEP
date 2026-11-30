@@ -12,6 +12,7 @@ function ScenariosPage() {
     message,
     selectScenario,
     updateField,
+    addScenario,
     saveScenario,
   } = useScenarios();
 
@@ -23,6 +24,7 @@ function ScenariosPage() {
     updateWeatherApplication,
     updatePeriod,
     movePeriod,
+    addPeriod,
     savePeriods,
   } = usePeriods(
     selectedScenario?.id ?? null,
@@ -63,6 +65,8 @@ function ScenariosPage() {
               onPeriodChange={updatePeriod}
               onWeatherChange={updateWeatherApplication}
               onMovePeriod={movePeriod}
+              onAddScenario={addScenario}
+              onAddPeriod={addPeriod}
               onSave={async () => {
                 await saveScenario();
                 await savePeriods();

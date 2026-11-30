@@ -82,6 +82,10 @@ export default function useScenarios() {
         [],
     );
 
+    const addScenario = useCallback(() => {
+        // TO DO
+    }, []);
+
     const saveScenario = useCallback(async () => {
         if (!selectedScenario) return;
 
@@ -126,6 +130,7 @@ export default function useScenarios() {
         message,
         selectScenario,
         updateField,
+        addScenario,
         saveScenario,
     };
 }

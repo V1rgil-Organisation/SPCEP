@@ -29,6 +29,8 @@ export default function DashboardPage() {
         idScenario: scenarios.selected?.id ?? 0,
     };
 
+    const [nbDays, setNbDays] = useState(12);
+
     return (
         <>
             <h1 className="dashboard-page-title">Tableau de bord</h1>
@@ -42,12 +44,14 @@ export default function DashboardPage() {
                 onFilterChangeCloseCoordinates={onFilterChangeCloseCoordinates}
                 preferencesLoaded={preferencesLoaded}
                 preferenceError={preferenceError}
+                nbDays={nbDays}
+                setNbDays={setNbDays}
             />
 
             <DashboardStats current={current}/>
 
             <div className="mt-4 bg-white/5 rounded-xl p-4">
-                <BarChart current={current} onChange={setValues}/>
+                {installations.selected && scenarios.selected && (<BarChart current={current} onChange={setValues} nbDays={nbDays}/>)}
             </div>
         </>
     );
