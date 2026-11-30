@@ -15,6 +15,14 @@ export interface Period {
     weatherApplications: WeatherApplication[]
 }
 
+export type PeriodFormData = Period & {
+    weeks: number;
+    days: number;
+    hours: number;
+};
+
+export type NewPeriod = Omit<PeriodFormData, 'id' | 'scenarioId' | 'dateEnd'>
+
 export interface WeatherApplication {
     weather: Weather;
     weatherWeight: number;
@@ -26,9 +34,3 @@ export interface Weather {
     cloudCover: number,
     fcloud: number
 }
-
-export type PeriodFormData = Period & {
-    weeks: number;
-    days: number;
-    hours: number;
-};

@@ -1,6 +1,6 @@
 import { useCallback, useState, useEffect } from 'react';
-import { getScenarioPeriods, savePeriods as savePeriodsRequest } from "../services/periodsService.ts"
-import type { PeriodFormData, Weather } from "../types/scenario.types.ts";
+import { getScenarioPeriods, savePeriods as savePeriodsRequest, addPeriod as addPeriodRequest } from "../services/periodsService.ts"
+import type { NewPeriod, PeriodFormData, Weather } from "../types/scenario.types.ts";
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 import { useWeathers } from './useWeathers.ts';
 
@@ -124,7 +124,6 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         [weathers]
     );
 
-
     const updatePeriod = useCallback(
         (periodId: number, field: keyof PeriodFormData, value: number) => {
             setPeriods(current =>
@@ -157,9 +156,34 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         });
     }, []);
 
-    const addPeriod = useCallback(() => {
-        // TO DO
-    }, []);
+    const addPeriod = useCallback(async (period: NewPeriod) => {
+        if (scenarioId === null || scenarioDateStart === null) return;
+        setMessage(null);
+
+        try {
+            const lastPeriod = periods.at(-1);
+            const dateStart = lastPeriod?.dateEnd ?? scenarioDateStart;
+            const dateEnd = new Date(dateStart);
+
+            dateEnd.setDate(dateEnd.getDate() + period.weeks * 7 + period.days);
+            dateEnd.setHours(dateEnd.getHours() + period.hours);
+
+            const { weeks, days, hours, ...periodData } = period;
+
+            await addPeriodRequest(scenarioId, {
+                ...periodData,
+                scenarioId,
+                dateEnd: dateEnd.toISOString(),
+            });
+            await fetchPeriods();
+        } catch (error) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+        }
+    }, [scenarioId, periods, fetchPeriods]);
+
 
     const savePeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) return;

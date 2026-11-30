@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from 'react';
-import type { Scenario, PeriodFormData } from "../types/scenario.types";
+import type { Scenario, PeriodFormData, NewPeriod } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
 import ScenarioDetailsForm from "./ScenarioDetailsForm";
 import PeriodForm from "./PeriodForm";
@@ -19,8 +19,8 @@ interface ScenarioFormProps {
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
     onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
-    onAddScenario: () => void;          // TO DO
-    onAddPeriod: () => void;            // TO DO
+    onAddScenario: () => void;
+    onAddPeriod: (period: NewPeriod) => Promise<void>;
     onSave: () => Promise<void>;
 }
 
@@ -77,8 +77,9 @@ export default function ScenarioForm({
                     onWeatherChange={onWeatherChange}
                     onMovePeriod={onMovePeriod}
                     isAddingPeriod={isAddingPeriod}
-                    onAddPeriod={() => {
-                        // Ajout effectif à implémenter
+                    onAddPeriod={async (period) => {
+                        await onAddPeriod(period);
+                        setIsAddingPeriod(false);
                     }}
                     onCancelAdd={() => setIsAddingPeriod(false)}
                 />

@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Button from "@/shared/components/button/Button.tsx";
 import { useWeathers } from "../hooks/useWeathers.ts";
-import type { PeriodFormData } from "../types/scenario.types.ts";
+import type { PeriodFormData, NewPeriod } from "../types/scenario.types.ts";
 import './ScenarioForm.css';
 
 interface PeriodFormProps {
@@ -11,29 +11,32 @@ interface PeriodFormProps {
     onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
     isAddingPeriod?: boolean;
-    onAddPeriod?: () => void;
+    onAddPeriod?: (period: NewPeriod) => void;
     onCancelAdd?: () => void;
 }
 
 export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod, isAddingPeriod, onAddPeriod, onCancelAdd }: PeriodFormProps) {
     const { weathers, loading, error } = useWeathers();
+    const newPeriodRef = useRef<HTMLElement | null>(null);
+
     const displayedPeriods = [...(periods ?? [])];
+    const [newPeriod, setNewPeriod] = useState<NewPeriod>({
+        weeks: 0,
+        days: 0,
+        hours: 0,
+        temperature: 0,
+        nbConnections: 0,
+        weatherApplications: [],
+    });
 
     if (isAddingPeriod) {
         displayedPeriods.push({
+            ...newPeriod,
             id: -1,
-            scenarioId: 0,
-            weeks: 0,
-            days: 0,
-            hours: 0,
-            temperature: 0,
-            nbConnections: 0,
-            weatherApplications: [],
+            scenarioId: -1,
             dateEnd: '',
         });
     }
-
-    const newPeriodRef = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
         if (isAddingPeriod && newPeriodRef.current) {
@@ -114,7 +117,14 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.weeks}
-                                        onChange={(event) => onPeriodChange(period.id, "weeks", Number(event.target.value))}
+                                        onChange={(event) => {
+                                            const value = Number(event.target.value);
+                                            if (isNew) {
+                                                setNewPeriod(current => ({ ...current, weeks: value }));
+                                            } else {
+                                                onPeriodChange(period.id, "weeks", value);
+                                            }
+                                        }}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -130,7 +140,14 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.days}
-                                        onChange={(event) => onPeriodChange(period.id, "days", Number(event.target.value))}
+                                        onChange={(event) => {
+                                            const value = Number(event.target.value);
+                                            if (isNew) {
+                                                setNewPeriod(current => ({ ...current, days: value }));
+                                            } else {
+                                                onPeriodChange(period.id, "days", value);
+                                            }
+                                        }}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -146,7 +163,14 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.hours}
-                                        onChange={(event) => onPeriodChange(period.id, "hours", Number(event.target.value))}
+                                        onChange={(event) => {
+                                            const value = Number(event.target.value);
+                                            if (isNew) {
+                                                setNewPeriod(current => ({ ...current, hours: value }));
+                                            } else {
+                                                onPeriodChange(period.id, "hours", value);
+                                            }
+                                        }}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -162,7 +186,14 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         name={`temperature-${period.id}`}
                                         type="number"
                                         value={period.temperature}
-                                        onChange={(event) => onPeriodChange(period.id, "temperature", Number(event.target.value))}
+                                        onChange={(event) => {
+                                            const value = Number(event.target.value);
+                                            if (isNew) {
+                                                setNewPeriod(current => ({ ...current, temperature: value }));
+                                            } else {
+                                                onPeriodChange(period.id, "temperature", value);
+                                            }
+                                        }}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -178,7 +209,14 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         name={`nbconnections-${period.id}`}
                                         type="number"
                                         value={period.nbConnections}
-                                        onChange={(event) => onPeriodChange(period.id, "nbConnections", Number(event.target.value))}
+                                        onChange={(event) => {
+                                            const value = Number(event.target.value);
+                                            if (isNew) {
+                                                setNewPeriod(current => ({ ...current, nbConnections: value }));
+                                            } else {
+                                                onPeriodChange(period.id, "nbConnections", value);
+                                            }
+                                        }}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -196,17 +234,34 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                             id={`weather-${weather.name}-${period.id}`}
                                             name={`weather-${weather.name}-${period.id}`}
                                             type="number"
+                                            min={0}
                                             value={
                                                 period.weatherApplications.find(
                                                     (application) => application.weather.id === weather.id
                                                 )?.weatherWeight ?? 0
                                             }
-                                            onChange={(event) =>
-                                                onWeatherChange(
-                                                    period.id,
-                                                    weather.id,
-                                                    Number(event.target.value)
-                                                )}
+                                            onChange={(event) => {
+                                                const weatherWeight = Number(event.target.value);
+
+                                                if (isNew) {
+                                                    setNewPeriod(current => {
+                                                        const weatherApplications = current.weatherApplications.filter(
+                                                            application => application.weather.id !== weather.id
+                                                        );
+
+                                                        if (weatherWeight > 0) {
+                                                            weatherApplications.push({weather, weatherWeight});
+                                                        }
+
+                                                        return {
+                                                            ...current,
+                                                            weatherApplications
+                                                        };
+                                                    });
+                                                } else {
+                                                    onWeatherChange(period.id, weather.id, Number(event.target.value))
+                                                }
+                                            }}
                                             className="scenario-field-input"
                                             readOnly={userId == null}
                                         />
@@ -216,14 +271,25 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
 
                             {isNew && (
                                 <div className="flex justify-end gap-3 mt-4">
-                                    <Button onClick={() => onCancelAdd?.()}>
+                                    <Button onClick={() => {
+                                        setNewPeriod({
+                                            weeks: 0,
+                                            days: 0,
+                                            hours: 0,
+                                            temperature: 0,
+                                            nbConnections: 0,
+                                            weatherApplications: [],
+                                        });
+
+                                        onCancelAdd?.();
+                                    }}>
                                         Annuler
                                     </Button>
 
 
                                     <button
                                         type="button"
-                                        onClick={onAddPeriod}
+                                        onClick={() => onAddPeriod?.(newPeriod)}
                                         className="scenario-form-submit"
                                     >
                                         Ajouter

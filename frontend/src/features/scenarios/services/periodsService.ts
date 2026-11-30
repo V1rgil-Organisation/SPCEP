@@ -13,6 +13,13 @@ export async function savePeriod(scenarioId : number, period: Period): Promise<v
     });
 }
 
+export async function addPeriod(scenarioId : number, period: Omit<Period, 'id'>): Promise<void> {
+    await apiFetch<void>(API_ENDPOINTS.scenarioPeriods(scenarioId), {
+        method: 'POST',
+        body: period,
+    });
+}
+
 export async function savePeriods(scenarioId: number, periods: Period[]): Promise<void> {
     await Promise.all(
         periods.map(period => savePeriod(scenarioId, period))
