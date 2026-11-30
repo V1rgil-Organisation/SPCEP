@@ -12,6 +12,19 @@
     box-shadow: var(--shadow);
 }
 
+.scenario-form-section-new {
+    border: 2px solid var(--primary);
+    background: var(--primary-soft);
+    box-shadow: var(--shadow-hover);
+    position: relative;
+    animation: highlightNewPeriod 1s ease-out;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.scenario-form-section-new  .scenario-field {
+    background: var(--surface);
+}
+
 .scenario-form-fields {
     display: flex;
     flex-direction: column;

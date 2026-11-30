@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import Button from "@/shared/components/button/Button.tsx";
 import { useWeathers } from "../hooks/useWeathers.ts";
 import type { PeriodFormData } from "../types/scenario.types.ts";
 import './ScenarioForm.css';
@@ -8,10 +10,40 @@ interface PeriodFormProps {
     onPeriodChange: (periodId: number, field: keyof PeriodFormData, value: number) => void;
     onWeatherChange: (periodId: number, weatherId: number, weatherWeight: number) => void;
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
+    isAddingPeriod?: boolean;
+    onAddPeriod?: () => void;
+    onCancelAdd?: () => void;
 }
 
-export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod }: PeriodFormProps) {
+export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod, isAddingPeriod, onAddPeriod, onCancelAdd }: PeriodFormProps) {
     const { weathers, loading, error } = useWeathers();
+    const displayedPeriods = [...(periods ?? [])];
+
+    if (isAddingPeriod) {
+        displayedPeriods.push({
+            id: -1,
+            scenarioId: 0,
+            weeks: 0,
+            days: 0,
+            hours: 0,
+            temperature: 0,
+            nbConnections: 0,
+            weatherApplications: [],
+            dateEnd: '',
+        });
+    }
+
+    const newPeriodRef = useRef<HTMLElement | null>(null);
+
+    useEffect(() => {
+        if (isAddingPeriod && newPeriodRef.current) {
+            newPeriodRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+        }
+    }, [isAddingPeriod]);
+
 
     return (
         <>
@@ -19,12 +51,17 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
             {error && <p role="alert" className="mt-6 text-red-300">{error}</p>}
 
             {periods && periods.length > 0 ? (
-                periods.map((period, index) => {
+                displayedPeriods.map((period, index) => {
+                    const isNew = period.id === -1;
                     const totalWeatherWeight = period.weatherApplications.reduce(
                         (total, application) => total + application.weatherWeight, 0);
 
                     return (
-                        <section key={period.id} className="scenario-form-section">
+                        <section
+                            key={period.id}
+                            ref={isNew ? newPeriodRef : null}
+                            className={`scenario-form-section ${isNew ? 'scenario-form-section-new' : ''}`}
+                        >
                             <div className="scenario-form-fields flex items-center justify-between">
                                 <div className="flex gap-4">
                                     <span>Période {index + 1} : </span>
@@ -42,7 +79,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                     })}
                                 </div>
 
-                                {userId != null && (
+                                {userId != null && !isNew && (
                                     <div className="flex gap-2">
                                         <button
                                             type="button"
@@ -177,6 +214,22 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                 ))}
                             </div>
 
+                            {isNew && (
+                                <div className="flex justify-end gap-3 mt-4">
+                                    <Button onClick={() => onCancelAdd?.()}>
+                                        Annuler
+                                    </Button>
+
+
+                                    <button
+                                        type="button"
+                                        onClick={onAddPeriod}
+                                        className="scenario-form-submit"
+                                    >
+                                        Ajouter
+                                    </button>
+                                </div>
+                            )}
                         </section>
                     )
                 })

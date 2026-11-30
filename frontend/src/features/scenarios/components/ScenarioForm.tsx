@@ -1,4 +1,5 @@
 import React from "react";
+import { useState } from 'react';
 import type { Scenario, PeriodFormData } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
 import ScenarioDetailsForm from "./ScenarioDetailsForm";
@@ -39,6 +40,8 @@ export default function ScenarioForm({
     onSave
 }: ScenarioFormProps) {
 
+    const [isAddingPeriod, setIsAddingPeriod] = useState(false);
+
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         await onSave();
@@ -61,7 +64,7 @@ export default function ScenarioForm({
                 />
 
                 <div className="flex justify-end mt-6">
-                    <Button onClick={onAddPeriod}>
+                    <Button onClick={() => setIsAddingPeriod(true)}>
                         <span>+</span>
                         Nouvelle période
                     </Button>
@@ -73,6 +76,11 @@ export default function ScenarioForm({
                     onPeriodChange={onPeriodChange}
                     onWeatherChange={onWeatherChange}
                     onMovePeriod={onMovePeriod}
+                    isAddingPeriod={isAddingPeriod}
+                    onAddPeriod={() => {
+                        // Ajout effectif à implémenter
+                    }}
+                    onCancelAdd={() => setIsAddingPeriod(false)}
                 />
 
                 {scenario?.userId != null && (
