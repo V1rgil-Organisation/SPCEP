@@ -9,6 +9,7 @@ import com.example.backend.scenario.dto.ScenarioSimuResponse;
 import com.example.backend.scenario.entity.Scenario;
 import com.example.backend.user.UserRepository;
 import com.example.backend.user.entity.User;
+import com.example.backend.period.entity.Period;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,9 +17,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 @Transactional(readOnly = true)
@@ -173,21 +177,47 @@ public class ScenarioService {
     public ScenarioSimuResponse computeScenario(ScenarioSimuRequest request, String username) {
 
         BigDecimal latitude = getLatitudeOfUser(username);
-        Optional<Scenario> scenario = scenarioRepository
+        Optional<Scenario> opScenario = scenarioRepository
         .findOwnedByIdAndUsername(request.idScenario(), username);
 
-        if (!scenario.isPresent()){
+        if (!opScenario.isPresent()){
             throw new IllegalArgumentException("scenario inexistant");}
-        
-        
-        
-        List<String> dates = new ArrayList<>();
+        Scenario scenario = opScenario.get();
+
+        List<Period> ps = new ArrayList<>(scenario.getPeriods());
+        ps.sort( (a, b) -> {return a.getDateEnd().isBefore(b.getDateEnd()) ? -1 : 0;});
+        Instant dateStart = scenario.getDateStart();
+        Instant dateEnd = ps.getLast().getDateEnd();
+
+        int pInt = 0;
+        Period p = ps.get(pInt);
+        Instant dateNow = (Instant) dateStart;
+
+        List<Instant> dates = new ArrayList<>();
         List<String> events = new ArrayList<>();
         List<Float> panelsPower = new ArrayList<>();
         List<Float> batteriesPower = new ArrayList<>();
         List<Float> serverConsumption = new ArrayList<>();
 
+        while (dateNow.isBefore(dateEnd)) {
+            if (dateNow.isAfter(p.getDateEnd())){
+                pInt ++;
+                p = ps.get(pInt);
+            }
+            dates.add(dateNow);
 
+            int day = dateNow.atZone(ZoneOffset.UTC).getDayOfYear();
+            int heureSol = dateNow.atZone(ZoneOffset.UTC).getHour();
+            double power = ScenarioService.calculerGHI(day, heureSol, latitude.doubleValue());
+
+            if (power <= 10){ //nuit
+                events.add("night");
+            }else{
+                events.add("waiting for main");
+            }
+
+            dateNow = dateNow.plusSeconds(3600);
+        }
 
         return new ScenarioSimuResponse(dates, events, panelsPower, batteriesPower, serverConsumption);
     }
