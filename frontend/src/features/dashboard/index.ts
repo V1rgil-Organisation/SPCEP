@@ -1,6 +1,4 @@
-import './components/Dashboard.css';
-
-export {default as DashboardFilters} from './components/DashboardFilters';
-export {default as DashboardStats} from './components/DashboardStats';
-export {useDashboardFilters} from './hooks/useDashboardFilters';
-export type {DashboardChartPoint} from './types/dashboard.types';
+export {default as DashboardFilters} from './DashboardFilters';
+export {default as DashboardStats} from './DashboardStats';
+export {useDashboardFilters} from './useDashboardFilters';
+export type {DashboardChartPoint} from './dashboard.types';

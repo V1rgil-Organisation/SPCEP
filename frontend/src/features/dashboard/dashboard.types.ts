@@ -3,16 +3,17 @@ export type DashboardOption = {
     name: string;
 };
 
-export type DashboardFilter = {
-    title: string;
-    options: DashboardOption[];
-    selected: DashboardOption | null;
-};
-
 export type ServerLoad = {
     connectionCost: number;
     idle: number;
 };
+
+export type Coordinates = {
+    longitude: number;
+    latitude: number;
+};
+
+export type DashboardParameters = Coordinates & ServerLoad;
 
 export type DashboardChartPoint = {
     solar: number;

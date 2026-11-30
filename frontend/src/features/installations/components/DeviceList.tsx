@@ -19,7 +19,7 @@ export default function DevicesList({
                                         batteriesTypes
                                     }: DevicesListProps) {
 
-    const [selectedVisibility, setSelectedVisibility] = useState(true);
+    const [selectedVisibility, setSelectedVisibility] = useState(false);
 
     return (
         <div className="device-list">
@@ -34,7 +34,7 @@ export default function DevicesList({
                         className="device-list-header-cell device-list-visibility-column"
                         title={selectedVisibility ? "Masquer les périphériques absents" : "Afficher tous les périphériques"}
                         aria-label={selectedVisibility ? "Masquer les périphériques absents" : "Afficher tous les périphériques"}
-                    >{selectedVisibility ? SvgEye(false) : SvgEye(true)}</th>
+                    >{selectedVisibility ? SvgEye(true) : SvgEye(false)}</th>
                 </tr>
                 </thead>
                 <tbody>

@@ -35,6 +35,8 @@ public class ParameterService {
 
         parameter.setLatitude(request.latitude());
         parameter.setLongitude(request.longitude());
+        parameter.setConnectionCost(request.connectionCost());
+        parameter.setIdleConsumption(request.idle());
 
         parameterRepository.save(parameter);
 
@@ -58,7 +60,9 @@ public class ParameterService {
     public ParameterResponse toResponse(Parameter parameter) {
         return new ParameterResponse(
                 parameter.getLatitude(),
-                parameter.getLongitude()
+                parameter.getLongitude(),
+                parameter.getConnectionCost(),
+                parameter.getIdleConsumption()
         );
     }
 }

@@ -1,6 +1,6 @@
-import { ScenarioForm, ScenarioList, useScenarios } from "../../features/scenarios";
-import { usePeriods } from "../../features/scenarios/hooks/usePeriods";
-import { FeedbackMessageType } from '../../shared/components/feedback-message'
+import { ScenarioForm, ScenarioList, useScenarios } from "../features/scenarios";
+import { usePeriods } from "../features/scenarios/hooks/usePeriods.ts";
+import { FeedbackMessageType } from '@/shared/components/feedback-message'
 
 function ScenariosPage() {
 

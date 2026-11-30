@@ -1,6 +1,6 @@
 import {Navigate, useLocation} from 'react-router-dom';
 
-import {LoginForm, useAuth} from '../../features/auth';
+import {LoginForm, useAuth} from '../features/auth';
 
 interface LocationState {
     from?: {pathname: string; search?: string};

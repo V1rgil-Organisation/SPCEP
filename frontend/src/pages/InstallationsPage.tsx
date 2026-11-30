@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {InstallationDetails, InstallationList, useInstallations} from "../../features/installations";
+import {InstallationDetails, InstallationList, useInstallations} from "../features/installations";
 
 export default function InstallationsPage() {
     const {installations, loading, error} = useInstallations();
@@ -12,7 +12,7 @@ export default function InstallationsPage() {
 
     return (
         <>
-            <h1>Périphériques</h1>
+            <h1>Installations</h1>
 
             {loading && <p className="mt-6 text-white/70">Chargement des installations…</p>}
             {error && <p role="alert" className="mt-6 text-red-300">{error}</p>}
