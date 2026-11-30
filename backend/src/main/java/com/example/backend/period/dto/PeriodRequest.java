@@ -2,8 +2,12 @@ package com.example.backend.period.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.Valid;
 
 import java.time.Instant;
+import java.util.List;
+
+import com.example.backend.weather_application.dto.WeatherApplicationRequest;
 
 public record PeriodRequest(
         @NotNull
@@ -14,6 +18,10 @@ public record PeriodRequest(
 
         @NotNull
         @PositiveOrZero
-        Integer nbConnections
+        Integer nbConnections,
+
+        @NotNull
+        @Valid
+        List<WeatherApplicationRequest> weatherApplications
 ) {
 }

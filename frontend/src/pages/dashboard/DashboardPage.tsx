@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     DashboardFilters,
     DashboardStats,
@@ -17,6 +17,13 @@ export default function DashboardPage() {
         idInstallation: 0,
         idScenario: 0,
     });
+
+    // Récupérer la première Installation disponible
+    useEffect(() => {
+        const installationFilter = filters.find(filter => filter.title === "Installation");
+        const firstInstallation = installationFilter?.options.find(option => typeof option !== "string");
+        if (firstInstallation) setCurrent(current => ({...current, idInstallation: firstInstallation.id}));
+    }, [filters]);
 
     return (
         <>

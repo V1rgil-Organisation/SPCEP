@@ -20,6 +20,7 @@ function ScenariosPage() {
     isLoading: isPeriodsLoading,
     isSaving: isPeriodsSaving,
     message: messagePeriod,
+    updateWeatherApplication,
     updatePeriod,
     movePeriod,
     savePeriods,
@@ -60,6 +61,7 @@ function ScenariosPage() {
               }
               onFieldChange={updateField}
               onPeriodChange={updatePeriod}
+              onWeatherChange={updateWeatherApplication}
               onMovePeriod={movePeriod}
               onSave={async () => {
                 await saveScenario();
