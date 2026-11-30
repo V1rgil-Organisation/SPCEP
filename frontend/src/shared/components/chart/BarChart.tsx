@@ -8,23 +8,54 @@ import type {DashboardChartPoint} from '../../../types/dashboard.types';
 
 const YEAR = 2025;
 
-export default function BarChart({current, onChange} : {current:DashboardChartPoint, onChange:DashboardChartPoint}) {
+export default function BarChart({current, onChange, nbDays} : {current:DashboardChartPoint, onChange:DashboardChartPoint, nbDays: number;}) {
   const ref = useRef(null);
   const chartRef = useRef(null);
 
   const [view, setView] = useState("year");
   const [month, setMonth] = useState(0);
   const [day, setDay] = useState(1);
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<DashboardChartPoint[]>([]);
   const [selected, setSelected] = useState(0);
 
   const [nbDot, setNbDot] = useState(12);
   const [refreshKey, setRefreshKey] = useState(0);
+  const isRealTime = current.idScenario === -1;
 
   const monthName = new Date(YEAR, month).toLocaleString("fr-FR", {month: "long"});
 
+  /* Debut temps réel */
+  useEffect(() => {
+    if (!isRealTime) return;
+
+    const today = new Date();
+
+    setData(Array.from({length: nbDays}, (_, i) => {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+
+        return {...current,
+            date: date.toISOString(),
+            label: date.toLocaleDateString("fr-FR", {day: "numeric", month: "short"}),
+            month: date.getMonth(),
+            day: date.getDate(),
+            hour: date.getHours(),
+            solar: Math.random() * 400,
+            server: Math.random() * 200,
+            battery: Math.random() * 100,
+            weather: "Soleil",
+        };
+    }));
+
+    setSelected(0);
+
+  }, [isRealTime, nbDays, current.idInstallation, refreshKey]);
+  /* Fin temps réel */
+
   // Charge les données
   useEffect(() => {
+    if(isRealTime) return;
+
     const loadApiDataGraph = async () => {
       let dateStart = "";
       let dateEnd = "";
@@ -217,9 +248,9 @@ export default function BarChart({current, onChange} : {current:DashboardChartPo
 
         {/* Droite : nombre de points */}
         <div className="flex items-center gap-2">
-          <label htmlFor="nbDot">Points :</label>
-          <input id="nbDot" type="number" min="1" value={nbDot} className="w-20 rounded border px-2 py-1" onChange={(e) => setNbDot(Number(e.target.value))} />
-          <button className="rounded border px-3 py-1" onClick={() => setRefreshKey(key => key + 1)}>Actualiser</button>
+          <label htmlFor="refresh-point" className="text-xs text-gray-500 whitespace-nowrap">Points :</label>
+          <input id="refresh-point" className="dashboard-row-input" type="number" min={2} value={nbDot} onChange={(e) => setNbDot(Number(e.target.value))} />
+          <button className="dashboard-row-input cursor-pointer" onClick={() => setRefreshKey(key => key + 1)}>Actualiser</button>
         </div>
       </div>
 

@@ -12,7 +12,7 @@ function getErrorMessage(error: unknown): string {
     return error instanceof Error ? error.message : 'Une erreur inattendue est survenue.';
 }
 
-function useOptionList(endpoint: string) {
+function useOptionList(endpoint: string, includeRealTime = false) {
     const [options, setOptions] = useState<DashboardOption[]>([]);
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -22,8 +22,9 @@ function useOptionList(endpoint: string) {
         getDashboardOptions(endpoint)
             .then((data) => {
                 if (ignore) return;
-                setOptions(data);
-                setSelectedId(data[0]?.id ?? null);
+                const list = includeRealTime ? [{id: -1, name: "Temps réel"}, ...data] : data;
+                setOptions(list);
+                setSelectedId(list[0]?.id ?? null);
             })
             .catch((error) => console.error(`Impossible de charger les options (${endpoint}).`, error));
 
@@ -41,7 +42,7 @@ function useOptionList(endpoint: string) {
 
 export function useDashboardFilters() {
     const installations = useOptionList(API_ENDPOINTS.INSTALLATIONS);
-    const scenarios = useOptionList(API_ENDPOINTS.SCENARIOS);
+    const scenarios = useOptionList(API_ENDPOINTS.SCENARIOS, true);
     const [serverLoad, setServerLoad] = useState(INITIAL_SERVER_LOAD);
     const [coordinates, setCoordinates] = useState(INITIAL_COORDINATES);
     const [preferencesLoaded, setPreferencesLoaded] = useState(false);
