@@ -96,6 +96,7 @@ public class PanelTypeService {
         panelType.setName(request.name());
         panelType.setPower(request.power());
         panelType.setTemperatureCoefficient(request.temperatureCoefficient());
+        panelType.setArea(request.area());
     }
 
     private PanelTypeResponse toPanelTypeResponse(PanelType panelType) {
@@ -106,7 +107,8 @@ public class PanelTypeService {
                 ownerId,
                 panelType.getName(),
                 panelType.getPower(),
-                panelType.getTemperatureCoefficient()
+                panelType.getTemperatureCoefficient(),
+                panelType.getArea()
         );
     }
 }

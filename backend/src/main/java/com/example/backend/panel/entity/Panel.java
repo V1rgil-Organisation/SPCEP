@@ -4,7 +4,6 @@ import com.example.backend.installation.entity.Installation;
 import com.example.backend.paneltype.entity.PanelType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -27,18 +26,11 @@ public class Panel {
     @JoinColumn(name = "type_id", nullable = false)
     private PanelType type;
 
-    @NotNull
-    @Column(name = "angle", nullable = false)
+    @Column(name = "angle")
     private Float angle;
 
-    @NotNull
-    @Column(name = "area", nullable = false)
-    private Float area;
-
-    @NotNull
-    @ColumnDefault("1")
-    @Column(name = "operational", nullable = false)
-    private Boolean operational = false;
+    @Column(name = "operational")
+    private Boolean operational;
 
     public Integer getId() {
         return id;
@@ -70,14 +62,6 @@ public class Panel {
 
     public void setAngle(Float angle) {
         this.angle = angle;
-    }
-
-    public Float getArea() {
-        return area;
-    }
-
-    public void setArea(Float area) {
-        this.area = area;
     }
 
     public Boolean getOperational() {

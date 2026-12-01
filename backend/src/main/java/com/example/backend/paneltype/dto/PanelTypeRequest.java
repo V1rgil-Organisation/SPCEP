@@ -16,7 +16,10 @@ public record PanelTypeRequest(
         Float power,
 
         @NotNull
-        Float temperatureCoefficient
+        Float temperatureCoefficient,
 
+        @NotNull
+        @Positive
+        Float area
 ) {
 }

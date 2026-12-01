@@ -47,13 +47,20 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
         }
     }, [isAddingPeriod]);
 
+    const handleChange = (periodId: number, field: keyof PeriodFormData, value: number) => {
+        if (periodId === -1) {
+            setNewPeriod(current => ({ ...current, [field]: value }));
+        } else {
+            onPeriodChange(periodId, field, value);
+        }
+    };
 
     return (
         <>
             {loading && <p className="mt-6 text-white/70">Chargement des météos</p>}
             {error && <p role="alert" className="mt-6 text-red-300">{error}</p>}
 
-            {periods && periods.length > 0 ? (
+            {(periods && periods.length > 0) || isAddingPeriod ? (
                 displayedPeriods.map((period, index) => {
                     const isNew = period.id === -1;
                     const totalWeatherWeight = period.weatherApplications.reduce(
@@ -97,7 +104,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         <button
                                             type="button"
                                             onClick={() => onMovePeriod(period.id, 'down')}
-                                            disabled={index === periods.length - 1}
+                                            disabled={index === (periods?.length ?? 0) - 1}
                                             className="scenario-period-button"
                                             title="Déplacer vers le bas"
                                         >
@@ -117,14 +124,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.weeks}
-                                        onChange={(event) => {
-                                            const value = Number(event.target.value);
-                                            if (isNew) {
-                                                setNewPeriod(current => ({ ...current, weeks: value }));
-                                            } else {
-                                                onPeriodChange(period.id, "weeks", value);
-                                            }
-                                        }}
+                                        onChange={(event) => handleChange(period.id, "weeks", Number(event.target.value))}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -140,14 +140,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.days}
-                                        onChange={(event) => {
-                                            const value = Number(event.target.value);
-                                            if (isNew) {
-                                                setNewPeriod(current => ({ ...current, days: value }));
-                                            } else {
-                                                onPeriodChange(period.id, "days", value);
-                                            }
-                                        }}
+                                        onChange={(event) => handleChange(period.id, "days", Number(event.target.value))}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -163,14 +156,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         type="number"
                                         min={0}
                                         value={period.hours}
-                                        onChange={(event) => {
-                                            const value = Number(event.target.value);
-                                            if (isNew) {
-                                                setNewPeriod(current => ({ ...current, hours: value }));
-                                            } else {
-                                                onPeriodChange(period.id, "hours", value);
-                                            }
-                                        }}
+                                        onChange={(event) => handleChange(period.id, "hours", Number(event.target.value))}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -186,14 +172,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         name={`temperature-${period.id}`}
                                         type="number"
                                         value={period.temperature}
-                                        onChange={(event) => {
-                                            const value = Number(event.target.value);
-                                            if (isNew) {
-                                                setNewPeriod(current => ({ ...current, temperature: value }));
-                                            } else {
-                                                onPeriodChange(period.id, "temperature", value);
-                                            }
-                                        }}
+                                        onChange={(event) => handleChange(period.id, "temperature", Number(event.target.value))}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -209,14 +188,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         name={`nbconnections-${period.id}`}
                                         type="number"
                                         value={period.nbConnections}
-                                        onChange={(event) => {
-                                            const value = Number(event.target.value);
-                                            if (isNew) {
-                                                setNewPeriod(current => ({ ...current, nbConnections: value }));
-                                            } else {
-                                                onPeriodChange(period.id, "nbConnections", value);
-                                            }
-                                        }}
+                                        onChange={(event) => handleChange(period.id, "nbConnections", Number(event.target.value))}
                                         className="scenario-field-input"
                                         readOnly={userId == null}
                                     />
@@ -250,7 +222,7 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                                         );
 
                                                         if (weatherWeight > 0) {
-                                                            weatherApplications.push({weather, weatherWeight});
+                                                            weatherApplications.push({ weather, weatherWeight });
                                                         }
 
                                                         return {

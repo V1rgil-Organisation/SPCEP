@@ -32,6 +32,10 @@ public class PanelType {
     @Column(name = "temperature_coefficient", nullable = false)
     private Float temperatureCoefficient;
 
+    @NotNull
+    @Column(name = "area", nullable = false)
+    private Float area;
+
     @OneToMany(mappedBy = "type")
     private Set<Panel> panels = new LinkedHashSet<>();
     @ManyToOne(fetch = FetchType.LAZY)
@@ -69,6 +73,14 @@ public class PanelType {
 
     public void setTemperatureCoefficient(Float temperatureCoefficient) {
         this.temperatureCoefficient = temperatureCoefficient;
+    }
+
+    public Float getArea() {
+        return area;
+    }
+
+    public void setArea(Float area) {
+        this.area = area;
     }
 
     public Set<Panel> getPanels() {

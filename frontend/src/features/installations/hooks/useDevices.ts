@@ -1,17 +1,18 @@
-import {useCallback} from "react";
+import {useCallback, useState} from "react";
 import {useAsyncData} from "../../../shared/hooks/useAsyncData.ts";
 import {getDeviceTypes, getInstallationDevices} from "../services/device.service";
 
 export function useInstallationDevices(installationId: number) {
-    const fetchDevices = useCallback(
-        () => getInstallationDevices(installationId),
-        [installationId]
-    );
-
-    return useAsyncData(
+    const [refreshKey, setRefreshKey] = useState(0);
+    const fetchDevices = useCallback(() => getInstallationDevices(installationId), [installationId]);
+    const state = useAsyncData(
         fetchDevices,
-        "Impossible de récupérer les panneaux et batteries de l'installation."
+        "Impossible de récupérer les panneaux et batteries de l'installation.",
+        refreshKey
     );
+    const refresh = useCallback(() => setRefreshKey((key) => key + 1), []);
+
+    return {...state, refresh};
 }
 
 export function useDeviceTypes() {

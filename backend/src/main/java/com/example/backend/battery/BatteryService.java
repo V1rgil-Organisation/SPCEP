@@ -99,15 +99,14 @@ public class BatteryService {
 
     private void copyRequestToBattery(BatteryRequest request, Battery battery, String username) {
         battery.setType(findAccessibleBatteryTypeOrThrow(request.typeId(), username));
-        battery.setOperational(request.operational());
+        battery.setOperational(null);
     }
 
     private BatteryResponse toBatteryResponse(Battery battery) {
         return new BatteryResponse(
                 battery.getId(),
                 battery.getInstallation().getId(),
-                battery.getType().getId(),
-                battery.getOperational()
+                battery.getType().getId()
         );
     }
 }

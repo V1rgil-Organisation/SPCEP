@@ -6,6 +6,8 @@ export interface Scenario {
     userId: number | null;
 }
 
+export type NewScenario = Omit<Scenario, 'id' | 'userId'>
+
 export interface Period {
     id: number;
     scenarioId: number;
