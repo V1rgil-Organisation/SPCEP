@@ -6,9 +6,10 @@ import "./InstallationDetails.css";
 
 interface InstallationDetailsProps {
     installationId: number;
+    editable: boolean;
 }
 
-export default function InstallationDetails({installationId}: InstallationDetailsProps) {
+export default function InstallationDetails({installationId, editable}: InstallationDetailsProps) {
     const devices = useInstallationDevices(installationId);
     const types = useDeviceTypes();
 
@@ -41,6 +42,8 @@ export default function InstallationDetails({installationId}: InstallationDetail
 
             <DevicesList
                 installationId={installationId}
+                editable={editable}
+                onDevicesChanged={devices.refresh}
                 panels={panels}
                 batteries={batteries}
                 panelsTypes={panelTypes}

@@ -26,7 +26,10 @@ export default function InstallationsPage() {
                     />
 
                     {selectedInstallation && (
-                        <InstallationDetails installationId={selectedInstallation.id}/>
+                        <InstallationDetails
+                            installationId={selectedInstallation.id}
+                            editable={selectedInstallation.userId !== null}
+                        />
                     )}
                 </>
             )}
