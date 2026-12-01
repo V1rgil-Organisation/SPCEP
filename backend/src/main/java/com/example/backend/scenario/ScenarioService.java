@@ -195,59 +195,179 @@ public class ScenarioService {
         return fCloud / weight;
     }
 
-    public double getPowerFromPanel(double irradiance, double temperature, PanelType panelType, Period period) {
-        double tempcell = temperature + (NOCT - 20) / 800 * irradiance;
-        double Wctemp = panelType.getPower() * (1 + panelType.getTemperatureCoefficient() * (tempcell - 25));
+    public double getPowerFromPanel(
+            double irradiance,
+            double temperature,
+            PanelType panelType,
+            Period period) {
 
-        return (irradiance * fCloud(period)) / 1000 * Wctemp;
+        return getPowerFromPanel(
+                irradiance, temperature, panelType, fCloud(period));
+    }
+
+    private double getPowerFromPanel(
+            double irradiance,
+            double temperature,
+            PanelType panelType,
+            double cloudFactor) {
+
+        double cellTemperature = temperature + (NOCT - 20) / 800 * irradiance;
+
+        double correctedPower = panelType.getPower()
+                * (1 + panelType.getTemperatureCoefficient() * (cellTemperature - 25));
+
+        return irradiance * cloudFactor / 1000 * correctedPower;
     }
 
     private String getDominantWeatherName(Period period) {
         return period.getWeatherApplications().stream()
-                .max(Comparator.comparingInt(
-                        WeatherApplication::getWeatherWeight))
-                .map(application -> application.getWeather().getName())
+                .filter(wa -> wa.getWeather() != null
+                        && wa.getWeather().getName() != null)
+                .sorted(Comparator.comparingInt(
+                                WeatherApplication::getWeatherWeight).reversed()
+                                .thenComparing(
+                                        wa -> wa.getWeather().getName(),
+                                        String.CASE_INSENSITIVE_ORDER))
+                .map(wa -> wa.getWeather().getName())
+                .findFirst()
                 .orElse("inconnu");
     }
 
-    public ScenarioSimuResponse computeScenario(ScenarioSimuRequest request, String username) {
-        Scenario scenario = findOwnedScenarioOrThrow(request.idScenario(), username);
+    private void chargeBatteries(
+            List<BatteryType> batteryTypes,
+            double[] levels,
+            double energy) {
+
+        final double EPS = 1e-9;
+        int n = batteryTypes.size();
+
+        if (n == 0 || energy <= EPS)
+            return;
+
+        double[] input = new double[n];
+        double[] room = new double[n];
+        List<Integer> order = new ArrayList<>();
+
+        double totalRoom = 0;
+        double totalInput = 0;
+
+        for (int i = 0; i < n; i++) {
+            BatteryType bt = batteryTypes.get(i);
+
+            input[i] = Math.max(0, bt.getMaxPowerInput());
+            room[i] = Math.min(
+                    Math.max(0, bt.getCapacity() - levels[i]),
+                    input[i]);
+
+            if (room[i] > EPS && input[i] > EPS) {
+                order.add(i);
+                totalRoom += room[i];
+                totalInput += input[i];
+            }
+        }
+
+        double remaining = Math.min(energy, totalRoom);
+
+        if (remaining <= EPS)
+            return;
+
+        // Les batteries qui saturent le plus rapidement passent en premier.
+        order.sort(Comparator.comparingDouble(i -> room[i] / input[i]));
+
+        for (int pos = 0; pos < order.size(); pos++) {
+            int i = order.get(pos);
+
+            double share = remaining * input[i] / totalInput;
+
+            if (share > room[i] + EPS) {
+                levels[i] += room[i];
+                remaining -= room[i];
+                totalInput -= input[i];
+                continue;
+            }
+
+            // Répartition finale proportionnelle.
+            double ratio = remaining / totalInput;
+            for (int j = pos; j < order.size(); j++) {
+                int index = order.get(j);
+                levels[index] += Math.min(room[index], ratio * input[index]);
+            }
+            break;
+        }
+    }
+
+    private double dischargeBatteries(
+            double[] efficiencies,
+            double[] levels,
+            double requestedOutput) {
+
+        double remaining = requestedOutput;
+        double delivered = 0.0;
+
+        for (int i = 0; i < levels.length && remaining > 1e-9; i++) {
+
+            double efficiency = efficiencies[i];
+
+            if (efficiency <= 0 || levels[i] <= 0)
+                continue;
+
+            double energyTaken = Math.min(
+                    levels[i],
+                    remaining / efficiency);
+
+            levels[i] -= energyTaken;
+
+            double output = energyTaken * efficiency;
+
+            delivered += output;
+            remaining -= output;
+        }
+
+        return delivered;
+    }
+
+    public ScenarioSimuResponse computeScenario(
+            ScenarioSimuRequest request,
+            String username) {
+
+        Scenario scenario = findAccessibleScenarioOrThrow(request.idScenario(), username);
+
         double latitude = getLatitudeOfUser(username).doubleValue();
 
+        // Périodes
         List<Period> periods = scenario.getPeriods().stream()
                 .sorted(Comparator.comparing(Period::getDateEnd))
                 .toList();
+
         if (periods.isEmpty()) {
             throw new IllegalArgumentException("Le scénario ne contient aucune période.");
         }
-        Instant scenarioEnd = periods.get(periods.size() - 1).getDateEnd();
+
         Instant simulationStart = scenario.getDateStart();
+        Instant scenarioEnd = periods.get(periods.size() - 1).getDateEnd();
 
-        Instant requestedStart = request.dateStart() != null ? request.dateStart() : simulationStart;
-        Instant requestedEnd = request.dateEnd() != null ? request.dateEnd() : scenarioEnd;
-        if (requestedEnd.isAfter(scenarioEnd)) {
-            throw new IllegalArgumentException(
-                    "La date de fin demandée dépasse la dernière période du scénario.");
+        Instant requestedStart = request.dateStart() != null
+                ? request.dateStart()
+                : simulationStart;
+
+        Instant requestedEnd = request.dateEnd() != null
+                ? request.dateEnd()
+                : scenarioEnd;
+
+        if (requestedStart.isBefore(simulationStart)
+                || requestedEnd.isAfter(scenarioEnd)
+                || requestedEnd.isBefore(requestedStart)) {
+            throw new IllegalArgumentException("Intervalle de dates invalide.");
         }
 
-        if (requestedStart.isBefore(simulationStart)) {
-            throw new IllegalArgumentException(
-                    "La date de début demandée ne peut pas être antérieure au début du scénario.");
-        }
-
-        if (requestedEnd.isBefore(requestedStart)) {
-            throw new IllegalArgumentException(
-                    "La date de fin doit être postérieure à la date de début.");
-        }
-
-        // la date de début doit correspondre à un pas horaire.
         Duration offset = Duration.between(simulationStart, requestedStart);
+
         if (offset.getNano() != 0 || offset.getSeconds() % 3600 != 0) {
             throw new IllegalArgumentException(
-                    "La date de début doit être alignée sur un pas horaire du scénario.");
+                    "La date de début doit être alignée sur un pas horaire.");
         }
 
-        // Récup matériel
+        // Matériel fonctionnel
         List<PanelType> panelTypes = panelRepository
                 .findByInstallation_Id(request.idInstallation())
                 .stream()
@@ -258,40 +378,61 @@ public class ScenarioService {
                 .findByInstallation_Id(request.idInstallation())
                 .stream()
                 .map(Battery::getType)
+                .sorted(Comparator.comparingDouble(BatteryType::getEfficiency).reversed())
                 .toList();
+
         double batteryCapacity = batteryTypes.stream()
                 .mapToDouble(BatteryType::getCapacity)
                 .sum();
-        double totalMaxInputPower = batteryTypes.stream()
-                .mapToDouble(BatteryType::getMaxPowerInput)
-                .sum();
 
+        // Rendements convertis une seule fois
+        double[] efficiencies = batteryTypes.stream()
+                .mapToDouble(BatteryType::getEfficiency)
+                .toArray();
+
+        for (double efficiency : efficiencies) {
+            if (!Double.isFinite(efficiency) || efficiency < 0 || efficiency > 1) {
+                throw new IllegalArgumentException(
+                        "Le rendement doit être compris entre 0 et 1.");
+            }
+        }
+
+        // Niveau individuel des batteries
+        double[] batteryLevels = new double[batteryTypes.size()];
+
+        // Résultats
         List<Instant> dates = new ArrayList<>();
         List<String> events = new ArrayList<>();
         List<Float> panelsPower = new ArrayList<>();
         List<Float> batteriesPower = new ArrayList<>();
         List<Float> serverConsumptions = new ArrayList<>();
+        List<Float> serverConsumptionsWanted = new ArrayList<>();
 
-        Instant dateNow = simulationStart;
-
-        double batteryLevel = 0.0;
-        int periodIndex = 0;
-        Period currentPeriod = periods.get(periodIndex);
-        String currentWeatherName = getDominantWeatherName(currentPeriod);
-
+        // Paramètres
         double baseConsumption = request.serverBaseConsumption();
         double consumptionPerPerson = request.consumptionPerPerson();
+
+        // État de la simulation
+        Instant dateNow = simulationStart;
+
+        int periodIndex = 0;
+        Period currentPeriod = periods.get(periodIndex);
+
+        String weatherName = getDominantWeatherName(currentPeriod);
+        double cloudFactor = fCloud(currentPeriod);
 
         // Simulation horaire
         while (!dateNow.isAfter(requestedEnd)) {
 
-            // Passage à la période suivante si nécessaire
-            while (periodIndex < periods.size() - 1
+            // Changement de période
+            if (periodIndex < periods.size() - 1
                     && dateNow.isAfter(currentPeriod.getDateEnd())) {
 
-                periodIndex++;
-                currentPeriod = periods.get(periodIndex);
-                currentWeatherName = getDominantWeatherName(currentPeriod);
+                currentPeriod = periods.get(++periodIndex);
+
+                weatherName = getDominantWeatherName(currentPeriod);
+                System.out.println(weatherName);
+                cloudFactor = fCloud(currentPeriod);
             }
 
             if (dateNow.isAfter(currentPeriod.getDateEnd())) {
@@ -299,103 +440,159 @@ public class ScenarioService {
                         "Aucune période ne couvre la date : " + dateNow);
             }
 
+            // Irradiance solaire
             var utcDate = dateNow.atZone(ZoneOffset.UTC);
-            int day = utcDate.getDayOfYear() - 1;
-            double hour = utcDate.getHour();
-            double irradiance = calculerGHI(day, hour, latitude);
 
-            double panelPower = 0.0;
-            for (PanelType panelType : panelTypes) {
+            double irradiance = calculerGHI(
+                    utcDate.getDayOfYear() - 1,
+                    utcDate.getHour(),
+                    latitude);
+
+            // Production photovoltaïque
+            double panelPower = 0;
+
+            for (PanelType type : panelTypes) {
                 panelPower += getPowerFromPanel(
                         irradiance,
                         currentPeriod.getTemperature(),
-                        panelType,
-                        currentPeriod);
+                        type,
+                        cloudFactor);
             }
 
-            double energyToAdd = Math.min(panelPower, totalMaxInputPower);
-            double availableEnergy = batteryLevel + energyToAdd;
-            double requestedConsumption = baseConsumption
-                    + consumptionPerPerson * currentPeriod.getNbConnections();
-            double actualConsumption = Math.min(
-                    requestedConsumption,
-                    availableEnergy);
+            double solarEnergy = Math.max(0, panelPower);
 
-            batteryLevel = availableEnergy - actualConsumption;
-            batteryLevel = Math.max(0.0, batteryLevel);
-            batteryLevel = Math.min(batteryLevel, batteryCapacity);
+            // Consommation demandée
+            double requestedConsumption = Math.max(
+                    0,
+                    baseConsumption
+                            + consumptionPerPerson * currentPeriod.getNbConnections());
 
+            // Utilisation directe du solaire
+            double solarUsed = Math.min(requestedConsumption, solarEnergy);
+
+            // Chargement avec le surplus
+            chargeBatteries(
+                    batteryTypes,
+                    batteryLevels,
+                    solarEnergy - solarUsed);
+
+            // Déchargement pour compléter l'énergie manquante
+            double batteryDelivered = dischargeBatteries(
+                    efficiencies,
+                    batteryLevels,
+                    requestedConsumption - solarUsed);
+
+            double actualConsumption = solarUsed + batteryDelivered;
+
+            // Pourcentage global de charge
+            double batteryLevel = 0;
+
+            for (double level : batteryLevels) {
+                batteryLevel += level;
+            }
+
+            double batteryPercentage = batteryCapacity > 0
+                    ? 100.0 * batteryLevel / batteryCapacity
+                    : 0.0;
+
+            // Enregistrement à partir de la date demandée
             if (!dateNow.isBefore(requestedStart)) {
+
                 dates.add(dateNow);
-                events.add(irradiance <= 10 ? "nuit" : currentWeatherName);
+
+                events.add(irradiance <= 10 ? "nuit" : weatherName);
 
                 panelsPower.add((float) panelPower);
-                batteriesPower.add((float) batteryLevel);
+                batteriesPower.add((float) batteryPercentage);
                 serverConsumptions.add((float) actualConsumption);
+                serverConsumptionsWanted.add((float) requestedConsumption);
             }
 
             dateNow = dateNow.plusSeconds(3600);
         }
 
-        for (int i = 0; i < batteriesPower.size(); i++) {
-            batteriesPower.set(i, (float) (batteriesPower.get(i) / batteryCapacity * 100));
-        }
-
-        return avgResult(request.nbDot(),
+        return avgResult(
+                request.nbDot(),
                 dates,
                 events,
                 panelsPower,
                 batteriesPower,
-                serverConsumptions);
-
+                serverConsumptions,
+                serverConsumptionsWanted);
     }
 
-    private ScenarioSimuResponse avgResult(int dotWanted, List<Instant> dates,
-            List<String> events, List<Float> panelsPower,
-            List<Float> batteriesPower, List<Float> serverConsumptions) {
+    private ScenarioSimuResponse avgResult(
+            int dotWanted,
+            List<Instant> dates,
+            List<String> events,
+            List<Float> panelsPower,
+            List<Float> batteriesPower,
+            List<Float> serverConsumptions,
+            List<Float> serverConsumptionsWanted) {
 
-        List<Instant> datesAvg = new ArrayList<>();
-        List<String> eventsAvg = new ArrayList<>();
-        List<Float> panelsPowerAvg = new ArrayList<>();
-        List<Float> batteriesPowerAvg = new ArrayList<>();
-        List<Float> serverConsumptionsAvg = new ArrayList<>();
+        if (dotWanted <= 0) {
+            throw new IllegalArgumentException("nbDot doit être positif.");
+        }
 
-        int nbPoints = dates.size();
-        int nbDots = Math.min(dotWanted, nbPoints);
+        int n = dates.size();
+        int dots = Math.min(dotWanted, n);
 
-        for (int dot = 0; dot < nbDots; dot++) {
-            int startIndex = dot * nbPoints / nbDots;
-            int endIndex = (dot + 1) * nbPoints / nbDots;
+        List<Instant> datesAvg = new ArrayList<>(dots);
+        List<String> eventsAvg = new ArrayList<>(dots);
+        List<Float> panelsAvg = new ArrayList<>(dots);
+        List<Float> batteriesAvg = new ArrayList<>(dots);
+        List<Float> consumptionsAvg = new ArrayList<>(dots);
+        List<Float> consumptionsWantedAvg = new ArrayList<>(dots);
 
-            int middleIndex = startIndex + (endIndex - startIndex) / 2;
+        int start = 0;
 
-            datesAvg.add(dates.get(middleIndex));
+        for (int dot = 0; dot < dots; dot++) {
+
+            // Indice représentatif régulièrement espacé
+            int target = dots == 1
+                    ? (n - 1) / 2
+                    : (int) Math.round((double) dot * (n - 1) / (dots - 1));
+
+            // Fin du groupe : milieu entre deux points représentatifs
+            int end = dot == dots - 1
+                    ? n
+                    : (target + (int) Math.round(
+                            (double) (dot + 1) * (n - 1) / (dots - 1)) + 1) / 2;
+
+            datesAvg.add(dates.get(target));
+
             eventsAvg.add(
-                    getNearestNonNightEvent(events, middleIndex, startIndex, endIndex));
+                    getNearestNonNightEvent(events, target, start, end));
 
-            // Calcul des moyennes
             double panelSum = 0;
             double batterySum = 0;
             double consumptionSum = 0;
+            double consumptionsWantedSum = 0;
 
-            for (int i = startIndex; i < endIndex; i++) {
+            for (int i = start; i < end; i++) {
                 panelSum += panelsPower.get(i);
                 batterySum += batteriesPower.get(i);
                 consumptionSum += serverConsumptions.get(i);
+                consumptionsWantedSum += serverConsumptionsWanted.get(i);
             }
 
-            int groupSize = endIndex - startIndex;
+            int size = end - start;
 
-            panelsPowerAvg.add((float) (panelSum / groupSize));
-            batteriesPowerAvg.add((float) (batterySum / groupSize));
-            serverConsumptionsAvg.add((float) (consumptionSum / groupSize));
+            panelsAvg.add((float) (panelSum / size));
+            batteriesAvg.add((float) (batterySum / size));
+            consumptionsAvg.add((float) (consumptionSum / size));
+            consumptionsWantedAvg.add((float) (consumptionsWantedSum / size));
+
+            start = end;
         }
+
         return new ScenarioSimuResponse(
                 datesAvg,
                 eventsAvg,
-                panelsPowerAvg,
-                batteriesPowerAvg,
-                serverConsumptionsAvg);
+                panelsAvg,
+                batteriesAvg,
+                consumptionsAvg,
+                consumptionsWantedAvg);
     }
 
     private String getNearestNonNightEvent(

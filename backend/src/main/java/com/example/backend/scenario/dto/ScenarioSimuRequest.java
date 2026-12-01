@@ -21,11 +21,11 @@ public record ScenarioSimuRequest(
 
     @PositiveOrZero
     @NotNull
-    int serverBaseConsumption,
+    double serverBaseConsumption,
 
     @PositiveOrZero
     @NotNull
-    int consumptionPerPerson,
+    double consumptionPerPerson,
 
     @Positive
     @NotNull
