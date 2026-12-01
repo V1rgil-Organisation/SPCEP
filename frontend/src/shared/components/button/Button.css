@@ -25,3 +25,25 @@
     opacity: .5;
     cursor: not-allowed;
 }
+
+.button-delete {
+    color: #e11d48;
+    border: 1px solid #e11d48;
+    box-shadow: none;
+}
+
+.button-delete:hover:not(:disabled) {
+    background: #e11d48;
+    color: #fee2e2;
+    border-color: #e11d48;
+    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.2);
+}
+
+.button-delete:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.button-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

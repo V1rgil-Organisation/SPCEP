@@ -110,6 +110,13 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         >
                                             ↓
                                         </button>
+
+                                        <Button
+                                            variant="delete"
+                                            onClick={() => onDeletePeriod(period.id)}
+                                        >
+                                            Supprimer
+                                        </Button>
                                     </div>
                                 )}
                             </div>
