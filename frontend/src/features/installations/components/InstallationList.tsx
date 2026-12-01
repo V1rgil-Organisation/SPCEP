@@ -3,6 +3,7 @@ import type { Installation, NewInstallation } from "../types/installation.types.
 import "./InstallationList.css";
 import InstallationFormFields from "./InstallationFormField.tsx";
 import Button from "@/shared/components/button/Button.tsx";
+import ButtonsActions from "@/shared/components/button/ButtonsActions.tsx";
 
 interface InstallationsListProps {
     installations: Installation[];
@@ -105,32 +106,11 @@ export default function InstallationsList({
                                                 }}
                                             />
 
-                                            <div className="device-row-quantity-actions">
-                                                <button
-                                                    type="submit"
-                                                    form={formId}
-                                                    className="device-row-quantity-icon device-row-save-action"
-                                                    title="Enregistrer"
-                                                    aria-label="Enregistrer l'installation"
-                                                >
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                                        <path d="M0 0h24v24H0z" fill="none" />
-                                                        <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m4 12 6 6L20 6" />
-                                                    </svg>
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="device-row-quantity-icon device-row-cancel-action"
-                                                    title="Annuler"
-                                                    aria-label="Annuler la modification"
-                                                    onClick={() => setEditingInstallationId(null)}
-                                                >
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                                        <path d="M0 0h24v24H0z" fill="none" />
-                                                        <path fill="none" stroke="currentColor" strokeLinecap="square" strokeWidth="2" d="M5.75 7H14a6 6 0 0 1 0 12H6.5M8 10.5 4.5 7 8 3.5" />
-                                                    </svg>
-                                                </button>
-                                            </div>
+                                            <ButtonsActions
+                                                formId={formId}
+                                                onCancel={() => setEditingInstallationId(null)}
+                                                saveLabel="Enregistrer l'installation"
+                                            />
                                         </div>
                                     </td>
                                 </tr>
@@ -206,32 +186,11 @@ export default function InstallationsList({
                                     onSubmit={handleSubmit}
                                 />
 
-                                <div className="device-row-quantity-actions">
-                                    <button
-                                        type="submit"
-                                        form="newInstallationForm"
-                                        className="device-row-quantity-icon device-row-save-action"
-                                        title="Enregistrer"
-                                        aria-label="Enregistrer l'installation"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m4 12 6 6L20 6" />
-                                        </svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="device-row-quantity-icon device-row-cancel-action"
-                                        title="Annuler"
-                                        aria-label="Annuler la modification"
-                                        onClick={onCancelCreation}
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path fill="none" stroke="currentColor" strokeLinecap="square" strokeWidth="2" d="M5.75 7H14a6 6 0 0 1 0 12H6.5M8 10.5 4.5 7 8 3.5" />
-                                        </svg>
-                                    </button>
-                                </div>
+                                <ButtonsActions
+                                    formId="newInstallationForm"
+                                    onCancel={onCancelCreation}
+                                    saveLabel="Enregistrer l'installation"
+                                />
                             </td>
                         </tr>
                     )}

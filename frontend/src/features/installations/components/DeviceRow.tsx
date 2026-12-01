@@ -1,7 +1,8 @@
-import {useState, type FormEvent} from "react";
-import type {Battery, BatteryType, Panel, PanelType} from "../types/device.types";
-import {setDeviceQuantity} from "../services/device.service";
+import { useState, type FormEvent } from "react";
+import type { Battery, BatteryType, Panel, PanelType } from "../types/device.types";
+import { setDeviceQuantity } from "../services/device.service";
 import "./DeviceRow.css";
+import ButtonsActions from "@/shared/components/button/ButtonsActions";
 
 type DeviceRowProps = {
     installationId: number;
@@ -15,15 +16,15 @@ type DeviceRowProps = {
 };
 
 export default function DeviceRow({
-                                      installationId,
-                                      editable,
-                                      onDevicesChanged,
-                                      panels,
-                                      batteries,
-                                      device,
-                                      isPanel,
-                                      visibility
-                                  }: DeviceRowProps) {
+    installationId,
+    editable,
+    onDevicesChanged,
+    panels,
+    batteries,
+    device,
+    isPanel,
+    visibility
+}: DeviceRowProps) {
     const [editing, setEditing] = useState(false);
     const [newQuantity, setNewQuantity] = useState(0);
     const [saving, setSaving] = useState(false);
@@ -89,38 +90,17 @@ export default function DeviceRow({
             </td>
             <td className="device-row-cell device-row-actions-cell">
                 {editing && editable ? (
-                    <div className="device-row-quantity-actions">
-                        <button
-                            type="submit"
-                            form={quantityFormId}
-                            className="device-row-quantity-icon device-row-save-action"
-                            title="Enregistrer"
-                            aria-label="Enregistrer la quantité"
-                            disabled={saving}
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M0 0h24v24H0z" fill="none"/>
-                                <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m4 12 6 6L20 6"/>
-                            </svg>
-                        </button>
-                        <button
-                            type="button"
-                            className="device-row-quantity-icon device-row-cancel-action"
-                            title="Annuler"
-                            aria-label="Annuler la modification"
-                            disabled={saving}
-                            onClick={() => {
-                                setEditing(false);
-                                setError(null);
-                            }}
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M0 0h24v24H0z" fill="none"/>
-                                <path fill="none" stroke="currentColor" strokeLinecap="square" strokeWidth="2" d="M5.75 7H14a6 6 0 0 1 0 12H6.5M8 10.5 4.5 7 8 3.5"/>
-                            </svg>
-                        </button>
-                        {error && <span role="alert">{error}</span>}
-                    </div>
+                    <ButtonsActions
+                        formId={quantityFormId}
+                        onCancel={() => {
+                            setEditing(false);
+                            setError(null);
+                        }}
+                        disabled={saving}
+                        error={error}
+                        saveLabel="Enregistrer la quantité"
+                    />
+
                 ) : (
                     <button
                         className="device-row-action device-row-edit-action"
@@ -136,7 +116,7 @@ export default function DeviceRow({
                             height="20"
                             fill="currentColor">
                             <path
-                                d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z"/>
+                                d="M14.846 1.403l3.752 3.753.625-.626A2.653 2.653 0 0015.471.778l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z" />
                         </svg>
                     </button>
                 )}
