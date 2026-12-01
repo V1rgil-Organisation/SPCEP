@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ScenarioForm, ScenarioList, useScenarios } from "../features/scenarios";
 import { usePeriods } from "../features/scenarios/hooks/usePeriods.ts";
 import { FeedbackMessageType } from '@/shared/components/feedback-message'
@@ -31,6 +32,8 @@ function ScenariosPage() {
     selectedScenario?.dateStart ?? null,
   );
 
+  const [isAddingScenario, setIsAddingScenario] = useState(false);
+
   return (
     <>
       <h1>Scenarios</h1>
@@ -53,6 +56,9 @@ function ScenariosPage() {
           {selectedScenario && (
             <ScenarioForm
               scenario={selectedScenario}
+              isCreating={isAddingScenario}
+              onStartCreating={() => setIsAddingScenario(true)}
+              onCancelCreating={() => setIsAddingScenario(false)}
               periods={periods}
               isLoading={isLoading || isPeriodsLoading}
               isSaving={isSaving || isPeriodsSaving}
@@ -65,7 +71,10 @@ function ScenariosPage() {
               onPeriodChange={updatePeriod}
               onWeatherChange={updateWeatherApplication}
               onMovePeriod={movePeriod}
-              onAddScenario={addScenario}
+              onAddScenario={async (scenario) => {
+                await addScenario(scenario);
+                setIsAddingScenario(false);
+              }}
               onAddPeriod={addPeriod}
               onSave={async () => {
                 await saveScenario();
