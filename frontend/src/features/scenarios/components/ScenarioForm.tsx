@@ -24,6 +24,7 @@ interface ScenarioFormProps {
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
     onAddScenario: (scenario: NewScenario) => void;
     onAddPeriod: (period: NewPeriod) => Promise<void>;
+    onDeletePeriod: (periodId: number) => Promise<void>; 
     onSave: () => Promise<void>;
 }
 
@@ -43,6 +44,7 @@ export default function ScenarioForm({
     onMovePeriod,
     onAddScenario,
     onAddPeriod,
+    onDeletePeriod,
     onSave
 }: ScenarioFormProps) {
     const [isAddingPeriod, setIsAddingPeriod] = useState(false);
@@ -135,6 +137,7 @@ export default function ScenarioForm({
                             onWeatherChange={onWeatherChange}
                             onMovePeriod={onMovePeriod}
                             isAddingPeriod={isAddingPeriod}
+                            onDeletePeriod={onDeletePeriod}
                             onAddPeriod={async (period) => {
                                 try {
                                     await onAddPeriod(period);
@@ -146,16 +149,19 @@ export default function ScenarioForm({
 
                         {message && <FeedbackMessage message={message} />}
 
-                        {scenario?.userId != null && (
-                            <div className="scenario-form-actions">
-                                <button type="submit" className="scenario-form-submit" disabled={isSaving || isLoading}>
-                                    Enregistrer les paramètres
-                                </button>
-                            </div>
-                        )}
+                        {
+                            scenario?.userId != null && (
+                                <div className="scenario-form-actions">
+                                    <button type="submit" className="scenario-form-submit" disabled={isSaving || isLoading}>
+                                        Enregistrer les paramètres
+                                    </button>
+                                </div>
+                            )
+                        }
                     </>
-                )}
-            </form>
-        </div>
+                )
+                }
+            </form >
+        </div >
     );
 }

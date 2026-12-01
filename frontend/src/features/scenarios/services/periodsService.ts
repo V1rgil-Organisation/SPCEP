@@ -20,6 +20,12 @@ export async function addPeriod(scenarioId : number, period: Omit<Period, 'id'>)
     });
 }
 
+export async function deletePeriod(scenarioId : number, periodId: number): Promise<void> {
+    await apiFetch<void>(API_ENDPOINTS.scenarioPeriod(scenarioId, periodId), {
+        method: 'DELETE'
+    });
+}
+
 export async function savePeriods(scenarioId: number, periods: Period[]): Promise<void> {
     await Promise.all(
         periods.map(period => savePeriod(scenarioId, period))

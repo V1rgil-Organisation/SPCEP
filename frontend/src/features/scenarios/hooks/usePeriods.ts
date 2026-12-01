@@ -1,6 +1,11 @@
 import { useCallback, useState, useEffect } from 'react';
-import { getScenarioPeriods, savePeriods as savePeriodsRequest, addPeriod as addPeriodRequest } from "../services/periodsService.ts"
-import type { NewPeriod, PeriodFormData, Weather } from "../types/scenario.types.ts";
+import {
+    getScenarioPeriods,
+    savePeriods as savePeriodsRequest,
+    addPeriod as addPeriodRequest,
+    deletePeriod as deletePeriodRequest
+} from "../services/periodsService.ts"
+import type { NewPeriod, PeriodFormData } from "../types/scenario.types.ts";
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 import { useWeathers } from './useWeathers.ts';
 
@@ -193,6 +198,20 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         }
     }, [scenarioId, periods, fetchPeriods]);
 
+    const deletePeriod = useCallback(async (periodId: number) => {
+        if (scenarioId === null) return;
+        setMessage(null);
+
+        try {
+            await deletePeriodRequest(scenarioId, periodId);
+            await fetchPeriods();
+        } catch (error) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+        }
+    }, [scenarioId, fetchPeriods]);
 
     const savePeriods = useCallback(async () => {
         if (scenarioId === null || !scenarioDateStart) return;
@@ -241,6 +260,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         updatePeriod,
         movePeriod,
         addPeriod,
+        deletePeriod,
         savePeriods,
     };
 }
