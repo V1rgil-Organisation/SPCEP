@@ -1,15 +1,19 @@
 const COLORS = {
-  Nuit: "#172033",
-  Soleil: "#E9A23B",
-  Nuage: "#64748B",
-  Pluie: "#2563EB"
+    "nuit": "#172033",
+    "Ensoleillé": "#E9A23B",
+    "Nuageux": "#64748B",
+    "Partiellement couvert": "#94A3B8",
+    "Pluvieux": "#2563EB",
+    "Orageux": "#4338CA",
 };
 
 const ICONS = {
-  Nuit: "🌙",
-  Soleil: "☀️",
-  Nuage: "☁️",
-  Pluie: "🌧️"
+  "nuit": "🌙",
+  "Ensoleillé": "☀️",
+  "Nuageux": "☁️",
+  "Partiellement couvert": "⛅",
+  "Pluvieux": "🌧️",
+  "Orageux": "⛈️",
 };
 
 export default function DayWeather({data = [], selected = 0}) {
