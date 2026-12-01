@@ -24,6 +24,7 @@ interface ScenarioFormProps {
     onMovePeriod: (periodId: number, direction: 'up' | 'down') => void;
     onAddScenario: (scenario: NewScenario) => void;
     onAddPeriod: (period: NewPeriod) => Promise<void>;
+    onDeleteScenario: (scenarioId: number) => Promise<void>;
     onSave: () => Promise<void>;
 }
 
@@ -43,6 +44,7 @@ export default function ScenarioForm({
     onMovePeriod,
     onAddScenario,
     onAddPeriod,
+    onDeleteScenario,
     onSave
 }: ScenarioFormProps) {
     const [isAddingPeriod, setIsAddingPeriod] = useState(false);
@@ -115,6 +117,7 @@ export default function ScenarioForm({
                     newScenario={newScenario}
                     isAddingScenario={isCreating}
                     onNewScenarioChange={handleNewScenarioChange}
+                    onDeleteScenario={onDeleteScenario}
                 />
 
                 {!isCreating && (
