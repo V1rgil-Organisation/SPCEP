@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getScenarios, saveScenario as saveScenarioRequest } from '../services/scenario.service';
-import type { Scenario, } from '../types/scenario.types';
+import { getScenarios, saveScenario as saveScenarioRequest, addScenario as addScenarioRequest } from '../services/scenario.service';
+import type { NewScenario, Scenario, } from '../types/scenario.types';
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 
 
@@ -18,6 +18,25 @@ export default function useScenarios() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const [message, setMessage] = useState<FeedbackMessageData | null>(null);
+
+    const fetchScenarios = useCallback(async () => {
+        try {
+            const scenarios = await getScenarios();
+
+            setScenarios(scenarios);
+
+            return scenarios;
+        } catch (error: unknown) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+
+            throw error;
+        } finally {
+            setIsLoading(false);
+        }
+    }, []);
 
     useEffect(() => {
         let isMounted = true;
@@ -82,9 +101,35 @@ export default function useScenarios() {
         [],
     );
 
-    const addScenario = useCallback(() => {
-        // TO DO
-    }, []);
+    const addScenario = useCallback(async (scenario: NewScenario) => {
+        setMessage(null);
+
+        try {
+            const scenarioToAdd = {
+                ...scenario,
+                dateStart: new Date(scenario.dateStart).toISOString(),
+            };
+
+            const createdScenario = await addScenarioRequest(scenarioToAdd);
+            const updatedScenarios = await fetchScenarios();
+            const newSelectedScenario = updatedScenarios.find(s => s.id === createdScenario.id);
+
+            if (newSelectedScenario) {
+                setSelectedScenario(newSelectedScenario);
+            }
+
+            setMessage({
+                text: 'Scénario ajouté avec succès.',
+                type: FeedbackMessageType.SUCCESS,
+            });
+        } catch (error) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+        }
+    }, [fetchScenarios, selectScenario]);
+
 
     const saveScenario = useCallback(async () => {
         if (!selectedScenario) return;
