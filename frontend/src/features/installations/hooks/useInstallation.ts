@@ -1,11 +1,118 @@
-import {useAsyncData} from "../../../shared/hooks/useAsyncData.ts";
-import {getInstallations} from "../services/installation.service";
+import { useCallback, useEffect, useState } from 'react';
+import { getInstallations, addInstallation as addInstallationRequest, } from '../services/installation.service';
+import type { NewInstallation, Installation, } from '../types/installation.types';
+import { type FeedbackMessageData, FeedbackMessageType, } from '../../../shared/components/feedback-message';
+
+function getErrorMessage(error: unknown): string {
+    if (error instanceof Error) { return error.message; }
+
+    return 'Une erreur inattendue est survenue.';
+}
 
 export function useInstallations() {
-    const {data, loading, error} = useAsyncData(
-        getInstallations,
-        "Impossible de récupérer les installations."
-    );
+    const [installations, setInstallations] = useState<Installation[]>([]);
+    const [selectedInstallation, setSelectedInstallation] = useState<Installation | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
+    const [message, setMessage] = useState<FeedbackMessageData | null>(null);
 
-    return {installations: data ?? [], loading, error};
+    const fetchInstallations = useCallback(async () => {
+        try {
+            const installations = await getInstallations();
+
+            setInstallations(installations);
+
+            return installations;
+        } catch (error: unknown) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+
+            throw error;
+        } finally {
+            setIsLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function loadInstallations() {
+            try {
+                const installations = await getInstallations();
+
+                if (!isMounted) return;
+
+                setInstallations(installations);
+
+                if (installations.length > 0) {
+                    setSelectedInstallation(installations[0]);
+                }
+            } catch (error: unknown) {
+                if (!isMounted) return;
+
+                setMessage({
+                    text: getErrorMessage(error),
+                    type: FeedbackMessageType.ERROR,
+                });
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
+            }
+        }
+
+        void loadInstallations();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    const addInstallation = useCallback(async (installation: NewInstallation) => {
+        setIsSaving(true);
+        setMessage(null);
+
+        try {
+            const createdInstallation = await addInstallationRequest(installation);
+
+            const updatedInstallations = await fetchInstallations();
+
+            const newSelectedInstallation = updatedInstallations.find(
+                installation => installation.id === createdInstallation.id
+            );
+
+            if (newSelectedInstallation) {
+                setSelectedInstallation(newSelectedInstallation);
+            }
+
+            setMessage({
+                text: 'Installation ajoutée avec succès.',
+                type: FeedbackMessageType.SUCCESS,
+            });
+        } catch (error: unknown) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+
+            throw error;
+        } finally {
+            setIsSaving(false);
+        }
+    }, [fetchInstallations]);
+
+    return {
+        installations,
+        selectedInstallation,
+        isLoading,
+        isSaving,
+        message,
+        fetchInstallations,
+        addInstallation,
+        setSelectedInstallation,
+    };
+
+
 }

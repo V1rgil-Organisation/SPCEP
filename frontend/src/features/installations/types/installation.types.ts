@@ -4,3 +4,5 @@ export interface Installation {
     name: string;
     description: string | null;
 }
+
+export type NewInstallation = Omit<Installation, 'id' | 'userId'>;
