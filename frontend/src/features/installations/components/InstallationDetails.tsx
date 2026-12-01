@@ -27,11 +27,11 @@ export default function InstallationDetails({installationId, editable}: Installa
     const {panelTypes, batteryTypes} = types.data;
 
     const stats = [
-        {title: "Puissance crête", value: peakPower(panels, panelTypes), unit: "Wc"},
-        {title: "Capacité batterie", value: batteryCapacity(batteries, batteryTypes), unit: "Wh"},
+        {title: "Puissance crête", value: peakPower(panels, panelTypes).toFixed(2), unit: "Wc"},
+        {title: "Capacité batterie", value: batteryCapacity(batteries, batteryTypes).toFixed(2), unit: "Wh"},
         {title: "Panneaux installés", value: panels.length, unit: ''},
         {title: "Batteries installées", value: batteries.length, unit: ''},
-        {title: "Surface totale", value: totalSurface(panels, panelTypes), unit: "m²"},
+        {title: "Surface totale", value: totalSurface(panels, panelTypes).toFixed(2), unit: "m²"},
     ];
 
     return (
