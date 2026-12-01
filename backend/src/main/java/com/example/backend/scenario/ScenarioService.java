@@ -29,7 +29,6 @@ import java.time.ZoneOffset;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -325,8 +324,8 @@ public class ScenarioService {
             ScenarioSimuRequest request,
             String username) {
 
-        Scenario scenario = findOwnedScenarioOrThrow(request.idScenario(), username);
-
+        Scenario scenario = findAccessibleScenarioOrThrow(request.idScenario(), username);
+        
         double latitude = getLatitudeOfUser(username).doubleValue();
 
         // Périodes
