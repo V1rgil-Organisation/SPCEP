@@ -29,3 +29,37 @@ export async function getDeviceTypes(): Promise<DeviceTypes> {
 
     return {panelTypes, batteryTypes};
 }
+
+export async function setDeviceQuantity(
+    installationId: number,
+    typeId: number,
+    quantity: number,
+    isPanel: boolean
+): Promise<void> {
+    const devices = await getInstallationDevices(installationId);
+    const existing = (isPanel ? devices.panels : devices.batteries)
+        .filter((device) => device.typeId === typeId);
+
+    if (quantity < existing.length) {
+        const toDelete = existing.slice(quantity);
+        const baseUrl = isPanel
+            ? API_ENDPOINTS.installationPanels(installationId)
+            : API_ENDPOINTS.installationBatteries(installationId);
+
+        await Promise.all(toDelete.map((device) =>
+            apiFetch<void>(`${baseUrl}/${device.id}`, {method: "DELETE"})
+        ));
+        return;
+    }
+
+    const toCreate = quantity - existing.length;
+    const url = isPanel
+        ? API_ENDPOINTS.installationPanels(installationId)
+        : API_ENDPOINTS.installationBatteries(installationId);
+    await Promise.all(Array.from({length: toCreate}, () =>
+        apiFetch<void>(url, {
+            method: "POST",
+            body: {typeId},
+        })
+    ));
+}

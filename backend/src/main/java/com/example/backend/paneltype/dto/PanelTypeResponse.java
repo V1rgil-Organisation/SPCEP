@@ -5,6 +5,7 @@ public record PanelTypeResponse(
         Integer userId,
         String name,
         Float power,
-        Float temperatureCoefficient
+        Float temperatureCoefficient,
+        Float area
 ) {
 }

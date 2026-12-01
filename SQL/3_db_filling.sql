@@ -16,10 +16,8 @@ VALUES
 
 INSERT INTO installation (name, description, user_id)
 VALUES
-    ('Installation1','Description Installation 1', 2),
-    ('Installation2','', 3),
-    ('Installation Solar Low-Tech', 'Installation utilisée dans le Solar Low-Tech Magazine' ,NULL),
-    ('Installation-defaut', 'Installation par défaut proposée' ,NULL);
+    ('Solar Low-Tech', 'Installation utilisée dans le Solar Low-Tech Magazine' ,NULL),
+    ('Université de Bordeaux', 'Installation théorique destinée à l’Université de Bordeaux' ,NULL);
 
 
 /* ============================================================
@@ -29,22 +27,16 @@ VALUES
 INSERT INTO scenario (name, description, date_start, user_id)
 VALUES
     (
-        'Été 2026',
-        'Simulation de production pendant la période estivale',
-        '2026-07-01 00:00:00',
-        2
+        'Début Période Hivernale',
+        'Simule la transition vers la période hivernale et met en évidence l’impact de l’évolution des conditions météorologiques sur le fonctionnement de l’installation.',
+        '2027-11-01 00:00:00',
+        1
     ),
     (
-        'Hiver 2026',
-        'Simulation de production pendant la période hivernale',
-        '2026-12-01 00:00:00',
-        3
-    ),
-    (
-        'Scenario par défaut',
-        'Scénario visible par tous les utilisateurs',
-        '2026-10-01 00:00:00',
-        NULL
+        'Pic de fréquentation',
+        'Simule une augmentation soudaine du nombre de connexions afin de mettre en évidence l’impact des pics de fréquentation sur le fonctionnement de l’installation',
+        '2027-04-01 00:00:00',
+        1
     );
 
 
@@ -59,11 +51,10 @@ INSERT INTO period (
     nb_connections
 )
 VALUES
-    ('2026-07-01 12:00:00', 1, 28, 0),
-    ('2026-07-01 18:00:00', 1, 25, 0),
-    ('2027-01-15 12:00:00', 2, 8, 0),
-    ('2027-02-01 00:00:00', 2, 5, 0),
-    ('2026-10-01 20:00:00', 3, 18, 5);
+    ('2028-01-01 00:00:00', 1, 7, 100),
+    ('2028-01-30 00:00:00', 1, 5, 100),
+    ('2027-04-05 00:00:00', 2, 15, 40),
+    ('2027-04-07 00:00:00', 2, 15, 200);
 
 /* ============================================================
    Données : Weather
@@ -91,14 +82,13 @@ INSERT INTO weather_application (
 )
 VALUES
     (1, 1, 1),
-    (2, 2, 7),
-    (2, 1, 3),
-    (3, 3, 4),
-    (3, 2, 6),
-    (4, 4, 2),
-    (4, 3, 8),
-    (5, 2, 7),
-    (5, 3, 3);
+    (1, 4, 1),
+    (2, 4, 7),
+    (2, 2, 3),
+    (3, 1, 1),
+    (3, 2, 1),
+    (4, 1, 1),
+    (4, 2, 1);
 
 /* ============================================================
    Données : Panel_type
@@ -108,18 +98,15 @@ INSERT INTO panel_type (
     name,
     user_id,
     power,
-    temperature_coefficient
+    temperature_coefficient,
+    area
 )
 VALUES
-    ('Monocristallin PERC', NULL, 400.0, 0.00),
-    ('Monocristallin TOPCon', NULL, 440.0, 0.00),
-    ('Polycristallin', NULL, 300.0, 0.00),
-    ('Couches minces', NULL, 250.0, 0.00),
-    ('Panneau-test 50Wc', NULL, 50, 0.00),
-    ('Panneau-test 10Wc', NULL, 10, 0.00),
-    ('SunPower 400W', 1,400.0, 0.00),
-    ('EcoPanel 300W', 2,300.0, 0.00),
-    ('SolarMax 450W', 3,450.0, 0.00);
+    ('Monocristallin PERC', NULL, 300.0, -0.0035, 1.5),
+    ('Monocristallin TOPCon', NULL, 440.0, -0.003, 1.35),
+    ('Polycristallin 50Wc 12V', NULL, 50.0, -0.004, 0.50),
+    ('Couches minces', NULL, 250.0, -0.0025, 1.80),
+    ('Monocristallin standard 30Wc 12V', NULL, 30, -0.004, 0.20);
 
 
 /* ============================================================
@@ -130,20 +117,12 @@ INSERT INTO panel (
     installation_id,
     type_id,
     angle,
-    area,
     operational
 )
 VALUES
-    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
-    (1, 1, 30.0, 1.80, TRUE),   -- Alice : type global
-    (1, 8, 30.0, 1.60, TRUE),   -- Alice : son propre type (EcoPanel 300W)
-    (2, 9, 35.0, 2.00, TRUE),   -- Bob : son propre type (SolarMax 450W)
-    (2, 9, 35.0, 2.00, FALSE),  -- Bob : son propre type (SolarMax 450W)
-    (3, 5, 0.0, 0.50, TRUE),
-    (3, 6, 0.0, 0.10, TRUE),
-    (4, 1, 30.0, 1.80, TRUE),
-    (4, 2, 30.0, 1.60, TRUE),
-    (4, 3, 35.0, 2.00, TRUE);
+    (1, 5, NULL, NULL),
+    (2, 1, NULL, NULL),
+    (2,3, NULL, NULL);
 
 
 /* ============================================================
@@ -158,11 +137,8 @@ INSERT INTO battery_type (
     efficiency
 )
 VALUES
-    (NULL, 'Plomb AGM 12 V – 7 Ah', 84.0, 20.0, 80.00),
-    (NULL, 'LiFePO4 12,8 V – 20 Ah', 256.0, 128.0, 95.00),
-    (1, 'PowerWall 10', 10.0, 5.0, 90.00),
-    (2, 'EcoBattery 5', 5.0, 3.0, 85.00),
-    (3, 'SolarStorage 15', 15.0, 7.0, 92.00);
+    (NULL, 'Plomb AGM 12 V – 14 Ah', 84.0, 84.0, 0.80),
+    (NULL, 'LiFePO4 12,8 V – 20 Ah', 256.0, 128.0, 0.95);
 
 
 /* ============================================================
@@ -175,7 +151,5 @@ INSERT INTO battery (
     operational
 )
 VALUES
-    (1, 1, TRUE),    -- Alice : type global
-    (2, 5, TRUE),    -- Bob : son propre type (SolarStorage 15)
-    (2, 1, FALSE),   -- Bob : type global
-    (3, 1, TRUE);    -- Installation globale : type global uniquement
+    (1, 1, NULL),
+    (2,2, NULL);

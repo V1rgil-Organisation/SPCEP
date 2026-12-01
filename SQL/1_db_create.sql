@@ -64,7 +64,6 @@ CREATE TABLE period (
     id           INT UNSIGNED AUTO_INCREMENT,
     date_end     DATETIME NOT NULL,
     id_scenario  INT UNSIGNED NOT NULL,
-    -- weather_rate DECIMAL(5,2) NULL,
     temperature  INT NOT NULL,
     nb_connections INT NOT NULL DEFAULT 0,
 
@@ -78,9 +77,6 @@ CREATE TABLE period (
         REFERENCES scenario(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
-
-    -- CONSTRAINT chk_period_weather_rate
-    --     CHECK (weather_rate >= 0 AND weather_rate <= 100)
 );
 
 /* ============================================================
@@ -140,6 +136,7 @@ CREATE TABLE panel_type (
     name       VARCHAR(100) NOT NULL,
     power      FLOAT NOT NULL,
     temperature_coefficient FLOAT NOT NULL,
+    area       FLOAT NOT NULL,
 
     CONSTRAINT pk_panel_type
         PRIMARY KEY (id),
@@ -159,9 +156,8 @@ CREATE TABLE panel (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
-    angle       FLOAT NOT NULL,
-    area        FLOAT NOT NULL,
-    operational BOOLEAN NOT NULL DEFAULT TRUE,
+    angle       FLOAT NULL,
+    operational BOOLEAN NULL,
 
     CONSTRAINT pk_panel
         PRIMARY KEY (id),
@@ -189,13 +185,13 @@ CREATE TABLE battery_type (
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
     max_power_input FLOAT NOT NULL,
-    efficiency      DECIMAL(5,2) NOT NULL,
+    efficiency      FLOAT NOT NULL,
 
     CONSTRAINT pk_battery_type
         PRIMARY KEY (id),
     
     CONSTRAINT chk_battery_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100),
+        CHECK (efficiency >= 0 AND efficiency <= 1),
 
     CONSTRAINT fk_battery_type_user
         FOREIGN KEY (user_id)
@@ -212,7 +208,7 @@ CREATE TABLE battery (
     id          INT UNSIGNED AUTO_INCREMENT,
     installation_id    INT UNSIGNED NOT NULL,
     type_id     INT UNSIGNED NOT NULL,
-    operational BOOLEAN NOT NULL DEFAULT TRUE,
+    operational BOOLEAN NULL,
 
     CONSTRAINT pk_battery
         PRIMARY KEY (id),

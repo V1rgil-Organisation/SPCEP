@@ -1,14 +1,15 @@
 import {ListStatsGrid} from "../../../shared/components/list-stats-grid";
 import {useDeviceTypes, useInstallationDevices} from "../hooks/useDevices";
-import {batteryCapacity, countOperational, peakPower, totalSurface,} from "../utils/installationStats";
+import {batteryCapacity, peakPower, totalSurface,} from "../utils/installationStats";
 import DevicesList from "./DeviceList";
 import "./InstallationDetails.css";
 
 interface InstallationDetailsProps {
     installationId: number;
+    editable: boolean;
 }
 
-export default function InstallationDetails({installationId}: InstallationDetailsProps) {
+export default function InstallationDetails({installationId, editable}: InstallationDetailsProps) {
     const devices = useInstallationDevices(installationId);
     const types = useDeviceTypes();
 
@@ -26,11 +27,11 @@ export default function InstallationDetails({installationId}: InstallationDetail
     const {panelTypes, batteryTypes} = types.data;
 
     const stats = [
-        {title: "Puissance crête", value: peakPower(panels, panelTypes), unit: "Wc"},
-        {title: "Capacité batterie", value: batteryCapacity(batteries, batteryTypes), unit: "Wh"},
-        {title: "Panneaux actifs", value: countOperational(panels), unit: ''},
-        {title: "Batteries actives", value: countOperational(batteries), unit: ''},
-        {title: "Surface totale", value: totalSurface(panels), unit: "m²"},
+        {title: "Puissance crête", value: peakPower(panels, panelTypes).toFixed(2), unit: "Wc"},
+        {title: "Capacité batterie", value: batteryCapacity(batteries, batteryTypes).toFixed(2), unit: "Wh"},
+        {title: "Panneaux installés", value: panels.length, unit: ''},
+        {title: "Batteries installées", value: batteries.length, unit: ''},
+        {title: "Surface totale", value: totalSurface(panels, panelTypes).toFixed(2), unit: "m²"},
     ];
 
     return (
@@ -41,6 +42,8 @@ export default function InstallationDetails({installationId}: InstallationDetail
 
             <DevicesList
                 installationId={installationId}
+                editable={editable}
+                onDevicesChanged={devices.refresh}
                 panels={panels}
                 batteries={batteries}
                 panelsTypes={panelTypes}

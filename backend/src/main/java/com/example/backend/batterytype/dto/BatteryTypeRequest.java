@@ -7,8 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-import java.math.BigDecimal;
-
 public record BatteryTypeRequest(
 
         @NotBlank
@@ -25,7 +23,7 @@ public record BatteryTypeRequest(
 
         @NotNull
         @DecimalMin(value = "0.0")
-        @DecimalMax(value = "100.0")
-        BigDecimal efficiency
+        @DecimalMax(value = "1.0")
+        Float efficiency
 
 ) {}

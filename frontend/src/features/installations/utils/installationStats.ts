@@ -18,10 +18,8 @@ export function batteryCapacity(batteries: Battery[], batteryTypes: BatteryType[
     );
 }
 
-export function countOperational(devices: { operational: boolean }[]): number {
-    return devices.filter((device) => device.operational).length;
-}
-
-export function totalSurface(panels: Panel[]): number {
-    return sum(panels.map((panel) => panel.area));
+export function totalSurface(panels: Panel[], panelTypes: PanelType[]): number {
+    return sum(
+        panels.map((panel) => panelTypes.find((type) => type.id === panel.typeId)?.area ?? 0)
+    );
 }

@@ -5,6 +5,8 @@ import "./DeviceList.css";
 
 interface DevicesListProps {
     installationId: number;
+    editable: boolean;
+    onDevicesChanged: () => void;
     panels: Panel[];
     batteries: Battery[];
     panelsTypes: PanelType[];
@@ -13,6 +15,8 @@ interface DevicesListProps {
 
 export default function DevicesList({
                                         installationId,
+                                        editable,
+                                        onDevicesChanged,
                                         panels,
                                         batteries,
                                         panelsTypes,
@@ -42,6 +46,8 @@ export default function DevicesList({
                     <DeviceRow
                         key={`panel-${panel.id}`}
                         installationId={installationId}
+                        editable={editable}
+                        onDevicesChanged={onDevicesChanged}
                         panels={panels}
                         batteries={batteries}
                         device={panel}
@@ -54,6 +60,8 @@ export default function DevicesList({
                     <DeviceRow
                         key={`battery-${battery.id}`}
                         installationId={installationId}
+                        editable={editable}
+                        onDevicesChanged={onDevicesChanged}
                         panels={panels}
                         batteries={batteries}
                         device={battery}
