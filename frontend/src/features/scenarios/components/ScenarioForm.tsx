@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from 'react';
 import type { Scenario, PeriodFormData, NewPeriod, NewScenario } from "../types/scenario.types";
 import type { FeedbackMessageData } from "../../../shared/components/feedback-message";
@@ -75,6 +75,11 @@ export default function ScenarioForm({
         await onSave();
     }
 
+    useEffect(() => {
+        setIsAddingPeriod(false);
+    }, [scenario.id]);
+
+
     return (
         <div className="overflow-x-auto rounded-lg">
             <form className="scenario-form" onSubmit={handleSubmit}>
@@ -114,12 +119,14 @@ export default function ScenarioForm({
 
                 {!isCreating && (
                     <>
-                        <div className="flex justify-end mt-6">
-                            <Button onClick={() => setIsAddingPeriod(true)}>
-                                <span>+</span>
-                                Nouvelle période
-                            </Button>
-                        </div>
+                        {scenario.userId != null && (
+                            <div className="flex justify-end mt-6">
+                                <Button onClick={() => setIsAddingPeriod(true)}>
+                                    <span>+</span>
+                                    Nouvelle période
+                                </Button>
+                            </div>
+                        )}
 
                         <PeriodForm
                             userId={scenario.userId}
@@ -129,11 +136,15 @@ export default function ScenarioForm({
                             onMovePeriod={onMovePeriod}
                             isAddingPeriod={isAddingPeriod}
                             onAddPeriod={async (period) => {
-                                await onAddPeriod(period);
-                                setIsAddingPeriod(false);
+                                try {
+                                    await onAddPeriod(period);
+                                    setIsAddingPeriod(false);
+                                } catch { }
                             }}
                             onCancelAdd={() => setIsAddingPeriod(false)}
                         />
+
+                        {message && <FeedbackMessage message={message} />}
 
                         {scenario?.userId != null && (
                             <div className="scenario-form-actions">
@@ -144,8 +155,6 @@ export default function ScenarioForm({
                         )}
                     </>
                 )}
-
-                {message && <FeedbackMessage message={message} />}
             </form>
         </div>
     );
