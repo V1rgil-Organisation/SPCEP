@@ -12,7 +12,8 @@ export default function InstallationsPage() {
         message,
         addInstallation,
         setSelectedInstallation,
-        deleteInstallation
+        deleteInstallation,
+        saveInstallation
     } = useInstallations();
 
     const [isAddingInstallation, setIsAddingInstallation] = useState(false);
@@ -48,6 +49,7 @@ export default function InstallationsPage() {
                         }}
                         onCancelCreation={() => setIsAddingInstallation(false)}
                         onDeleteInstallation={deleteInstallation}
+                        onSaveInstallation={saveInstallation}
                     />
 
                     {selectedInstallation && (

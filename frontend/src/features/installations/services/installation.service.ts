@@ -18,3 +18,10 @@ export async function deleteInstallation(installationId: number): Promise<void> 
         method: 'DELETE',
     });
 }
+
+export async function saveInstallation(installation: Installation): Promise<void> {
+    await apiFetch<void>(API_ENDPOINTS.INSTALLATIONS + '/' + installation.id, {
+        method: 'PUT',
+        body: installation,
+    });
+}

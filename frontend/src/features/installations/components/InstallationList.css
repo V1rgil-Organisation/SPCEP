@@ -41,6 +41,13 @@
     transition: background-color 200ms ease, border-color 200ms ease;
 }
 
+.installations-list-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
 .installations-list-row:not(.is-selected):not(.installations-list-row-new):hover {
     background: var(--surface-2);
 }

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import {
     getInstallations,
     addInstallation as addInstallationRequest,
-    deleteInstallation as deleteInstallationRequest
+    deleteInstallation as deleteInstallationRequest,
+    saveInstallation as saveInstallationRequest,
 } from '../services/installation.service';
 import type { NewInstallation, Installation, } from '../types/installation.types';
 import { type FeedbackMessageData, FeedbackMessageType, } from '../../../shared/components/feedback-message';
@@ -126,6 +127,43 @@ export function useInstallations() {
         }
     }, [selectedInstallation]);
 
+    const saveInstallation = useCallback(async (installation: Installation) => {
+        setIsSaving(true);
+        setMessage(null);
+
+        try {
+            await saveInstallationRequest(installation);
+
+            const updatedInstallations = await getInstallations();
+            setInstallations(updatedInstallations);
+
+            const updatedInstallation = updatedInstallations.find(
+                updated => updated.id === installation.id
+            );
+
+
+            if (updatedInstallation) {
+                setSelectedInstallation(updatedInstallation);
+            }
+
+            setMessage({
+                text: 'Installation sauvegardée avec succès.',
+                type: FeedbackMessageType.SUCCESS,
+            });
+
+        } catch (error: unknown) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+
+            throw error;
+        } finally {
+            setIsSaving(false);
+        }
+    }, []);
+
+
     return {
         installations,
         selectedInstallation,
@@ -136,7 +174,6 @@ export function useInstallations() {
         addInstallation,
         setSelectedInstallation,
         deleteInstallation,
+        saveInstallation
     };
-
-
 }
