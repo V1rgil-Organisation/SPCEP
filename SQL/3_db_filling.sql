@@ -137,8 +137,8 @@ INSERT INTO battery_type (
     efficiency
 )
 VALUES
-    (NULL, 'Plomb AGM 12 V – 14 Ah', 84.0, 84.0, 80.00),
-    (NULL, 'LiFePO4 12,8 V – 20 Ah', 256.0, 128.0, 95.00);
+    (NULL, 'Plomb AGM 12 V – 14 Ah', 84.0, 84.0, 0.80),
+    (NULL, 'LiFePO4 12,8 V – 20 Ah', 256.0, 128.0, 0.95);
 
 
 /* ============================================================

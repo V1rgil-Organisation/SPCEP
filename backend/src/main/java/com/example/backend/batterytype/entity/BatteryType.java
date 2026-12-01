@@ -34,8 +34,8 @@ public class BatteryType {
     private Float maxPowerInput;
 
     @NotNull
-    @Column(name = "efficiency", nullable = false, precision = 5, scale = 2)
-    private BigDecimal efficiency;
+    @Column(name = "efficiency", nullable = false)
+    private Float efficiency;
 
     @OneToMany(mappedBy = "type")
     private Set<Battery> batteries = new LinkedHashSet<>();
@@ -76,11 +76,11 @@ public class BatteryType {
         this.maxPowerInput = maxPowerInput;
     }
 
-    public BigDecimal getEfficiency() {
+    public Float getEfficiency() {
         return efficiency;
     }
 
-    public void setEfficiency(BigDecimal efficiency) {
+    public void setEfficiency(Float efficiency) {
         this.efficiency = efficiency;
     }
 

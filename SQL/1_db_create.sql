@@ -64,7 +64,6 @@ CREATE TABLE period (
     id           INT UNSIGNED AUTO_INCREMENT,
     date_end     DATETIME NOT NULL,
     id_scenario  INT UNSIGNED NOT NULL,
-    -- weather_rate DECIMAL(5,2) NULL,
     temperature  INT NOT NULL,
     nb_connections INT NOT NULL DEFAULT 0,
 
@@ -78,9 +77,6 @@ CREATE TABLE period (
         REFERENCES scenario(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
-
-    -- CONSTRAINT chk_period_weather_rate
-    --     CHECK (weather_rate >= 0 AND weather_rate <= 100)
 );
 
 /* ============================================================
@@ -189,13 +185,13 @@ CREATE TABLE battery_type (
     name            VARCHAR(100) NOT NULL,
     capacity        FLOAT NOT NULL,
     max_power_input FLOAT NOT NULL,
-    efficiency      DECIMAL(5,2) NOT NULL,
+    efficiency      FLOAT NOT NULL,
 
     CONSTRAINT pk_battery_type
         PRIMARY KEY (id),
     
     CONSTRAINT chk_battery_type_efficiency
-        CHECK (efficiency >= 0 AND efficiency <= 100),
+        CHECK (efficiency >= 0 AND efficiency <= 1),
 
     CONSTRAINT fk_battery_type_user
         FOREIGN KEY (user_id)
