@@ -12,3 +12,9 @@ export async function addInstallation(installation: NewInstallation): Promise<In
         body: installation,
     });
 }
+
+export async function deleteInstallation(installationId: number): Promise<void> {
+    await apiFetch<void>(API_ENDPOINTS.INSTALLATIONS + '/' + installationId, {
+        method: 'DELETE',
+    });
+}

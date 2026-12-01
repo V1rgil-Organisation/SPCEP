@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getInstallations, addInstallation as addInstallationRequest, } from '../services/installation.service';
+import {
+    getInstallations,
+    addInstallation as addInstallationRequest,
+    deleteInstallation as deleteInstallationRequest
+} from '../services/installation.service';
 import type { NewInstallation, Installation, } from '../types/installation.types';
 import { type FeedbackMessageData, FeedbackMessageType, } from '../../../shared/components/feedback-message';
 
@@ -103,6 +107,25 @@ export function useInstallations() {
         }
     }, [fetchInstallations]);
 
+    const deleteInstallation = useCallback(async (installationId: number) => {
+        setMessage(null);
+
+        try {
+            await deleteInstallationRequest(installationId);
+            const updatedInstallations = await getInstallations();
+            setInstallations(updatedInstallations);
+
+            if (selectedInstallation?.id === installationId) {
+                setSelectedInstallation(updatedInstallations[0] ?? null);
+            }
+        } catch (error) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+        }
+    }, [selectedInstallation]);
+
     return {
         installations,
         selectedInstallation,
@@ -112,6 +135,7 @@ export function useInstallations() {
         fetchInstallations,
         addInstallation,
         setSelectedInstallation,
+        deleteInstallation,
     };
 
 

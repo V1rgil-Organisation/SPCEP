@@ -1,5 +1,6 @@
 import type { Installation, NewInstallation } from "../types/installation.types.ts";
 import "./InstallationList.css";
+import Button from "@/shared/components/button/Button.tsx";
 
 interface InstallationsListProps {
     installations: Installation[];
@@ -8,6 +9,7 @@ interface InstallationsListProps {
     isAddingInstallation: boolean;
     onAddInstallation: (installation: NewInstallation) => Promise<void>;
     onCancelCreation: () => void;
+    onDeleteInstallation: (installationId: number) => Promise<void>;
 }
 
 export default function InstallationsList({
@@ -16,7 +18,8 @@ export default function InstallationsList({
     onSelectInstallation,
     isAddingInstallation,
     onAddInstallation,
-    onCancelCreation
+    onCancelCreation,
+    onDeleteInstallation
 }: InstallationsListProps) {
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -74,7 +77,21 @@ export default function InstallationsList({
                                 </td>
 
                                 <td className="installations-list-cell">
+                                    <div className="flex justify-end">
+                                        <Button
+                                            variant="delete"
+                                            invisible={installation.userId === null}
+                                            onClick={() => {
+                                                if (window.confirm("Voulez-vous vraiment supprimer ce scénario ?")) {
+                                                    onDeleteInstallation(installation.id);
+                                                }
+                                            }}
+                                        >
+                                            Supprimer
+                                        </Button>
+                                    </div>
                                 </td>
+
                             </tr>
                         );
                     })}
