@@ -72,8 +72,10 @@ function ScenariosPage() {
               onWeatherChange={updateWeatherApplication}
               onMovePeriod={movePeriod}
               onAddScenario={async (scenario) => {
-                await addScenario(scenario);
-                setIsAddingScenario(false);
+                try {
+                  await addScenario(scenario);
+                  setIsAddingScenario(false);
+                } catch { }
               }}
               onAddPeriod={addPeriod}
               onSave={async () => {

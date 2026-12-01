@@ -127,6 +127,7 @@ export default function useScenarios() {
                 text: getErrorMessage(error),
                 type: FeedbackMessageType.ERROR,
             });
+            throw error;
         }
     }, [fetchScenarios, selectScenario]);
 

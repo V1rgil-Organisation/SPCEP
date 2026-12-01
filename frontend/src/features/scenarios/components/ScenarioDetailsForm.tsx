@@ -20,6 +20,7 @@ export default function ScenarioDetailsForm({
     isAddingScenario,
     onNewScenarioChange
 }: ScenarioDetailsFormProps) {
+    const isPredefined = scenario?.userId == null && !isAddingScenario;
 
     const handleChange = (field: keyof NewScenario, value: string) => {
         if (isAddingScenario) {
@@ -47,7 +48,7 @@ export default function ScenarioDetailsForm({
                             className="scenario-field-input"
                             placeholder="Nom du scénario"
                             required
-                            {...scenario?.userId == null && { readOnly: true }}
+                            {...(isPredefined && { readOnly: true })}
                         />
                     </div>
 
@@ -65,7 +66,7 @@ export default function ScenarioDetailsForm({
                             className="scenario-field-input"
                             placeholder="2024-06-01 00:00"
                             required
-                            {...scenario?.userId == null && { readOnly: true }}
+                            {...(isPredefined && { readOnly: true })}
                         />
                     </div>
 
@@ -99,12 +100,12 @@ export default function ScenarioDetailsForm({
                             onChange={(event) => handleChange("description", event.target.value)}
                             className="scenario-field-input"
                             placeholder="Description du scénario"
-                            {...scenario?.userId == null &&  { readOnly: true }}
+                            {...(isPredefined && { readOnly: true })}
                         />
                     </div>
                 </div>
 
-                {scenario?.userId == null && !isAddingScenario && (
+                {isPredefined && !isAddingScenario && (
                     <div className="rounded-xl border border-blue-500/40 bg-blue-950/40 px-4 py-3 text-sm text-blue-200">
                         Ce scénario est prédéfini et ne peut pas être modifié.
                     </div>
