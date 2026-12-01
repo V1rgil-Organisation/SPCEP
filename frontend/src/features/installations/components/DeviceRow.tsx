@@ -146,11 +146,11 @@ export default function DeviceRow({
 }
 
 function featuresPanel(panelType: PanelType) {
-    return `${panelType.power} Wc - ${panelType.temperatureCoefficient} %/°C - ${panelType.area} m²`;
+    return `${panelType.power} Wc • ${panelType.temperatureCoefficient * 100} %/°C • ${panelType.area} m²`;
 }
 
 function featuresBattery(batteryType: BatteryType) {
-    return `${batteryType.capacity} Wh - ${batteryType.maxPowerInput} W - ${batteryType.efficiency}%`;
+    return `${batteryType.capacity} Wh • ${batteryType.maxPowerInput} W • ${batteryType.efficiency * 100}%`;
 }
 
 function quantityDevice(
