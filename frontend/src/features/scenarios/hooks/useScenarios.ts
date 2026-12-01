@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getScenarios, saveScenario as saveScenarioRequest, addScenario as addScenarioRequest } from '../services/scenario.service';
+import {
+    getScenarios,
+    saveScenario as saveScenarioRequest,
+    addScenario as addScenarioRequest,
+    deleteScenario as deleteScenarioRequest
+} from '../services/scenario.service';
 import type { NewScenario, Scenario, } from '../types/scenario.types';
 import { type FeedbackMessageData, FeedbackMessageType } from '../../../shared/components/feedback-message'
 
@@ -131,6 +136,24 @@ export default function useScenarios() {
         }
     }, [fetchScenarios, selectScenario]);
 
+    const deleteScenario = useCallback(async (scenarioId: number) => {
+        setMessage(null);
+
+        try {
+            await deleteScenarioRequest(scenarioId);
+            const updatedScenarios = await getScenarios();
+            setScenarios(updatedScenarios);
+
+            if (selectedScenario?.id === scenarioId) {
+                setSelectedScenario(updatedScenarios[0] ?? null);
+            }
+        } catch (error) {
+            setMessage({
+                text: getErrorMessage(error),
+                type: FeedbackMessageType.ERROR,
+            });
+        }
+    }, [selectedScenario]);
 
     const saveScenario = useCallback(async () => {
         if (!selectedScenario) return;
@@ -177,6 +200,7 @@ export default function useScenarios() {
         selectScenario,
         updateField,
         addScenario,
+        deleteScenario,
         saveScenario,
     };
 }

@@ -14,6 +14,7 @@ function ScenariosPage() {
     selectScenario,
     updateField,
     addScenario,
+    deleteScenario,
     saveScenario,
   } = useScenarios();
 
@@ -71,6 +72,7 @@ function ScenariosPage() {
               onPeriodChange={updatePeriod}
               onWeatherChange={updateWeatherApplication}
               onMovePeriod={movePeriod}
+              onDeleteScenario={deleteScenario}
               onAddScenario={async (scenario) => {
                 try {
                   await addScenario(scenario);
