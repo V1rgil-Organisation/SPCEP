@@ -26,6 +26,7 @@ function ScenariosPage() {
     updatePeriod,
     movePeriod,
     addPeriod,
+    deletePeriod,
     savePeriods,
   } = usePeriods(
     selectedScenario?.id ?? null,
@@ -78,6 +79,7 @@ function ScenariosPage() {
                 } catch { }
               }}
               onAddPeriod={addPeriod}
+              onDeletePeriod={deletePeriod}
               onSave={async () => {
                 await saveScenario();
                 await savePeriods();

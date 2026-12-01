@@ -13,9 +13,10 @@ interface PeriodFormProps {
     isAddingPeriod?: boolean;
     onAddPeriod?: (period: NewPeriod) => void;
     onCancelAdd?: () => void;
+    onDeletePeriod: (periodId: number) => Promise<void>;
 }
 
-export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod, isAddingPeriod, onAddPeriod, onCancelAdd }: PeriodFormProps) {
+export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherChange, onMovePeriod, isAddingPeriod, onAddPeriod, onCancelAdd, onDeletePeriod }: PeriodFormProps) {
     const { weathers, loading, error } = useWeathers();
     const newPeriodRef = useRef<HTMLElement | null>(null);
 
@@ -110,6 +111,18 @@ export default function PeriodForm({ userId, periods, onPeriodChange, onWeatherC
                                         >
                                             ↓
                                         </button>
+
+                                        <Button
+                                            variant="delete"
+                                            onClick={() => {
+                                                if (window.confirm("Voulez-vous vraiment supprimer cette période ?")) {
+                                                    onDeletePeriod(period.id);
+                                                }
+                                            }}
+                                        >
+                                            Supprimer
+                                        </Button>
+
                                     </div>
                                 )}
                             </div>
