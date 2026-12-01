@@ -221,9 +221,15 @@ public class ScenarioService {
 
     private String getDominantWeatherName(Period period) {
         return period.getWeatherApplications().stream()
-                .max(Comparator.comparingInt(
-                        WeatherApplication::getWeatherWeight))
-                .map(application -> application.getWeather().getName())
+                .filter(wa -> wa.getWeather() != null
+                        && wa.getWeather().getName() != null)
+                .sorted(Comparator.comparingInt(
+                                WeatherApplication::getWeatherWeight).reversed()
+                                .thenComparing(
+                                        wa -> wa.getWeather().getName(),
+                                        String.CASE_INSENSITIVE_ORDER))
+                .map(wa -> wa.getWeather().getName())
+                .findFirst()
                 .orElse("inconnu");
     }
 
@@ -325,7 +331,7 @@ public class ScenarioService {
             String username) {
 
         Scenario scenario = findAccessibleScenarioOrThrow(request.idScenario(), username);
-        
+
         double latitude = getLatitudeOfUser(username).doubleValue();
 
         // Périodes
@@ -365,18 +371,14 @@ public class ScenarioService {
         List<PanelType> panelTypes = panelRepository
                 .findByInstallation_Id(request.idInstallation())
                 .stream()
-                .filter(Panel::getOperational)
                 .map(Panel::getType)
                 .toList();
 
         List<BatteryType> batteryTypes = batteryRepository
                 .findByInstallation_Id(request.idInstallation())
                 .stream()
-                .filter(Battery::getOperational)
                 .map(Battery::getType)
-                .sorted(Comparator.comparing(
-                        BatteryType::getEfficiency,
-                        Comparator.nullsLast(Comparator.reverseOrder())))
+                .sorted(Comparator.comparingDouble(BatteryType::getEfficiency).reversed())
                 .toList();
 
         double batteryCapacity = batteryTypes.stream()
@@ -385,10 +387,15 @@ public class ScenarioService {
 
         // Rendements convertis une seule fois
         double[] efficiencies = batteryTypes.stream()
-                .mapToDouble(bt -> bt.getEfficiency() == null
-                        ? 0.0
-                        : bt.getEfficiency().doubleValue())
+                .mapToDouble(BatteryType::getEfficiency)
                 .toArray();
+
+        for (double efficiency : efficiencies) {
+            if (!Double.isFinite(efficiency) || efficiency < 0 || efficiency > 1) {
+                throw new IllegalArgumentException(
+                        "Le rendement doit être compris entre 0 et 1.");
+            }
+        }
 
         // Niveau individuel des batteries
         double[] batteryLevels = new double[batteryTypes.size()];
@@ -399,6 +406,7 @@ public class ScenarioService {
         List<Float> panelsPower = new ArrayList<>();
         List<Float> batteriesPower = new ArrayList<>();
         List<Float> serverConsumptions = new ArrayList<>();
+        List<Float> serverConsumptionsWanted = new ArrayList<>();
 
         // Paramètres
         double baseConsumption = request.serverBaseConsumption();
@@ -417,12 +425,13 @@ public class ScenarioService {
         while (!dateNow.isAfter(requestedEnd)) {
 
             // Changement de période
-            while (periodIndex < periods.size() - 1
+            if (periodIndex < periods.size() - 1
                     && dateNow.isAfter(currentPeriod.getDateEnd())) {
 
                 currentPeriod = periods.get(++periodIndex);
 
                 weatherName = getDominantWeatherName(currentPeriod);
+                System.out.println(weatherName);
                 cloudFactor = fCloud(currentPeriod);
             }
 
@@ -496,6 +505,7 @@ public class ScenarioService {
                 panelsPower.add((float) panelPower);
                 batteriesPower.add((float) batteryPercentage);
                 serverConsumptions.add((float) actualConsumption);
+                serverConsumptionsWanted.add((float) requestedConsumption);
             }
 
             dateNow = dateNow.plusSeconds(3600);
@@ -507,7 +517,8 @@ public class ScenarioService {
                 events,
                 panelsPower,
                 batteriesPower,
-                serverConsumptions);
+                serverConsumptions,
+                serverConsumptionsWanted);
     }
 
     private ScenarioSimuResponse avgResult(
@@ -516,7 +527,8 @@ public class ScenarioService {
             List<String> events,
             List<Float> panelsPower,
             List<Float> batteriesPower,
-            List<Float> serverConsumptions) {
+            List<Float> serverConsumptions,
+            List<Float> serverConsumptionsWanted) {
 
         if (dotWanted <= 0) {
             throw new IllegalArgumentException("nbDot doit être positif.");
@@ -530,6 +542,7 @@ public class ScenarioService {
         List<Float> panelsAvg = new ArrayList<>(dots);
         List<Float> batteriesAvg = new ArrayList<>(dots);
         List<Float> consumptionsAvg = new ArrayList<>(dots);
+        List<Float> consumptionsWantedAvg = new ArrayList<>(dots);
 
         int start = 0;
 
@@ -554,11 +567,13 @@ public class ScenarioService {
             double panelSum = 0;
             double batterySum = 0;
             double consumptionSum = 0;
+            double consumptionsWantedSum = 0;
 
             for (int i = start; i < end; i++) {
                 panelSum += panelsPower.get(i);
                 batterySum += batteriesPower.get(i);
                 consumptionSum += serverConsumptions.get(i);
+                consumptionsWantedSum += serverConsumptionsWanted.get(i);
             }
 
             int size = end - start;
@@ -566,6 +581,7 @@ public class ScenarioService {
             panelsAvg.add((float) (panelSum / size));
             batteriesAvg.add((float) (batterySum / size));
             consumptionsAvg.add((float) (consumptionSum / size));
+            consumptionsWantedAvg.add((float) (consumptionsWantedSum / size));
 
             start = end;
         }
@@ -575,7 +591,8 @@ public class ScenarioService {
                 eventsAvg,
                 panelsAvg,
                 batteriesAvg,
-                consumptionsAvg);
+                consumptionsAvg,
+                consumptionsWantedAvg);
     }
 
     private String getNearestNonNightEvent(

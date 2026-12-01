@@ -8,5 +8,6 @@ public record  ScenarioSimuResponse (
     List<String> events,        //sun, rain, night
     List<Float> panelsPower,
     List<Float> batteryPower,
-    List<Float> serverConsumption
+    List<Float> serverConsumption,
+    List<Float> serverConsumptionWanted
 ){}

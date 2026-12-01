@@ -1,7 +1,8 @@
 const SERIES = [
   {name: "Production solaire", key: "solar", unit: "W"},
-  {name: "Consommation serveur", key: "server", unit: "W", area: true},
-  {name: "Batterie", key: "battery", unit: "%", dashed: true}
+  {name: "Consommation serveur réel", key: "server", unit: "W", area: true},
+  {name: "Batterie", key: "battery", unit: "%", area: true},
+  {name: "Consommation serveur voulue", key: "serverWanted", unit: "W", dashed: true}
 ];
 
 const hiddenAxis = {

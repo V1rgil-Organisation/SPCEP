@@ -50,7 +50,9 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
 
     setNbDot(
         nextView === "day" ? 24 :
-        nextView === "month" ? Math.max(2, Math.ceil(days)) :
+        nextView === "month" && Math.ceil(days) < 30 ? Math.max(2, Math.ceil(days)*24) :
+        nextView === "month" ? Math.max(2, Math.ceil(days)*12) :
+        nextView === "global" ? Math.max(2, Math.ceil(days)+1) :
         config.nbDot
     );
   };
@@ -159,6 +161,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
               date,
               solar: response.panelsPower[index],
               server: response.serverConsumption[index],
+              serverWanted: response.serverConsumptionWanted[index],
               battery: response.batteryPower[index] ?? 0,
               weather: response.events[index],
               label: formatDate(date, view),
