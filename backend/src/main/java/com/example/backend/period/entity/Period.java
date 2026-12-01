@@ -1,6 +1,7 @@
 package com.example.backend.period.entity;
 
 import com.example.backend.scenario.entity.Scenario;
+import com.example.backend.weather_application.entity.WeatherApplication;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -8,7 +9,10 @@ import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
+import org.jspecify.annotations.NonNull;
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "period")
@@ -37,6 +41,10 @@ public class Period {
     @PositiveOrZero
     @Column(name = "nb_connections", nullable = false)
     private Integer nbConnections = 0;
+
+    @NonNull
+    @OneToMany(mappedBy = "period")
+    private Set<WeatherApplication> weatherApp = new LinkedHashSet<>();
 
     public Integer getId() {
         return id;
@@ -76,6 +84,15 @@ public class Period {
 
     public void setNbConnections(Integer nbConnections) {
         this.nbConnections = nbConnections;
+    }
+
+    @NonNull
+    public Set<WeatherApplication> getWeatherApplications() {
+        return weatherApp;
+    }
+
+    public void setWeatherApplications(@NonNull Set<WeatherApplication> weatherApp) {
+        this.weatherApp = weatherApp;
     }
 
 }

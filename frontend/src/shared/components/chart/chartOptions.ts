@@ -9,7 +9,9 @@ const hiddenAxis = {
   axisTick: {show: false}
 };
 
-export function getChartOptions(data, view, monthName) {
+export function getChartOptions(data, view, monthName, theme) {
+  const textColor = theme === "dark" ? "#FFFFFF" : "#374151";
+
   return {
     animation: false,
 
@@ -42,14 +44,14 @@ export function getChartOptions(data, view, monthName) {
       ),
 
       ...hiddenAxis,
-      axisLabel: {hideOverlap: true}
+      axisLabel: {hideOverlap: true, color: textColor}
     },
 
     yAxis: [
       {
         type: "value",
         ...hiddenAxis,
-        axisLabel: {formatter: "{value} W"},
+        axisLabel: {formatter: "{value} W", color: textColor},
         splitLine: {
           lineStyle: {opacity: 0.15}
         }

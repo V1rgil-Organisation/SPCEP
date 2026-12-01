@@ -21,12 +21,16 @@ export default function DashboardPage() {
         battery: 0,
         idInstallation: 0,
         idScenario: 0,
+        serverBaseConsumption: 0,
+        consumptionPerPerson: 0,
     });
 
     const current: DashboardChartPoint = {
         ...values,
         idInstallation: installations.selected?.id ?? 0,
         idScenario: scenarios.selected?.id ?? 0,
+        serverBaseConsumption: serverLoad.idle,
+        consumptionPerPerson: serverLoad.connectionCost,
     };
 
     const [nbDays, setNbDays] = useState(12);

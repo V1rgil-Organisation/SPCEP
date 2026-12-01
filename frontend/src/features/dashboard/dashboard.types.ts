@@ -21,4 +21,6 @@ export type DashboardChartPoint = {
     battery: number;
     idInstallation: number;
     idScenario: number;
+    serverBaseConsumption: number;
+    consumptionPerPerson: number;
 };
