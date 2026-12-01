@@ -160,6 +160,14 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
         if (scenarioId === null || scenarioDateStart === null) return;
         setMessage(null);
 
+        if (period.weeks === 0 && period.days === 0 && period.hours === 0) {
+            setMessage({
+                text: 'La durée de la période doit être supérieure à zéro.',
+                type: FeedbackMessageType.ERROR,
+            });
+            throw new Error('Durée de période nulle.');
+        }
+
         try {
             const lastPeriod = periods.at(-1);
             const dateStart = lastPeriod?.dateEnd ?? scenarioDateStart;
@@ -181,6 +189,7 @@ export function usePeriods(scenarioId: number | null, scenarioDateStart: string 
                 text: getErrorMessage(error),
                 type: FeedbackMessageType.ERROR,
             });
+            throw error;
         }
     }, [scenarioId, periods, fetchPeriods]);
 
