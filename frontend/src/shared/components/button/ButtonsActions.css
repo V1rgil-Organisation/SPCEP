@@ -1,0 +1,43 @@
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.icon {
+    display: inline-flex;
+    width: 2.4rem;
+    height: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    padding: .3rem;
+    border: 1px solid var(--border);
+    border-radius: .25rem;
+    background: var(--surface);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.save-action {
+    color: var(--success);
+}
+
+.save-action:hover:not(:disabled) {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+.cancel-action {
+    color: var(--danger);
+}
+
+.cancel-action:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.icon:disabled {
+    cursor: wait;
+    opacity: .5;
+}

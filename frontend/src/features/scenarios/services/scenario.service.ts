@@ -13,6 +13,12 @@ export async function addScenario(scenario: NewScenario): Promise<Scenario> {
     });
 }
 
+export async function deleteScenario(scenarioId: number): Promise<void> {
+    await apiFetch<void>(API_ENDPOINTS.SCENARIOS + '/' + scenarioId, {
+        method: 'DELETE',
+    });
+}
+
 export async function saveScenario(scenario: Scenario): Promise<void> {
     await apiFetch<void>(API_ENDPOINTS.SCENARIOS + '/' + scenario.id, {
         method: 'PUT',

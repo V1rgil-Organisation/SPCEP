@@ -1,3 +1,4 @@
+import Button from "@/shared/components/button/Button.tsx";
 import type { Scenario, NewScenario } from "../types/scenario.types.ts";
 import './ScenarioForm.css';
 
@@ -9,6 +10,7 @@ interface ScenarioDetailsFormProps {
     newScenario?: NewScenario;
     isAddingScenario?: boolean;
     onNewScenarioChange?: (field: keyof NewScenario, value: string) => void;
+    onDeleteScenario?: (scenarioId: number) => void;
 }
 
 
@@ -18,7 +20,8 @@ export default function ScenarioDetailsForm({
     onFieldChange,
     newScenario,
     isAddingScenario,
-    onNewScenarioChange
+    onNewScenarioChange,
+    onDeleteScenario
 }: ScenarioDetailsFormProps) {
     const isPredefined = scenario?.userId == null && !isAddingScenario;
 
@@ -33,7 +36,23 @@ export default function ScenarioDetailsForm({
     return (
         <div className="overflow-x-auto rounded-lg">
             <section className={`scenario-form-section ${isAddingScenario ? 'scenario-form-section-new' : ''}`}>
+                <div className="scenario-form-fields flex items-center justify-end">
+                    {!isPredefined && !isAddingScenario && scenario && onDeleteScenario && (
+                        <Button
+                            variant="delete"
+                            onClick={() => {
+                                if (window.confirm("Voulez-vous vraiment supprimer ce scénario ?")) {
+                                    onDeleteScenario(scenario.id);
+                                }
+                            }}
+                        >
+                            Supprimer
+                        </Button>
+                    )}
+                </div>
                 <div className="scenario-form-fields">
+
+
                     <div className="scenario-field w-1/3">
                         <label htmlFor="name" className="scenario-field-label">
                             Nom
