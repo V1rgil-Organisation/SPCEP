@@ -6,6 +6,7 @@ export type PageConfig = {
 
 export const ROUTES = {
     LOGIN: '/login',
+    PRESENTATION: '/presentation',
     DASHBOARD: '/',
     INSTALLATIONS: '/installations',
     SCENARIOS: '/scenarios',

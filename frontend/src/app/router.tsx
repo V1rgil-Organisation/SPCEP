@@ -8,6 +8,7 @@ import {ProtectedRoute} from '../features/auth';
 const DashboardPage = lazy(() => import('../pages/DashboardPage.tsx'));
 const InstallationsPage = lazy(() => import('../pages/InstallationsPage.tsx'));
 const LoginPage = lazy(() => import('../pages/LoginPage.tsx'));
+const PresentationPage = lazy(() => import('../pages/PresentationPage.tsx'));
 const ScenariosPage = lazy(() => import('../pages/ScenariosPage.tsx'));
 
 export default function AppRouter() {
@@ -16,6 +17,7 @@ export default function AppRouter() {
             <Suspense fallback={<p>Chargement…</p>}>
                 <Routes>
                     <Route path={ROUTES.LOGIN} element={<LoginPage/>}/>
+                    <Route path={ROUTES.PRESENTATION} element={<PresentationPage/>}/>
                     <Route element={<ProtectedRoute/>}>
                         <Route element={<AppNavigationBar/>}>
                             <Route path={ROUTES.DASHBOARD} element={<DashboardPage/>}/>

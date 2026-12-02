@@ -43,7 +43,7 @@ export default function LoginForm({redirectTo}: {redirectTo: string}) {
         <form className="login__form" onSubmit={handleSubmit}>
             <h1>Connexion</h1>
             <label htmlFor="name">Nom d&apos;utilisateur</label>
-            <input id="name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="username" autoFocus required />
+            <input id="name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="username" required />
             <label htmlFor="password">Mot de passe</label>
             <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />
             {error && <p role="alert" className="login__error">{error}</p>}
