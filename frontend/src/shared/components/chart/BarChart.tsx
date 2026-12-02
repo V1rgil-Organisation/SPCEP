@@ -57,7 +57,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
     );
   };
 
-  // Récupérer les dates du scénario depuis ton endpoint
+  // Récupérer les dates début et fin du scénario
   useEffect(() => {
     setHistory([]);
     if (isRealTime || current.idScenario <= 0) return;
@@ -130,7 +130,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
   }, [isRealTime, nbDays, current.idInstallation, refreshKey]);
   /* Fin temps réel */
 
-  // Charge les données
+  // Charger les données
   useEffect(() => {
     if (isRealTime || !period) return;
     if (current.idInstallation <= 0) return;
@@ -217,7 +217,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
 
     chart.setOption(getChartOptions(data, view === "global" ? "year" : view, monthName, theme));
 
-    // Index le plus proche du clic
+    // Idx le plus proche du clic
     const getIndex = e => {
       if(!chart.containPixel({gridIndex: 0}, [e.offsetX, e.offsetY])) return null;
 
@@ -237,7 +237,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
       return closest;
     };
 
-    // Année → mois → jour
+    // Année -> mois -> jour
     const click = e => {
       if (isRealTime || view === "day" || !scenarioPeriod || !period) return;
 
@@ -271,7 +271,7 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
     };
   }, [data, view, monthName, scenarioPeriod, isRealTime, period, nbDot, theme]);
 
-  // Trait vertical
+  // Trait vertical (sur le graph en fonction de la progress bar)
   useEffect(() => {
     if(!chartRef.current || !data.length) return;
     const isLight = theme === "light";
@@ -312,13 +312,13 @@ export default function BarChart({current, onChange, nbDays} : {current:Dashboar
     <div className="w-full">
       <span className="text-xs font-medium mb-10">{viewLabel}</span>
       <div className="mb-3 flex items-center justify-between">
-        {/* Gauche : date sélectionnée */}
+        {/* Gauche (date sélectionnée) */}
         <div className="flex items-center gap-3">
           <h2 className="text-lg font-semibold capitalize whitespace-nowrap">{title}</h2>
           {isZoomed && <button type="button" className="dashboard-row-input cursor-pointer" onClick={back}>Retour</button>}
         </div>
 
-        {/* Droite : nombre de points */}
+        {/* Droite (nombre de points) */}
         <div className="flex items-center gap-2">
           <label htmlFor="refresh-point" className="text-xs text-gray-500 whitespace-nowrap">Points :</label>
           <input id="refresh-point" className="dashboard-row-input" type="number" min={2} value={nbDot} onChange={(e) => setNbDot(Number(e.target.value))} />
