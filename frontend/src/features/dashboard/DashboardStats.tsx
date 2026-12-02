@@ -12,7 +12,6 @@ export default function DashboardStats({current}: {current: DashboardChartPoint}
                 {title: 'Consommation serveur', value: current.server.toFixed(2), unit: 'W'},
                 {title: 'Batterie', value: current.battery.toFixed(2), unit: '%', progress: true},
                 {title: 'Bilan énergétique', value: balance.toFixed(2), unit: 'W', direction},
-                {title: 'Temps restant', value: '14h 30', unit: ''},
             ]}
         />
     );
