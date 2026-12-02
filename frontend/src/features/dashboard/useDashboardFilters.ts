@@ -42,7 +42,7 @@ function useOptionList(endpoint: string, includeRealTime = false) {
 
 export function useDashboardFilters() {
     const installations = useOptionList(API_ENDPOINTS.INSTALLATIONS);
-    const scenarios = useOptionList(API_ENDPOINTS.SCENARIOS, true);
+    const scenarios = useOptionList(API_ENDPOINTS.SCENARIOS, false);
     const [serverLoad, setServerLoad] = useState(INITIAL_SERVER_LOAD);
     const [coordinates, setCoordinates] = useState(INITIAL_COORDINATES);
     const [preferencesLoaded, setPreferencesLoaded] = useState(false);
