@@ -234,8 +234,8 @@ CREATE TABLE parameter (
     user_id    INT UNSIGNED NOT NULL,
     latitude  DECIMAL(8,6) NOT NULL,
     longitude DECIMAL(9,6) NOT NULL,
-    connection_cost DECIMAL(12,6) NOT NULL DEFAULT 0.001,
-    idle_consumption DECIMAL(12,6) NOT NULL DEFAULT 100,
+    connection_cost DECIMAL(12,6) NOT NULL DEFAULT 0.5,
+    idle_consumption DECIMAL(12,6) NOT NULL DEFAULT 10.0,
     CONSTRAINT pk_parameter PRIMARY KEY (id),
     CONSTRAINT uq_parameter_user UNIQUE (user_id),
     CONSTRAINT fk_parameter_user
